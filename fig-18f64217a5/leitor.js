@@ -14,6 +14,21 @@ const STEEL = [
 ];
 const ease = (t)=>t * t * (3 - 2 * t);
 const still = ()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WIDER = {
+    'machine-leg-press': {
+        center: [
+            -0.08,
+            0.82,
+            0.24
+        ],
+        height: 2.7,
+        width: 3.1
+    },
+    'barbell-skullcrusher': {
+        height: 2.3,
+        width: 3.1
+    }
+};
 export class ExercisePlayer {
     canvas;
     options;
@@ -130,6 +145,7 @@ export class ExercisePlayer {
         this.request?.abort();
         const request = this.request = new AbortController();
         const clip = await this.library.clip(id, sex, request.signal);
+        Object.assign(clip.header.camera, WIDER[id]);
         const { rig, prop, stationary, pieces = [], rigid = [] } = clip.header;
         const [bones, moving, fixed, texture, ...machine] = await Promise.all([
             this.library.rig(rig),
