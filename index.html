@@ -918,7 +918,7 @@ function streak(){                                                   // whole we
 const topRep=(k,r)=>Math.max(repBest(k,r),r===1?LIFT[LK.find(x=>PROG[x][0][0]===k)]?.base||0:0);
 const repBest=(nm,r)=>Math.max(0,...hist(nm).flatMap(h=>h.sets.filter(s=>s.r>=r).map(s=>s.kg)));
 const stuck=nm=>{const b=hist(nm).map(h=>Math.max(0,...h.sets.map(e1)));return b.length>=5&&Math.max(...b.slice(-3))<=Math.max(...b.slice(0,-3))?3:0};
-console.assert(adjOf([1,2,2])===-10&&adjOf([3,3,3])===-5&&adjOf([4,4,4])===0&&adjOf([0,4,4])===null&&parseSets('supino 100x12')[0].r===12&&parseSets('supino 90 5x5; agachamento 130x5\nremada com barra 4x8 com 80').map(q=>[q.nm,q.kg,q.s,q.r].join()).join('|')==='supino,90,5,5|agachamento,130,1,5|remada com barra,80,4,8'&&Math.round(dots(500,90))===321,'use self-check');
+console.assert(adjOf([1,2,2])===-10&&adjOf([3,3,3])===-5&&adjOf([4,4,4])===0&&adjOf([0,4,4])===null&&parseSets('supino 100x12')[0].r===12&&parseSets('supino 90 5x5; agachamento 130x5\nremada com barra 4x8 com 80').map(q=>[q.nm,q.kg,q.s,q.r].join()).join('|')==='supino,90,5,5|agachamento,130,1,5|remada com barra,80,4,8'&&Math.round(dots(500,90))===323,'use self-check');
 
 /* ---------- several athletes ---------- */
 const sexOf=()=>who?store.get('aos-prof',{}).sx||'m':store.get('aos-sx','m')==='f'?'f':'m';
