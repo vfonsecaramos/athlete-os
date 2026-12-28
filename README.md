@@ -13,4 +13,6 @@ O plano e a cópia de segurança passam de um telemóvel para outro por ficheiro
 
 As figuras 3D e os movimentos são de [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises) (MIT), as máquinas de [gym3d](https://github.com/devteamdrew/gym3d) (MIT) e o desenho 3D usa [three.js](https://threejs.org) (MIT). Os textos completos estão no ficheiro `LICENCAS.txt` dentro da pasta `fig-…`.
 
+A leitura do corpo nos vídeos usa a [MediaPipe](https://github.com/google-ai-edge/mediapipe) e o modelo Pose Landmarker, da Google (Apache 2.0). Corre no próprio telemóvel: os vídeos não são enviados e o registo de utilização da biblioteca foi retirado. Os textos estão em `LICENSE` e `NOTICE` dentro da pasta `pose-…`.
+
 Os movimentos são calculados, não filmados, e não substituem um treinador.

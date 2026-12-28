@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Athlete OS</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
 <meta name="theme-color" content="#0b0d11"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Athlete OS"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="App de treino de força: um exercício de cada vez, plano de 26 semanas, recordes, medidas e comida. Fica no ecrã principal e funciona sem rede.">
 <style>
@@ -414,6 +415,36 @@ body.oi-on{overflow:hidden}
 .d3 .d3c{position:absolute;inset:26px 0 54px;opacity:0}.d3 .d3c.on{opacity:1}.d3 .d3c canvas{inset:0}
 .d3 .d3l{display:block;padding:0 12px;top:8px}.d3x{color:var(--hot)}.d3e{margin:12px 0 4px}.d3e p{margin:0 0 6px}.d3e .chips+p{margin:8px 0 0}
 @media(max-width:620px){.exi.mv3{grid-template-columns:1fr}.exi.mv3 .exm{order:3;height:280px}.exi.mv3 .exm .ch{min-height:0}}
+/* Corpo: linha ao vivo, cartão de checks e texto do SVG. Cores e tipos da app (variáveis); sem cor sozinha a dizer o estado. */
+.bd-live{display:block;margin:8px 0}
+.bd-cells{display:flex;gap:8px}
+.bd-c{flex:1 1 0;min-width:0;background:var(--bg,#fff);border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:6px 8px}
+.bd-l{display:block;font:600 13px/1.2 var(--sans,system-ui,sans-serif);color:var(--ink3,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-v{display:block;font:700 24px/1.2 var(--fn,var(--sans,system-ui,sans-serif));color:var(--ink,#111);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.bd-card{font:500 16px/1.4 var(--sans,system-ui,sans-serif);color:var(--ink,#111)}
+.bd-card h4{margin:14px 0 6px;font:700 15px var(--sans,system-ui,sans-serif);display:flex;align-items:center;gap:6px}
+.bd-card ul,.bd-card ol{list-style:none;margin:0;padding:0}
+.bd-card li{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.25))}
+.bd-card li>div{display:flex;flex-direction:column;min-width:0}
+.bd-card li b{font-weight:700}
+.bd-card li span{color:var(--ink3,#666);font-size:14px}
+.bd-card li em{font:700 16px var(--fn,var(--sans,system-ui,sans-serif));font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-reps li{grid-template-columns:22px auto 1fr auto}
+.bd-reps li span{font-size:14px}
+.bd-msg{color:var(--ink3,#666)}
+.bd-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bd-fix{color:var(--acc,#c00)}
+.bd-edge{color:var(--ink,#111)}
+.bd-ok{color:var(--ink,#111)}
+.bd-na{color:var(--ink3,#777)}
+
+.bd-sk text{pointer-events:none}
+
+.vtop+.vrd{flex:none;margin:0 0 10px}
+@media(min-width:701px){.vct .bdl{margin-left:auto}.bdl .bd-live{margin:0}.bdl .bd-c{display:flex;align-items:baseline;gap:6px;flex:none;padding:4px 10px}.bdl .bd-v{font-size:18px}}
+@media(max-width:700px){.vpx .bdl{width:100%}.vtop .btn{padding-inline:8px;min-width:max-content}}
 </style>
 </head>
 <body>
@@ -1474,13 +1505,13 @@ videos:{n:'Videos',v:()=>{
   const V=VIDS(), ok=v=>v&&(v.loc||v.fx||V.some(x=>x.vid===v.vid)); if(!ok(vd.a))vd.a=V[0]||null; if(!ok(vd.b))vd.b=null;
   const a=vd.a, b=vd.b, C=a?.vid?MSG.filter(m=>m.vid===a.vid).sort((x,y)=>x.s-y.s):[], p=a&&pathOf(a);
   return{h:[V.length?tr(`${V.length} video${V.length>1?'s':''} kept.`,`${V.length} vídeo${V.length>1?'s':''} guardado${V.length>1?'s':''}.`):tr('See your technique.','Vê a tua técnica.'),b?tr('Two side by side.','Dois lado a lado.'):C.length?tr(`${C.length} comment${C.length>1?'s':''} on this one.`,`${C.length} comentário${C.length>1?'s':''} neste.`):tr('Slow it down and compare.','Abranda e compara.')],f:[tr('Videos from the iPhone can be kept too','Os vídeos do iPhone também se guardam'),tr('Any video of this device can be opened','Qualquer vídeo deste aparelho dá para abrir')],
-  c:()=>!a?card(12,12,tr('What you can do with a video','O que podes fazer com um vídeo'),`<div class="how3">${[['path',tr('Slow it down and trace the bar','Abranda e segue a barra'),tr('Film from the side. You mark the plate once and the line shows the path of every rep.','Filma de lado. Marcas o disco uma vez e a linha mostra o caminho de cada repetição.')],['msg',tr('Comment on the exact second','Comenta no segundo exato'),tr('Stop the video and write. The comment shows up when that moment comes.','Paras o vídeo e escreves. O comentário aparece quando esse momento chega.')],['two',tr('Two sets side by side','Duas séries lado a lado'),tr('Today next to last month, starting on the same moment.','A de hoje ao lado da do mês passado, a começar no mesmo momento.')]].map(([i,t,d])=>`<div>${ic(I[i])}<h3>${t}</h3><p class="dim">${d}</p></div>`).join('')}</div><div class="bar2">${pickVid('vfa',tr('Open a video','Abrir um vídeo')).replace('"btn"','"btn pri"')}${canEdit()?bn('qvid',tr('Add to a workout','Juntar a um treino')):''}</div><p class="s13 low" id="vst" role="status">${tr('A video opened here is gone when you close the app. One added to a workout is kept on this phone.','Um vídeo aberto aqui perde-se quando fechas a app. Se o juntares a um treino, fica guardado neste telemóvel.')}</p>`)
+  c:()=>!a?card(12,12,tr('What you can do with a video','O que podes fazer com um vídeo'),`<div class="how3">${[['path',tr('Read the body and trace the bar','Lê o corpo e segue a barra'),tr('Film from the side. The phone marks your joints, counts the reps and shows what to correct.','Filma de lado. O telemóvel marca as articulações, conta as repetições e mostra o que corrigir.')],['msg',tr('Comment on the exact second','Comenta no segundo exato'),tr('Stop the video and write. The comment shows up when that moment comes.','Paras o vídeo e escreves. O comentário aparece quando esse momento chega.')],['two',tr('Two sets side by side','Duas séries lado a lado'),tr('Today next to last month, starting on the same moment.','A de hoje ao lado da do mês passado, a começar no mesmo momento.')]].map(([i,t,d])=>`<div>${ic(I[i])}<h3>${t}</h3><p class="dim">${d}</p></div>`).join('')}</div><div class="bar2">${pickVid('vfa',tr('Open a video','Abrir um vídeo')).replace('"btn"','"btn pri"')}${canEdit()?bn('qvid',tr('Add to a workout','Juntar a um treino')):''}</div><p class="s13 low" id="vst" role="status">${tr('A video opened here is gone when you close the app. One added to a workout is kept on this phone.','Um vídeo aberto aqui perde-se quando fechas a app. Se o juntares a um treino, fica guardado neste telemóvel.')}</p>`)
     :card(8,12,a?(b?tr('Side by side','Lado a lado'):a.loc?esc(a.nm):say(a.nm)):tr('Video','Vídeo'),a?`${b?'':vTop(a)}<div class="vps${b?' two2':''}" data-k="${esc(vKey(a)+'|'+vKey(b))}">${vBox('a',a)}${b?vBox('b',b):''}</div>
       <div class="vct"><div class="bar2">${b?bn('vboth',ic(I.play)+tr('Play both','Ver os dois'),'pri'):''}${[.25,.5,1].map(x=>bn('vspd',nf(x,x%1?x===.5?1:2:0)+'×','sm'+(vd.spd===x?' on':''),` data-v="${x}" aria-pressed="${vd.spd===x}"`)).join('')}</div>
       <div class="bar2">${!b&&a.vid&&canEdit()?bn('vcm',ic(I.msg)+tr('Comment here','Comentar aqui')):''}${b?bn('vone',tr('Close the second','Fechar o segundo')):bn('vcmp',ic(I.two)+tr('Compare','Comparar'))}${b?'':bn('vpath',ic(I.path)+(p?tr('Trace the bar again','Refazer o caminho'):tr('Bar path','Caminho da barra')))}${b||a.loc&&!a.fx?'':pickVid('vfa',tr('Open another','Abrir outro'))}</div><p class="s13 dim" id="vst" role="status">${p&&!b?pathTxt(p):!b&&a.f?a.up?tr('Being kept in the workout. Keep the page open.','A guardar no treino. Deixa a página aberta.'):tr('Only on this device, until you close the page.','Só neste aparelho, até fechares a página.'):''}</p></div>`
       :`<div class="none"><p>${tr('Film a set from the side and open it here. You can slow it down, trace the bar and put two sets side by side.','Filma uma série de lado e abre-a aqui. Dá para abrandar, ver o caminho da barra e pôr duas séries lado a lado.')}</p><p class="s13">${tr('To keep one, add it to a workout. To show it to your coach, use Publish.','Para guardar um, junta-o a um treino. Para o mostrares ao personal, usa Publicar.')}</p></div><div class="bar2">${pickVid('vfa',tr('Open a video','Abrir um vídeo')).replace('"btn"','"btn pri"')}${canEdit()?bn('qvid',tr('Add to a workout','Juntar a um treino')):''}</div>`,a&&!b&&!a.loc?`<small class="nc">${wdd(a.n)}${a.top?`, ${chip(a.top)}`:''}</small>`:'','vidc')
-    +fxCard()+card(4,ask?3:a&&fxOn()?5:6,tr('Comments on this video','Comentários neste vídeo'),`<ul class="rev vcl">${C.map(m=>`<li><button type="button" data-do="vseek" data-s="${m.s}"><b><span class="num hot">${sec(m.s)}</span> ${m.by==='coach'?'Personal':esc(NM())}</b><small>${esc(m.t)}</small></button></li>`).join('')||`<li class="none">${a?.loc?tr('Comments need a video kept in a workout.','Os comentários precisam de um vídeo guardado num treino.'):a?tr('Stop the video where it matters and tap Comment here.','Para o vídeo no ponto certo e toca em Comentar aqui.'):tr('They show here with the exact second.','Aparecem aqui com o segundo exato.')}</li>`}</ul>`)
-    +card(4,ask?3:a&&fxOn()?5:6,tr('Your videos','Os teus vídeos'),`<ul class="rev vcl vmine">${V.map(v=>`<li><button type="button" data-do="vsel" data-vid="${v.vid}"${a?.vid===v.vid?' aria-current="true"':''}><b>${esc(say(v.nm))}</b><small><span class="nc">${wdd(v.n)}</span>${v.top?`, ${chip(v.top)}`:''}${MSG.some(m=>m.vid===v.vid)?(n=>`, ${n} ${n===1?tr('comment','comentário'):tr('comments','comentários')}`)(MSG.filter(m=>m.vid===v.vid).length):''}</small></button></li>`).join('')||`<li class="none">${tr('No video kept yet.','Ainda sem vídeos guardados.')}</li>`}</ul>`)}}},
+    +fxCard()+card(4,bodyRec(a)?2:ask||a&&fxJob?.body?3:a&&fxOn()?5:6,tr('Comments on this video','Comentários neste vídeo'),`<ul class="rev vcl">${C.map(m=>`<li><button type="button" data-do="vseek" data-s="${m.s}"><b><span class="num hot">${sec(m.s)}</span> ${m.by==='coach'?'Personal':esc(NM())}</b><small>${esc(m.t)}</small></button></li>`).join('')||`<li class="none">${a?.loc?tr('Comments need a video kept in a workout.','Os comentários precisam de um vídeo guardado num treino.'):a?tr('Stop the video where it matters and tap Comment here.','Para o vídeo no ponto certo e toca em Comentar aqui.'):tr('They show here with the exact second.','Aparecem aqui com o segundo exato.')}</li>`}</ul>`)
+    +card(4,bodyRec(a)?2:ask||a&&fxJob?.body?3:a&&fxOn()?5:6,tr('Your videos','Os teus vídeos'),`<ul class="rev vcl vmine">${V.map(v=>`<li><button type="button" data-do="vsel" data-vid="${v.vid}"${a?.vid===v.vid?' aria-current="true"':''}><b>${esc(say(v.nm))}</b><small><span class="nc">${wdd(v.n)}</span>${v.top?`, ${chip(v.top)}`:''}${MSG.some(m=>m.vid===v.vid)?(n=>`, ${n} ${n===1?tr('comment','comentário'):tr('comments','comentários')}`)(MSG.filter(m=>m.vid===v.vid).length):''}</small></button></li>`).join('')||`<li class="none">${tr('No video kept yet.','Ainda sem vídeos guardados.')}</li>`}</ul>`)}}},
 photos:{n:'Photos',v:()=>{
   const L=PICS(), has=n=>L.some(p=>p.n===n); if(!has(ph.a))ph.a=L[0]?.n||0; if(!has(ph.b))ph.b=L.at(-1)?.n||0; const A=L.find(p=>p.n===ph.a), B=L.find(p=>p.n===ph.b), w=n=>BOD.findLast(b=>b.kg&&b.n<=n)?.kg, two=A&&B&&A!==B, D=ph.b-ph.a;
   const sel=(id,v,t)=>`<label class="fld"><span>${t}</span><select id="${id}">${L.map(p=>`<option value="${p.n}"${p.n===v?' selected':''}>${fd(p.n,{day:'numeric',month:'short',year:'numeric'})}</option>`).join('')}</select></label>`;
@@ -1522,7 +1553,7 @@ function show(quick){
   if(t.html){view.innerHTML=t.html;after(pos);return}
   const old=quick?view.querySelector('.vps'):null, run=old&&[...old.querySelectorAll('video')].filter(v=>!v.paused);
   view.innerHTML=`<p class="ctx in" style="--i:0"><span class="nc">${j([cap(fd(N0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),wkt(),say(PN.n),esc(NM())])}</span></p><h1 class="in" style="--i:0"><b>${say(t.h[0])}</b> <span>${say(t.h[1])}</span></h1><p class="facts in" style="--i:0">${j(t.f.map(say))}</p><div class="grid">${t.c()}</div>`;
-  const nw=old&&view.querySelector('.vps');if(nw?.dataset.k===old?.dataset.k&&nw){nw.replaceWith(old);run.forEach(v=>v.play().catch(()=>{}))}      // a change from the coach does not restart the video
+  const nw=old&&view.querySelector('.vps');if(nw?.dataset.k===old?.dataset.k&&nw){nw.replaceWith(old);run.forEach(v=>v.play().catch(()=>{}));old.querySelectorAll('.vp').forEach(b=>ovDraw(b,b.querySelector('video').currentTime))}      // a change from the coach does not restart the video
   paint(); after(pos); if(!quick)count(view,gen);
 }
 function go(t){
@@ -2442,7 +2473,7 @@ function filmPlan(job,m){
   };
   // Corta primeiro a reprodução normal, depois a câmara lenta; a leitura das correções não se corta.
   const maxD=post?25:FL_MAX;
-  let B=post?8:12,lead=FL_LEAD,tight=false,P=build(B,lead,0,tight);
+  let B=post?8:job.body?24:12,lead=FL_LEAD,tight=false,P=build(B,lead,0,tight);
   while(P.dur>maxD&&B>3){B-=.5;P=build(B,lead,0,tight)}
   while(has3&&P.dur>maxD&&sp>2.5){sp-=.25;P=build(B,lead,0,tight)}
   while(has3&&P.dur>maxD&&cut<2.5){cut+=.25;P=build(B,lead,0,tight)}
@@ -2639,8 +2670,10 @@ async function flFrame(S,ctx,t){
       ctx.globalAlpha=f;ctx.strokeStyle=co.acc;ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,R*1.05,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
     }
     flPath(S,ctx,g,st,rx,ry,rw,rh);
+    if(job.body)bodyInk(ctx,job.body,S.drawn,{x:rx,y:ry,w:rw,h:rh},co,{k:1,ref:true});
     ctx.restore();
   }
+  if(job.body&&(g.k==='play'||g.k==='slow'||g.k==='rew'||g.k==='best'&&!land))bodyPanel(ctx,job.body,S.drawn,land?{x:40,y:950,w:1000,h:620}:{x:40,y:1530,w:1000,h:330},co,{ui:S.ui,num:S.num},(en,pt)=>flT(job,en,pt),{});
   // Contador em todos os quadros com imagem (topo, fixo): número, total e duração da última rep. Tiques pela posição na fonte.
   if(g.k==='rew'||g.k==='slow'){
     const txt=g.k==='rew'?flT(job,'Replay','Repetição'):flN(job,g.r,1)+'×';
@@ -2651,7 +2684,7 @@ async function flFrame(S,ctx,t){
   if(g.k==='title'){
     // o título entra por cima de uma faixa já pintada (a faixa antes do texto: antes o texto ficava por baixo do véu)
     const hd=flFit(S.ui,'800',job.nm||'',880,330,150,96),kg=job.sets&&job.sets[0]?job.sets[0]:{kg:0,r:0};
-    const line2=`${flN(job,kg.kg,kg.kg%1?1:0)} kg × ${kg.r}`,dateOk=job.date&&!post;
+    const line2=job.sets&&job.sets[0]?`${flN(job,kg.kg,kg.kg%1?1:0)} kg × ${kg.r}`:S.reps.length?`${S.reps.length} ${flT(job,S.reps.length===1?'rep':'reps',S.reps.length===1?'repetição':'repetições')}`:'',dateOk=job.date&&!post;
     const ty2=land?980:340,hgt=hd.ls.length*hd.px*1.1+112+(dateOk?104:0);
     if(land)flBot(ctx,S,ty2-60);else flTop(ctx,S,ty2+hgt+60);
     ctx.font=hd.f;const y=flLines(ctx,hd.ls,70,ty2,hd.px,1.1,co.ink,tl,0,.1);
@@ -2862,7 +2895,7 @@ function cleanRec(k,v){
   const o=v&&typeof v==='object'&&!Array.isArray(v)?v:{}, id=+k.slice(8), r=cleanFix(o,{d:o.sd,pn:3,keepOff:1}), ss=x=>typeof x==='string'&&/^[\w-]{1,80}$/.test(x)?x:'';   // cues are checked against the SOURCE length (sd), not the film's (d)
   if(!r||!(id>0))return null;
   const sets=(Array.isArray(o.sets)?o.sets:[]).slice(0,20).map(s=>({kg:fxNum(s?.kg,0,600)??0,r:Math.round(fxNum(s?.r,0,100)??0)}));
-  return{id,vid:ss(o.vid),out:ss(o.out),n:fxNum(o.n,0,1e6)??0,nm:name(o.nm).slice(0,40),sets,an:o.an?1:0,d:fxNum(o.d,0,600)??0,sd:fxNum(o.sd,0,600)??0,at:fxNum(o.at,0,9e15)??0,done:o.done?1:0,
+  return{id,vid:ss(o.vid),out:ss(o.out),n:fxNum(o.n,0,1e6)??0,nm:name(o.nm).slice(0,40),sets,an:o.an?1:0,d:fxNum(o.d,0,600)??0,sd:fxNum(o.sd,0,600)??0,bd:ss(o.bd),lf:['squat','bench','dead'].includes(o.lf)?o.lf:'',at:fxNum(o.at,0,9e15)??0,done:o.done?1:0,
     good:r.good,hide:r.hide,next:r.next,reps:r.reps,items:r.items,prev:(Array.isArray(o.prev)?o.prev:[]).slice(0,3).map(p=>({t:fxTxt(p?.t,70),st:FXST.includes(p?.st)?p.st:''})).filter(p=>p.t&&p.st)};
 }
 console.assert(cleanFix(null)===null&&cleanFix('x')===null&&cleanFix([])===null&&cleanFix({items:[{s:'1',title:'a',cue:'b',sure:'high'},{s:9,title:'a',cue:'b',sure:'low'},{s:9,title:'a',cue:'b',sure:'high'}]},{d:5}).items.length===0&&cleanFix({items:[{s:1,title:'<b>T</b>',cue:'Hips up',sure:'medium',part:'x',spot:[.5,.5,.9]}]},{d:5}).items[0].spot===null&&cleanFix({reps:[[2,3],[2.5,4],[0,1],[1,1.1],[NaN,2]]},{d:5}).reps.join('|')==='0,1|2,3'&&cleanRec('aos-fix-0',{x:1})===null&&cleanFix({prev:[{i:9,st:'fixed'}]},{pn:1}).prev.length===0,'cleanFix self-check');
@@ -2893,13 +2926,13 @@ const fxLeft=j=>{const e=(Date.now()-j.t0)/1000,d=j.pct-j.p0;if(e<3||d<=0)return
 const fxMsg=j=>{const p=j.pct;switch(j.stage){
   case'wait':return tr('Waiting for its turn.','À espera da vez.');
   case'copy':return tr(`Getting the video ready to keep, ${p}%.`,`A preparar o vídeo para guardar, ${p}%.`)+fxLeft(j)+tr(' Keep the page open.',' Deixa a página aberta.');
-  case'analyse':return tr(`Reading the lift, ${p}%. Keep the page open.`,`A ler o movimento, ${p}%. Deixa a página aberta.`);
+  case'analyse':return j.body?(j.sub==='load'?tr('Getting the body reader. Only the first time takes long.','A preparar o leitor do corpo. Só demora na primeira vez.'):tr(`Reading the body, ${p}%.`,`A ler o corpo, ${p}%.`)+fxLeft(j)+tr(' Keep the page open.',' Deixa a página aberta.')):tr(`Reading the lift, ${p}%. Keep the page open.`,`A ler o movimento, ${p}%. Deixa a página aberta.`);
   case'film':return tr(`Making the film with the corrections, ${p}%.`,`A fazer o vídeo com as correções, ${p}%.`)+fxLeft(j)+tr(' Keep the page open.',' Deixa a página aberta.');
   case'store':return tr('Keeping the film on this phone.','A guardar o vídeo neste telemóvel.');
   case'done':{const keep=j.out?'':tr(' It was not saved: it stays here only until you reload the page.',' Não ficou guardado: fica aqui só até recarregares a página.')+(j.nocp?tr(' The original video could not be kept.',' O vídeo original não ficou guardado.'):'');   // no file id: say so, never "it is in Videos" alone
     return j.fix?((j.out&&tab!=='videos')?tr('Film with corrections ready. It is in Videos.','Vídeo com correções pronto. Está em Vídeos.'):tr('Film with corrections ready.','Vídeo com correções pronto.'))+keep:tr(`Film ready without corrections. ${j.why==='noask'?'This view cannot read the lift, so only the sets are on the film.':'The lift could not be read this time, so no correction was made.'}`,`Vídeo pronto sem correções. ${j.why==='noask'?'Aqui não consigo ler o movimento; o vídeo só mostra as séries.':'Não consegui ler o movimento desta vez, por isso não há correções.'}`)+keep}
   case'cancelled':return j.kp?tr('Film with corrections cancelled. The video of the workout is kept all the same.','Vídeo com correções cancelado. O vídeo do treino guarda-se na mesma.'):tr('Cancelled. Nothing was kept.','Cancelado. Não ficou nada guardado.');
-  case'error':return j.err==='unsupported'?tr('This browser cannot make the film. On the iPhone, update iOS; on a PC, use Chrome or Edge.','Este browser não consegue fazer o vídeo. No iPhone, atualiza o iOS; no PC, usa o Chrome ou o Edge.'):j.err==='timeout'?tr('It stopped moving for too long. Try again.','Parou sem avançar durante muito tempo. Tenta de novo.'):['decode','long'].includes(j.err)?WHY(j.err):tr('The film could not be made. Try again.','Não consegui fazer o vídeo. Tenta outra vez.');
+  case'error':return j.err==='unsupported'?tr('This browser cannot make the film. On the iPhone, update iOS; on a PC, use Chrome or Edge.','Este browser não consegue fazer o vídeo. No iPhone, atualiza o iOS; no PC, usa o Chrome ou o Edge.'):j.err==='timeout'?tr('It stopped moving for too long. Try again.','Parou sem avançar durante muito tempo. Tenta de novo.'):['decode','long'].includes(j.err)?WHY(j.err):BWHY[j.err]?tr(...BWHY[j.err]):tr('The film could not be made. Try again.','Não consegui fazer o vídeo. Tenta outra vez.');
 }return''};
 /* progress is written into text nodes only: the rest of the screen is not redrawn per tick */
 function fxUI(){
@@ -2908,9 +2941,9 @@ function fxUI(){
   document.querySelectorAll('.fxt').forEach(n=>{if(n.textContent!==tx)n.textContent=tx});
   fxPlace();
 }
-function fxStart(src,n,nm,kp,cp){            // cp: the video cannot be kept as it is (MOV, or too big), so a copy is made first: {old} = the kept video it takes the place of
+function fxStart(src,n,nm,kp,cp,body){            // cp: the video cannot be kept as it is (MOV, or too big), so a copy is made first: {old} = the kept video it takes the place of
   if(!canEdit()){return toast(tr('Only the owner and the coach keep films with corrections.','Só o dono e o personal guardam vídeos com correções.'))}
-  const e=logOf(n)?.ex.find(x=>x.nm===nm), j={id:Date.now(),src,n,nm,kp:kp??null,cp:cp||null,who,wname:NM(),sets:(e?.sets||[]).map(s=>({kg:+s.kg||0,r:+s.r||0})),pv:fxPrev(nm,src,n),nx:fxPlanNext(nm,n),ac:new AbortController(),stage:'wait',pct:0,fix:null,why:'',out:'',err:'',rec:null,sd:0};   // pv: this lift's cues as they are now, not when the job runs
+  const e=logOf(n)?.ex.find(x=>x.nm===nm), j={id:Date.now(),src,n,nm,kp:kp??null,cp:cp||null,who,wname:NM(),sets:(e?.sets||[]).map(s=>({kg:+s.kg||0,r:+s.r||0})),pv:fxPrev(nm,src,n),nx:fxPlanNext(nm,n),ac:new AbortController(),stage:'wait',pct:0,fix:null,why:'',out:'',err:'',rec:null,sd:0,body:body||null};   // pv: this lift's cues as they are now, not when the job runs
   fxQ.push(j); fxNext();                                              // kp: false = the athlete did not tick "keep the video"
 }
 function fxNext(){if(fxBusy())return fxUI();const j=fxQ.shift();if(!j){fxUI();return}fxJob=j;fxRun(j)}
@@ -2972,9 +3005,13 @@ async function fxRun(j){
         if(c.blob.size>FMAX)throw{code:'size'}; j.kp=keepVideo(new File([c.blob],'treino.'+c.ext,{type:t}),j.n,j.nm,j.who,j.src,j.cp.old)}
       catch(x){if(S.aborted)throw{code:'cancelled'};if(x?.code==='long')throw x;j.nocp=1}finally{G.end()}
     }
-    if(!ask){if(j.nocp)toast(tr('The video could not be kept. The sets are saved.','O vídeo não ficou guardado. As séries sim.'));await j.kp;fxShown=0;fxJob=null;fxUI();if(tab==='videos')redraw();return}
+    if(!ask&&!j.body){if(j.nocp)toast(tr('The video could not be kept. The sets are saved.','O vídeo não ficou guardado. As séries sim.'));await j.kp;fxShown=0;fxJob=null;fxUI();if(tab==='videos')redraw();return}
     let base=0;
-    if(ask){                                       // a second reading, now that exercise, reps and load are confirmed
+    if(j.body){
+      at('analyse',0); const f=await bodyRead(j,gate); gate(); j.pv=[];
+      if(f){const fz=filmPlan({kind:'fix',body:1,fix:f},{D:j.sd,has3:false}).segs.filter(q=>q.k==='freeze');f.items.slice().sort((x,y)=>x.s-y.s).forEach((x,i)=>{if(fz[i])x.fs=+fz[i].a.toFixed(2)})}
+      j.fix=f; j.why=f?'':'analysis'; base=58;
+    }else if(ask){                                       // a second reading, now that exercise, reps and load are confirmed
       at('analyse',0); const G=fxGuard(j); let fr; try{fr=await fxRace(frames(j.src,ask.max,p=>{G.beat=Date.now();gate();j.pct=Math.round(p/2);fxUI()}),G)}finally{G.end()}
       j.sd=fr.D;
       const a=await Promise.race([Promise.resolve().then(()=>ask.json(fxPrompt(j,fr.D,fr.n,j.pv,fr.out.length-(ask.max>2?2:0)),{images:fr.out})),new Promise((_,no)=>setTimeout(()=>no({code:'timeout'}),FXWAIT))]).catch(()=>null);
@@ -2989,7 +3026,7 @@ async function fxRun(j){
       j.fix=f; j.why=f?'':'analysis'; base=58;
     }else j.why='noask';
     at('film',base); const M=fxMeta();
-    const G2=fxGuard(j); const res=await fxRace(filmMake({src:j.src,nm:j.nm,sets:j.sets,n:j.n,path:pathOf({vid:fxSrc.get(j.src)})||null,fix:j.fix||{good:'',hide:'',reps:[],items:[],next:''},next:j.nx,kind:'fix',lang,colors:M.colors,fonts:M.fonts,name:j.wname,move:mv3(j.nm),hot:MU[j.nm]||[],date:fd(j.n)},{on:p=>{G2.beat=Date.now();gate();j.pct=base+Math.round(p*(100-base)/100);fxUI()},signal:G2.c.signal}),G2).finally(()=>G2.end());
+    const G2=fxGuard(j); const res=await fxRace(filmMake({src:j.src,nm:j.nm,sets:j.sets,n:j.n,path:pathOf({vid:fxSrc.get(j.src)})||null,fix:j.fix||{good:'',hide:'',reps:[],items:[],next:''},next:j.nx,kind:'fix',body:j.B||null,lang,colors:M.colors,fonts:M.fonts,name:j.wname,move:mv3(j.nm),hot:MU[j.nm]||[],date:fd(j.n)},{on:p=>{G2.beat=Date.now();gate();j.pct=base+Math.round(p*(100-base)/100);fxUI()},signal:G2.c.signal}),G2).finally(()=>G2.end());
     at('store',95); gate();
     const blob=new Blob([res.blob],{type:res.ext==='mp4'?'video/mp4':'video/webm'}), pst=res.poster?URL.createObjectURL(res.poster):'';
     fxMem.set(j.id,{blob,url:'',pst,pstBlob:res.poster||null}); fxUrl(j.id); fxKeep(); fxFile.set(j.id,j.src);
@@ -2998,8 +3035,9 @@ async function fxRun(j){
     /* an upload that never settles gives up after FXWAIT; a late one after a cancel is deleted; no file id means the film is only on this device */
     let out=''; if(files&&j.kp!==false&&blob.size<=FMAX){const up=files.upload(new File([blob],`treino-${j.id}.${res.ext}`,{type:blob.type}));let late=0,tm;up.then(r=>{if(S.aborted||late)files.delete(r.id).catch(()=>{})},()=>{});try{const {id}=await Promise.race([up,new Promise((_,no)=>{tm=setTimeout(()=>{late=1;no({code:'timeout'})},FXWAIT);S.addEventListener('abort',()=>{clearTimeout(tm);no({code:'cancelled'})},{once:true})})]);out=id;gate()}catch(x){if(x?.code==='cancelled')throw x}finally{clearTimeout(tm)}}   // too big, no file store or a failed upload: no file id, and fxMsg says the film was not saved
     const pre=j.who?`@${j.who}:`:'', K=pre+'aos-fix-'+j.id;
-    const rec=cleanRec('aos-fix-'+j.id,{...(j.fix||{}),vid:fxSrc.get(j.src)||'',out,n:j.n,nm:j.nm,sets:j.sets,an:j.fix?1:0,d:res.dur,sd:j.sd,at:j.id,done:1});
-    store.put(K,rec); unsent.add(K); store.set('aos-unsent',[...unsent]); flush();
+    const bk=j.body?await bodyKeep(j):{};
+    const rec=cleanRec('aos-fix-'+j.id,{...(j.fix||{}),...bk,vid:fxSrc.get(j.src)||'',out,n:j.n,nm:j.nm,sets:j.sets,an:j.fix?1:0,d:res.dur,sd:j.sd,at:j.id,done:1});
+    store.put(K,rec); unsent.add(K); store.set('aos-unsent',[...unsent]); flush(); if(j.body)bodyOld(j);
     j.rec=rec; j.out=out; j.stage='done'; j.pct=100; fxShown=1; fxUI(); if(tab==='videos')redraw();
   }catch(x){
     const m=fxMem.get(j.id); if(m&&!j.rec){if(m.url)URL.revokeObjectURL(m.url);if(m.pst)URL.revokeObjectURL(m.pst);fxMem.delete(j.id);fxFile.delete(j.id)}   // nothing kept: free the film and its URLs
@@ -3059,13 +3097,14 @@ addEventListener('resize',fxPlace); if(window.ResizeObserver){const ro=new Resiz
 /* the videos tab: the corrections of the video on the page (first side card), with the list of films when there is none */
 const fxOn=()=>fxBusy()||fxQ.length||fxJob&&fxJob.stage!=='wait';
 function fxCard(){
-  if(!ask)return vd.a&&fxOn()?card(4,2,tr('Keeping the video','A guardar o vídeo'),`<p class="fxb"><span class="fxt">${fxJob?esc(fxMsg(fxJob)):''}</span> ${fxBusy()||fxQ.length?bn('fxcancel',tr('Cancel','Cancelar'),'sm'):fxAgain()}</p>`):'';
+  const br=bodyRec(vd.a);
+  if(!ask&&!br&&!fxJob?.body)return vd.a&&fxOn()?card(4,2,tr('Keeping the video','A guardar o vídeo'),`<p class="fxb"><span class="fxt">${fxJob?esc(fxMsg(fxJob)):''}</span> ${fxBusy()||fxQ.length?bn('fxcancel',tr('Cancel','Cancelar'),'sm'):fxAgain()}</p>`):'';
   const j=fxJob, act=fxBusy()||fxQ.length, a=vd.a, L=FIXES();
   if(!a)return'';                                                          // no video yet: the three steps fill the page
-  const cur=a.fx?fxCardRec():L.find(x=>x.vid&&x.vid===a.vid&&(x.out||fxMem.has(x.id)))||null;
+  const cur=br?br:a.fx?fxCardRec():L.find(x=>x.vid&&x.vid===a.vid&&(x.out||fxMem.has(x.id)))||null;
   const st=act?`<p class="fxb"><span class="fxt">${j?esc(fxMsg(j)):''}</span> ${bn('fxcancel',tr('Cancel','Cancelar'),'sm')}</p>`:j&&j.stage!=='wait'?`<p class="fxb"><span class="fxt">${esc(fxMsg(j))}</span>${fxAgain()}</p>`:'';
   const mk=cur?tr('Make it again','Fazer de novo'):tr('Make the film with corrections','Criar vídeo com correções');
-  const make=!a.fx&&canEdit()?(a.loc&&a.f?bn('fxmake',ic(I.cam)+mk,'pri'):`<label class="btn pri" tabindex="0">${ic(I.cam)}${mk}<input type="file" id="fxf" accept="video/*" hidden></label>`):'';
+  const make=br||fxJob?.body?'':!a.fx&&canEdit()?(a.loc&&a.f?bn('fxmake',ic(I.cam)+mk,'pri'):`<label class="btn pri" tabindex="0">${ic(I.cam)}${mk}<input type="file" id="fxf" accept="video/*" hidden></label>`):'';
   const sw=a.fx?bn('fxsw',tr('Show the original','Ver o original'),'sm'):cur?bn('fxsee',tr('Show the film with corrections','Ver com correções'),'sm',` data-v="${cur.id}"`):'';
   const sel=a.fx?`<div class="bar2">${sw}</div>`:(make||sw?`<div class="bar2">${make}${sw}</div>`:'');
   const jt=x=>a.fx?x.fs:x.s, ST={kept:tr('kept','mantém-se'),better:tr('better','melhor'),fixed:tr('fixed','corrigido')};
@@ -3074,11 +3113,12 @@ function fxCard(){
   const films=L.filter(x=>x.out||fxMem.has(x.id)).slice(0,FXLIST);
   const list=!cur&&films.length?`<h3 class="s13">${tr('Films with corrections','Vídeos com correções')}</h3><ul class="rev vcl">${films.map(x=>`<li><button type="button" data-do="fxsee" data-v="${x.id}"><b>${esc(say(x.nm))}</b><small><span class="nc">${fd(x.n)}</span> ${x.an?'':tr('No corrections this time.','Sem correções desta vez.')}</small></button></li>`).join('')}</ul>`:'';
   const hint=!cur&&!make&&!sw&&!films.length&&!act?`<p class="s13 dim">${tr('Corrections appear here once a film with corrections is made from this video.','As correções aparecem aqui quando se fizer um vídeo com correções deste vídeo.')}</p>`:'';
-  return card(4,6,tr('Film with corrections','Vídeo com correções'),`<div class="vsb">${st}${sel}${prev}${cues}${list}${hint}</div>`);
+  const B=bodyGet(br);
+  return card(4,br?8:6,br||fxJob?.body?tr('Body reading','Leitura do corpo'):tr('Film with corrections','Vídeo com correções'),`<div class="vsb">${st}${sel}${prev}${cues}${B?bodyCard(B):br&&!act&&!blobUrl(br.bd)?`<p class="s13 dim">${tr('The numbers of this reading are not on this device. Read the body again to see them.','Os números desta leitura não estão neste aparelho. Lê o corpo outra vez para os veres.')}</p>`:''}${list}${hint}</div>`);
 }
 /* a job that failed, or a reading that failed with a film made: the same job again, from the start */
 const fxAgain=()=>fxJob&&!fxBusy()&&(fxJob.stage==='error'||(fxJob.stage==='done'&&fxJob.why==='analysis'))?bn('fxretry',tr('Try again','Tentar de novo'),'sm'):'';
-function fxRetry(){const j=fxJob;if(!j||fxBusy()||fxQ.length)return;if(j.who!==who)return toast(tr('This film is of another athlete. Open that athlete first.','Este vídeo é de outro atleta. Abre primeiro esse atleta.'));fxStart(j.src,j.n,j.nm,j.kp,j.nocp&&j.cp)}
+function fxRetry(){const j=fxJob;if(!j||fxBusy()||fxQ.length)return;if(j.who!==who)return toast(tr('This film is of another athlete. Open that athlete first.','Este vídeo é de outro atleta. Abre primeiro esse atleta.'));fxStart(j.src,j.n,j.nm,j.kp,j.nocp&&j.cp,j.body)}
 DO.fxretry=()=>fxRetry();
 $('#fixst').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do]?.(b)});
 /* the home screen and the player show the cues of the exercise; the videos tab card and the film list come first */
@@ -3096,7 +3136,7 @@ const plRec=v=>!v?null:v.fx?plFilmRec(v):FIXES().find(x=>x.vid===v.vid&&x.an&&(x
 /* the film's own timing (filmPlan with the same cues): a source second maps to a film second and back; a linear guess when the plan does not match the stored length */
 function plSegs(r){
   const k=r.id+':'+r.sd+':'+r.d; if(plSegCache.has(k))return plSegCache.get(k);
-  let s=null; for(const has3 of [true,false])try{const p=filmPlan({kind:'fix',good:r.good,fix:{good:r.good,hide:r.hide,reps:r.reps,items:r.items,next:r.next}},{D:r.sd,W:1080,H:1920,has3}); if(!s&&Math.abs(p.dur-r.d)<.6)s=p.segs}catch{}   // the film was made with or without the athlete
+  let s=null; for(const has3 of [true,false])try{const p=filmPlan({kind:'fix',body:!!r.lf,good:r.good,fix:{good:r.good,hide:r.hide,reps:r.reps,items:r.items,next:r.next}},{D:r.sd,W:1080,H:1920,has3}); if(!s&&Math.abs(p.dur-r.d)<.6)s=p.segs}catch{}   // the film was made with or without the athlete
   plSegCache.set(k,s); return s;
 }
 function plSrcFilm(r,t){
@@ -3145,6 +3185,7 @@ function ovDraw(box,t){
   s.setAttribute('viewBox',`0 0 ${W3} ${H3}`);
   const lw=W3/170, all=p?p.p.map(q=>[q[1]*W3,q[2]*H3]):[], n=p?p.p.filter(q=>q[0]<=t+.03).length:0;
   let h=p?`<polyline points="${PTS(all)}" stroke-width="${lw}" opacity=".35"/>`+(n>1?`<polyline class="tl" points="${PTS(all.slice(Math.max(0,n-12),n))}" stroke-width="${lw*1.6}" opacity=".5"/><polyline points="${PTS(all.slice(0,n))}" stroke-width="${lw*1.4}"/>`:'')+(n?`<circle cx="${all[n-1][0]}" cy="${all[n-1][1]}" r="${lw*3}"/>`:''):'';
+  const B=vd.b?null:bodyOf(it); if(B){h+=bodySvg(B,t,W3,H3);const cd=box.closest('.card');let l=cd?.querySelector('.bdl');const q=bodyLive(B,t);if(!l&&cd){l=document.createElement('div');l.className='bdl';innerWidth>700?cd.querySelector('.vct .bar2')?.append(l):box.after(l)}if(l){if(!l._c){l.innerHTML='<div class="bd-live"><div class="bd-cells" aria-hidden="true"></div><span class="bd-sr" role="status"></span></div>';l._c=l.querySelector('.bd-cells');l._s=l.querySelector('.bd-sr')}if(l._q!==q[0])l._c.innerHTML=l._q=q[0];if(l._w!==q[1])l._s.textContent=l._w=q[1]}}else box.closest('.card')?.querySelector('.bdl')?.remove();
   let cap='';
   const c=it?.vid&&MSG.findLast(m=>m.vid===it.vid&&t>=m.s-.15&&t<m.s+3);
   if(c)cap=c.t;
@@ -3335,12 +3376,13 @@ const vName=v=>`${esc(say(v.nm))}, <span class="nc">${wdd(v.n)}</span>`;
 const vRow=(v,x)=>`<li><button type="button" ${x}><b>${esc(say(v.nm))}</b><small><span class="nc">${wdd(v.n)}</span>${v.top?`, ${chip(v.top)}`:''}</small></button></li>`;
 const vPickB=(id,t,x='')=>pickVid(id,t).replace('"btn"','"btn pri"').replace('<input ',`<input ${x} `);
 function vTop(a){
-  const pub=bn('fxshare',ic(I.vup)+tr('Publish','Publicar'),'pri');
-  return`<div class="bar2 vtop">${pub}${a.loc&&!a.fx?pickVid('vfa',tr('Swap video','Trocar vídeo'))+(canEdit()&&!a.up?bn('vkeep',ic(I.plus)+tr('Add to a workout','Juntar a um treino')):''):bn('vswap',ic(I.vsw)+tr('Swap video','Trocar vídeo'))}</div>`}
+  const rd=!a.fx&&canEdit()&&!vd.b, had=bodyOf(a), J=fxJob?.body&&(fxJob.src===a.f||fxJob.body.on===a)&&fxJob.stage!=='wait'?fxJob:null;
+  const pub=(rd?bn('bodyask',ic(I.body)+(had?tr('Read the body again','Ler o corpo outra vez'):tr('Read the body','Ler o corpo')),had?'':'pri'):'')+bn('fxshare',ic(I.vup)+tr('Publish','Publicar'),rd&&!had?'':'pri');
+  return`<div class="bar2 vtop">${pub}${a.loc&&!a.fx?pickVid('vfa',tr('Swap video','Trocar vídeo'))+(canEdit()&&!a.up?bn('vkeep',ic(I.plus)+tr('Add to a workout','Juntar a um treino')):''):bn('vswap',ic(I.vsw)+tr('Swap video','Trocar vídeo'))}</div>${J&&J.stage!=='done'?`<p class="s13 fxt vrd">${esc(fxMsg(J))}</p>`:''}`}
 Object.assign(I,{vup:'<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 14v5h14v-5"/>',vsw:'<path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/>'});
 /* a film: its record, its file and what this page keeps of it */
 function vDropFilm(r){
-  if(r.out)files?.delete(r.out).catch(()=>{});
+  if(r.out)files?.delete(r.out).catch(()=>{});if(r.bd)files?.delete(r.bd).catch(()=>{});bodyMem.delete(r.id);
   const m=fxMem.get(r.id);if(m){if(m.url)URL.revokeObjectURL(m.url);if(m.pst)URL.revokeObjectURL(m.pst);fxMem.delete(r.id)}
   fxFile.delete(r.id);save('aos-fix-'+r.id,null)}
 /* what belongs to a video that is gone: its films, the bar path, and a film still being made from it. The comments stay in Messages */
@@ -3470,6 +3512,866 @@ function fxCopy(){
   const t=$('#fxcap'); if(!t)return false; let ok=false;
   t.readOnly=true;t.focus({preventScroll:true});t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch{}t.readOnly=false;t.blur();
   return ok}
+
+/* Regras do corpo: limpa os pontos lidos, conta as repeticoes e julga so o que a camara ve.
+   Sem DOM nem globais da app, para correr em node. O texto sai na lingua pedida ('en' | 'pt'). */
+const BODY=(()=>{
+const IDX={ear:0,sh:2,el:4,wr:6,hip:8,kn:10,an:12,hl:14,toe:16};
+const P=(name,s)=>IDX[name]+(s?1:0);                     // s: 0 = esquerdo, 1 = direito
+const J=[7,8,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];   // indices do MediaPipe
+const LIFTS={'Back squat':'squat','Pause squat':'squat','Low bar squat':'squat',
+  'Bench press':'bench','Paused bench':'bench','Touch and go bench':'bench','Close grip bench':'bench',
+  'Deadlift':'dead','Sumo deadlift':'dead','Deficit deadlift':'dead','Block pull':'dead'};
+const GAP=.4, HALF=.15, HYS=.3, SEEN=3, DEG=180/Math.PI;
+const UNS=new Set(['hips','heel','forearm','bar','sym']); // sem fonte: nunca passam de "limite"
+const IDS={squat:['depth','lockout','hips','heel','sym'],bench:['elbow','press','forearm','sym'],dead:['lockout','hips','bar','sym']};
+const PART={depth:'hips',lockout:'knees',press:'arms',elbow:'arms',hips:'hips',heel:'feet',forearm:'arms',bar:'bar',sym:'other'};
+const RANK={ok:0,edge:1,fix:2};
+const fin=v=>Number.isFinite(v);
+const med=a=>{const b=a.filter(fin).sort((x,y)=>x-y);return b.length?b[b.length>>1]:NaN};
+const pct=(a,p)=>{const b=a.filter(fin).sort((x,y)=>x-y);return b.length?b[Math.round(p*(b.length-1))]:NaN};
+const dst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const ang=(a,b,c)=>{const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];const d=Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1]);
+  return d?Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/d)))*DEG:NaN};
+const r1=v=>Math.round(v*10)/10, r2=v=>Math.round(v*100)/100, r3=v=>Math.round(v*1000)/1000, r4=v=>Math.round(v*1e4)/1e4;
+
+/* pixels: x,y em pixeis da imagem; NaN quando o ponto nao se ve (vis < .5) */
+function toPx(raw){
+  return raw.p.map(q=>{
+    if(!q)return null;
+    const f={x:new Float64Array(18),y:new Float64Array(18),v:new Float64Array(18)};
+    for(let k=0;k<18;k++){const v=+q[3*k+2];f.v[k]=v;f.x[k]=v>=.5?q[3*k]*raw.w:NaN;f.y[k]=v>=.5?q[3*k+1]*raw.h:NaN}
+    return f;
+  });
+}
+/* troca esquerda/direita das pernas e dos bracos quando o MediaPipe as troca numa vista de lado */
+function unswap(F,S){
+  for(const g of [['hip','kn','an','hl','toe'],['sh','el','wr']]){
+    const pr=g.map(n=>[P(n,0),P(n,1)]), last={};
+    for(const f of F){
+      if(!f)continue;
+      let s0=0,s1=0,c=0;
+      for(const [l,r] of pr){
+        const a=[f.x[l],f.y[l]],b=[f.x[r],f.y[r]];
+        if(last[l]&&last[r]&&fin(a[0])&&fin(b[0])){c++;s0+=dst(a,last[l])+dst(b,last[r]);s1+=dst(a,last[r])+dst(b,last[l])}
+      }
+      if(c&&s1<s0-.25*S*c)for(const [l,r] of pr){
+        for(const A of [f.x,f.y,f.v]){const t=A[l];A[l]=A[r];A[r]=t}
+      }
+      for(const [l,r] of pr){for(const k of [l,r])if(fin(f.x[k]))last[k]=[f.x[k],f.y[k]]}
+    }
+  }
+}
+/* um ponto que salta e volta (os vizinhos estao perto um do outro) e tirado */
+function spikes(F,t,S){
+  const thr=.25*S;
+  for(let k=0;k<18;k++){
+    const ids=[];for(let i=0;i<F.length;i++)if(F[i]&&fin(F[i].x[k]))ids.push(i);
+    for(let j=1;j<ids.length-1;j++){
+      const a=ids[j-1],b=ids[j],c=ids[j+1];
+      if(t[b]-t[a]>GAP||t[c]-t[b]>GAP)continue;
+      const pa=[F[a].x[k],F[a].y[k]],pb=[F[b].x[k],F[b].y[k]],pc=[F[c].x[k],F[c].y[k]];
+      if(dst(pa,pb)>thr&&dst(pb,pc)>thr&&dst(pa,pc)<thr/2)F[b].x[k]=F[b].y[k]=NaN;
+    }
+  }
+}
+/* minimos quadrados de grau 2 (5 ou mais pontos) ou 1 (3 e 4) no tempo 0: a curva passa no ponto central sem atraso */
+function fit0(ts,ys){
+  const n=ts.length; if(n<3)return null;
+  const m=n>=5?3:2, A=[],b=[];
+  for(let r=0;r<m;r++){A.push(new Array(m).fill(0));b.push(0)}
+  for(let j=0;j<n;j++){const pw=[1,ts[j],ts[j]*ts[j]];for(let r=0;r<m;r++){b[r]+=pw[r]*ys[j];for(let c=0;c<m;c++)A[r][c]+=pw[r]*pw[c]}}
+  for(let c=0;c<m;c++){
+    let p=c;for(let r=c+1;r<m;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+    [A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+    const d=A[c][c];if(!d)return null;
+    for(let r=c+1;r<m;r++){const f=A[r][c]/d;for(let k=c;k<m;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}
+  }
+  const x=new Array(m).fill(0);
+  for(let r=m-1;r>=0;r--){let s=b[r];for(let k=r+1;k<m;k++)s-=A[r][k]*x[k];x[r]=s/A[r][r]}
+  return x[0];
+}
+/* pontos da serie: fill de lacunas ate .4 s, depois suavizacao centrada de +-.15 s */
+function clean(F,t,n){
+  const X=[],Y=[],RL=[],VV=[];
+  for(let k=0;k<18;k++){
+    const xs=new Float64Array(n).fill(NaN),ys=new Float64Array(n).fill(NaN),rl=new Uint8Array(n),vv=new Float64Array(n);
+    for(let i=0;i<n;i++)if(F[i]&&fin(F[i].x[k])){xs[i]=F[i].x[k];ys[i]=F[i].y[k];rl[i]=1;vv[i]=F[i].v[k]}
+    const idx=[];for(let i=0;i<n;i++)if(rl[i])idx.push(i);
+    for(let j=0;j<idx.length-1;j++){
+      const i0=idx[j],i1=idx[j+1];
+      if(i1-i0>1&&t[i1]-t[i0]<=GAP)for(let i=i0+1;i<i1;i++){
+        const a=(t[i]-t[i0])/(t[i1]-t[i0]);
+        xs[i]=xs[i0]+a*(xs[i1]-xs[i0]);ys[i]=ys[i0]+a*(ys[i1]-ys[i0]);vv[i]=.5;
+      }
+    }
+    const sx=new Float64Array(n).fill(NaN),sy=new Float64Array(n).fill(NaN);
+    for(let i=0;i<n;i++){
+      if(!fin(xs[i]))continue;
+      const ts=[],px=[],py=[];
+      for(let j=i;j>=0&&t[i]-t[j]<=HALF;j--)if(fin(xs[j])){ts.push(t[j]-t[i]);px.push(xs[j]);py.push(ys[j])}
+      for(let j=i+1;j<n&&t[j]-t[i]<=HALF;j++)if(fin(xs[j])){ts.push(t[j]-t[i]);px.push(xs[j]);py.push(ys[j])}
+      const fx=fit0(ts,px),fy=fit0(ts,py);
+      sx[i]=fx==null?xs[i]:fx;sy[i]=fy==null?ys[i]:fy;
+    }
+    X.push(sx);Y.push(sy);RL.push(rl);VV.push(vv);
+  }
+  return {X,Y,RL,VV};
+}
+/* o que sobra de um ponto para escrever no ficheiro: normalizado, null quando nao ha */
+function outP(W,H,n,get){
+  const p=[];
+  for(let i=0;i<n;i++){
+    const a=new Array(54).fill(null);let any=false;
+    for(let k=0;k<18;k++){const q=get(i,k);if(q){any=true;a[3*k]=r4(q[0]/W);a[3*k+1]=r4(q[1]/H);a[3*k+2]=r2(q[2])}else a[3*k+2]=0}
+    p.push(any?a:null);
+  }
+  return p;
+}
+/* turning points com histerese: maximos e minimos confirmados */
+function turns(vi,s,h){
+  const out=[];if(vi.length<2)return out;
+  let mode=0,hi=-Infinity,hiI=-1,lo=Infinity,loI=-1;
+  for(const i of vi){
+    const v=s[i];
+    if(v>hi){hi=v;hiI=i}
+    if(v<lo){lo=v;loI=i}
+    if(mode===0){
+      if(hi-lo>=h){
+        if(loI<hiI){out.push({i:loI,type:'min'});mode=1}
+        else{out.push({i:hiI,type:'max'});mode=-1}
+      }
+    }else if(mode===1){
+      if(hi-v>=h){out.push({i:hiI,type:'max'});mode=-1;lo=v;loI=i}
+    }else if(v-lo>=h){out.push({i:loI,type:'min'});mode=1;hi=v;hiI=i}
+  }
+  // o video acaba ja a descer do topo (a descida ainda nao chega a h): o topo conta se foi atingido e nao e a ultima imagem (um pico no fim e um salto do ponto)
+  if(mode===1&&hi-lo>=h&&hi>=.8&&hiI<vi[vi.length-1])out.push({i:hiI,type:'max'});
+  return out;
+}
+/* erro de um angulo lido na imagem: 8 a 15 graus. Direito = ate um erro de 180; dobrado = a mais de dois */
+const lockSt=a=>a>=165?'ok':a>=150?'edge':'fix';
+const TOP=.93, LOW=.06;   // chegou ao topo; ainda no fundo (em parte do percurso)
+
+function read(raw,o={}){
+  const lift=['squat','bench','dead'].includes(o.lift)?o.lift:'squat';
+  const tall=+o.tall>0?+o.tall:0;
+  const n=raw.p.length, t=raw.t.map(Number), W=raw.w, H=raw.h;
+  const B={v:1,w:W,h:H,D:raw.D,lift,side:0,view:'side',face:1,cm:0,t:t.map(r3),p:[],sig:[],kn:[],hp:[],el:[],tk:[],reps:[],ck:[],why:''};
+  const seen0=raw.p.filter(q=>q).length;
+  const F=toPx(raw);
+  if(!seen0){B.why='nobody';B.p=outP(W,H,n,()=>null);return fillNull(B,n)}
+  if(seen0<5||raw.D<1.5){B.why='short';B.p=outP(W,H,n,()=>null);return fillNull(B,n)}
+  // escala e vista a partir dos pontos lidos
+  const mid=(f,a,b)=>{const pa=[f.x[a],f.y[a]],pb=[f.x[b],f.y[b]];return fin(pa[0])&&fin(pb[0])?[(pa[0]+pb[0])/2,(pa[1]+pb[1])/2]:null};
+  const trunk=[],shw=[];
+  for(const f of F){if(!f)continue;const ms=mid(f,P('sh',0),P('sh',1)),mh=mid(f,P('hip',0),P('hip',1));
+    if(ms&&mh)trunk.push(dst(ms,mh));
+    // largura dos ombros perpendicular ao tronco: quase zero de lado, igual ao tronco de frente
+    if(ms&&mh&&fin(f.x[P('sh',0)])&&fin(f.x[P('sh',1)])){const tl=dst(ms,mh);if(tl>0){
+      const ux=(ms[0]-mh[0])/tl,uy=(ms[1]-mh[1])/tl,dx=f.x[P('sh',0)]-f.x[P('sh',1)],dy=f.y[P('sh',0)]-f.y[P('sh',1)];
+      shw.push(Math.abs(dx*uy-dy*ux))}}}
+  const S=med(trunk);
+  if(!(S>0)){B.why='nobody';B.p=outP(W,H,n,()=>null);return fillNull(B,n)}
+  const ratio=med(shw)/S;
+  const view=ratio<.35?'side':ratio>.7?'front':'angle';
+  B.view=view;
+  if(view!=='front')unswap(F,S);
+  spikes(F,t,S);
+  const {X,Y,RL,VV}=clean(F,t,n);
+  const seen=(i,k)=>{for(let d=-SEEN;d<=SEEN;d++){const j=i+d;if(j>=0&&j<n&&RL[k][j])return true}return false};
+  const at=(k,i)=>fin(X[k][i])?[X[k][i],Y[k][i]]:null;
+  // lado mais perto da camara: o de mais pontos vistos
+  const score=s=>(lift==='bench'?[P('sh',s),P('el',s),P('wr',s)]:[P('sh',s),P('hip',s),P('kn',s)]).reduce((a,k)=>a+VV[k].reduce((c,v,i)=>c+(RL[k][i]?v:0),0),0);   // a soma da visibilidade dos pontos vistos
+  const side=score(1)>score(0)?1:0;
+  B.side=side;
+  const see=(name,i,s)=>{const k=P(name,s);return seen(i,k)?at(k,i):null};       // so se o ponto foi visto de perto
+  const any=(name,i,s)=>{const a=at(P(name,s),i);return a||at(P(name,1-s),i)};   // lado perto, ou o outro se faltar
+  const near=(name,i)=>see(name,i,side);
+  // face: para onde aponta (pes na agachamento e no peso morto, cabeca no supino)
+  let fw=0;
+  for(let i=0;i<n;i++){
+    if(lift==='bench'){const a=see('sh',i,side),b=see('hip',i,side);if(a&&b)fw+=Math.sign(a[0]-b[0])}
+    else{const a=see('toe',i,side),b=see('hl',i,side);if(a&&b)fw+=Math.sign(a[0]-b[0])}
+  }
+  B.face=fw<0?-1:1;
+  // distancias em pixeis: coxa e tronco do lado perto, com fallback
+  const thighs=[],uppers=[];
+  for(let i=0;i<n;i++){const h=any('hip',i,side),k=any('kn',i,side),s=any('sh',i,side),e=any('el',i,side);
+    if(h&&k)thighs.push(dst(h,k));if(s&&e)uppers.push(dst(s,e))}
+  const T=med(thighs), U=med(uppers)||S*.5;
+  // sinal-chave por imagem: 1 em cima, 0 em baixo, pelo intervalo de cada levantamento
+  const u=new Array(n).fill(NaN);
+  for(let i=0;i<n;i++){
+    if(lift==='squat'){const h=any('hip',i,side);if(h)u[i]=-h[1]}
+    // so o lado perto: trocar de lado a meio muda a distancia de repente (a mao do outro lado esta noutro sitio)
+    else if(lift==='bench'){const w=near('wr',i),s=near('sh',i);if(w&&s)u[i]=dst(w,s)}
+    else{const w=near('wr',i);const a=near('an',i)||near('hl',i)||near('toe',i);if(w&&a)u[i]=a[1]-w[1]}
+  }
+  const lo=pct(u,.05),hi=pct(u,.95),span=hi-lo;
+  const minTravel=lift==='bench'?.5*U:lift==='dead'?.4*T:.2*T;
+  const sig=u.map(v=>fin(v)&&span>0?(v-lo)/span:null);
+  const fps=n>1?(n-1)/Math.max(1e-6,t[n-1]-t[0]):15;
+  B.sig=sig.map(v=>v==null?null:r3(v));
+  // escala em cm, so com a altura: comprimento de coxa+canela em pe (1 / 0.491 da altura)
+  const legs=[];
+  for(let i=0;i<n;i++){if(sig[i]==null||sig[i]<.8)continue;const h=any('hip',i,side),k=any('kn',i,side),a=any('an',i,side);if(h&&k&&a)legs.push(dst(h,k)+dst(k,a))}
+  const LEG=med(legs.length>3?legs:[]) ;
+  const Lall=[];for(let i=0;i<n;i++){const h=any('hip',i,side),k=any('kn',i,side),a=any('an',i,side);if(h&&k&&a)Lall.push(dst(h,k)+dst(k,a))}
+  const legPx=fin(LEG)?LEG:med(Lall);
+  B.cm=tall&&legPx>0&&(lift!=='bench'||view==='side')?r4(tall/(legPx/.491)):0;   // deitado de angulo, a perna aparece encurtada e a escala mentia; em pe, a perna e vertical e a escala serve
+  const cm=B.cm;
+  // angulos por imagem (lado perto); de frente nao se medem
+  const sag=view!=='front';
+  for(let i=0;i<n;i++){
+    const h=sag?near('hip',i):null,k=sag?near('kn',i):null,a=sag?near('an',i):null,s=sag?near('sh',i):null,e=sag?near('el',i):null,w=sag?near('wr',i):null;
+    B.kn.push(h&&k&&a?r1(ang(h,k,a)):null);
+    B.hp.push(s&&h&&k?r1(ang(s,h,k)):null);
+    B.el.push(s&&e&&w?r1(ang(s,e,w)):null);
+    B.tk.push(s&&h?r1(Math.atan2(Math.abs(s[0]-h[0]),h[1]-s[1])*DEG):null);
+  }
+  if(!sag){B.kn=B.kn.map(()=>null);B.hp=B.hp.map(()=>null);B.el=B.el.map(()=>null);B.tk=B.tk.map(()=>null)}
+  // repeticoes: min (fundo) seguido de max (topo); o video pode cortar no inicio ou no fim
+  let vi=[];for(let i=0;i<n;i++)if(sig[i]!=null)vi.push(i);
+  let reps=[], why='', lost=0;
+  if(!(span>=minTravel)||vi.length<5)why='noreps';
+  else{
+    const seq=turns(vi,sig,HYS), i0=vi[0], i1=vi[vi.length-1];
+    if(sig[i0]<=.2&&seq[0]?.type!=='min')seq.unshift({i:i0,type:'min'});
+    else if(sig[i0]>=.8&&seq[0]?.type!=='max')seq.unshift({i:i0,type:'max'});
+    if(sig[i1]<=.2&&seq.at(-1)?.type!=='min')seq.push({i:i1,type:'min'});
+    else if(sig[i1]>=.8&&seq.at(-1)?.type!=='max')seq.push({i:i1,type:'max'});
+    const val=j=>sig[j]==null?NaN:sig[j];
+    // anda de i para o lado d enquanto a condicao se mantem; as imagens sem leitura nao contam
+    const walk=(i,d,to,ok)=>{let k=i;for(let j=i+d;d>0?j<=to:j>=to;j+=d){if(sig[j]==null)continue;if(!ok(sig[j]))break;k=j}return k};
+    const find=(i,d,to,ok)=>{for(let j=i;d>0?j<=to:j>=to;j+=d)if(sig[j]!=null&&ok(sig[j]))return j;return to};
+    for(let k=0;k+1<seq.length;k++){
+      if(seq[k].type!=='min'||seq[k+1].type!=='max')continue;
+      const m=seq[k].i, pk=seq[k+1].i, low=val(m)+LOW, tp=Math.min(TOP,val(pk));
+      const h1=walk(m,-1,k?seq[k-1].i:i0,v=>v<=low), h2=walk(m,1,pk,v=>v<=low), top=find(m,1,pk,v=>v>=tp);
+      let q;
+      if(lift==='dead'){          // do chao: sobe, para em cima, desce
+        const end=k+2<seq.length?seq[k+2].i:i1, t2=walk(top,1,end,v=>v>=tp-.03), dn=find(t2,1,end,v=>v<=.1), down=val(dn)<=.2;
+        q={a:h2,h1:top,h2:t2,b:down?dn:t2,mi:h2,bi:top};
+      }else q={a:find(m,-1,k?seq[k-1].i:i0,v=>v>=TOP),h1,h2,b:top,mi:m,bi:top};   // do topo: desce, sobe
+      // ninguem lido durante mais de 1 s: nao se sabe o que se passou, nao conta
+      let hole=false,last=t[q.a];for(let j=q.a;j<=q.b;j++)if(sig[j]!=null){if(t[j]-last>1)hole=true;last=t[j]}
+      if(hole){lost++;continue}
+      if(t[top]-t[h2]<.3)continue;          // subida impossivel de tao rapida: um ponto que saltou
+      const f1=r2(t[q.h1]-t[q.a]), f2=r2(t[q.b]-t[q.h2]), hold=r2(t[q.h2]-t[q.h1]), dead=lift==='dead';
+      const up=dead?f1:f2, ww=P('wr',side), way=lift==='bench'?Y[ww][m]-Y[ww][top]:u[top]-u[m];   // no supino conta o que a mao subiu
+      const rom=cm&&fin(way)&&way>0?r1(way*cm):0;
+      reps.push({a:t[q.a],b:t[q.b],m:(t[q.h1]+t[q.h2])/2,mi:q.mi,bi:q.bi,dn:dead?f2:f1,up,hold,rom,low:m>i0||val(m)<=.1,vel:rom&&up?r2(rom/100/up):0,k:{},st:'na'});
+    }
+    // a serie acaba a meio de uma repeticao: nao conta, mas diz-se
+    const z=seq.at(-1); if(z?.type==='min'&&(val(i1)-val(z.i)>.25||lift!=='dead'&&val(i1)<.5))B.part=1;
+  }
+  // julgamento de cada repeticao, so com os pontos vistos no momento
+  const ckIds=IDS[lift];
+  for(const r of reps){
+    const put=(id,st,v,pt,fi)=>{
+      if(!sag)return;
+      if(!r.low&&fi!==r.bi&&id!=='lockout')return;      // o video comecou ja a subir: o fundo nao se viu
+      if(UNS.has(id)&&st==='fix')st='edge';
+      r.k[id]={v,st,pt,fi};
+    };
+    const m=r.mi,b=r.bi;
+    if(!sag){
+      const L=see(lift==='bench'||lift==='dead'?'wr':'hip',m,0),R=see(lift==='bench'||lift==='dead'?'wr':'hip',m,1);
+      if(L&&R){const dif=Math.abs(L[1]-R[1]);const thr=lift==='squat'?.05*T:.08*U;r.k.sym={v:cm?r1(dif*cm):null,st:dif>thr?'edge':'ok',pt:P(lift==='squat'?'hip':'wr',side),fi:m}}
+    }else{
+      if(lift==='squat'||lift==='dead'){
+        const i1=Math.min(n-1,m+Math.max(1,Math.round(.4*(b-m))));
+        const h0=near('hip',m),k0=near('kn',m),h1=near('hip',i1),s0=near('sh',m),s1=near('sh',i1);
+        if(lift==='squat'&&h0&&k0){const dd=Math.round(Math.atan2(h0[1]-k0[1],Math.abs(h0[0]-k0[0]))*DEG);   // graus inteiros: o que se julga é o que se mostra
+          const w=view==='angle'?1.5:1;   // de angulo a coxa aparece mais curta e a inclinacao parece maior
+          put('depth',dd>=8*w?'ok':dd>-8*w?'edge':'fix',r1(dd),P('hip',side),m)}
+        if(h0&&h1&&s0&&s1){const dh=h1[1]-h0[1],ds=s1[1]-s0[1];
+          put('hips',dh<-.1*T&&(ds>=0||dh/ds>1.6)?'edge':'ok',null,P('hip',side),i1)}
+        if(lift==='squat'){           // o calcanhar em relacao a ponta do pe: um telemovel que treme mexe os dois
+          const rel=j=>{const h=near('hl',j),e=near('toe',j);return h&&e?h[1]-e[1]:NaN}, now=rel(m);
+          const base=med(Array.from({length:n},(_,j)=>sig[j]!=null&&sig[j]>=.8?rel(j):NaN)), up_=base-now;
+          if(fin(up_))put('heel',up_>.1*T?'edge':'ok',null,P('hl',side),m)}
+        // o fim do movimento: a melhor extensao perto do topo (o maximo de sinal pode cair no inicio da descida)
+        let best=null;
+        for(let j=Math.max(m,b-Math.round(.5*fps));j<=Math.min(n-1,b+Math.round(.5*fps));j++){
+          if(sig[j]==null||sig[j]<.85)continue;
+          const kj=near('kn',j),aj=near('an',j),hj=near('hip',j),sj=near('sh',j);
+          if(!(hj&&kj&&aj))continue;
+          const v=lift==='dead'?(sj?Math.min(ang(hj,kj,aj),ang(sj,hj,kj)):NaN):ang(hj,kj,aj);
+          if(fin(v)&&(best==null||v>best.v))best={v,j};
+        }
+        if(best)put('lockout',lockSt(Math.round(best.v)),Math.round(best.v),P('kn',side),best.j);
+        if(lift==='dead'&&view==='side'){const w=near('wr',m),hl=near('hl',m),e=near('toe',m);   // de angulo, a mao de perto aparece deslocada
+          if(w&&hl&&e)put('bar',(w[0]-(hl[0]+e[0])/2)*B.face>.2*T?'edge':'ok',null,P('wr',side),m)}
+      }else{
+        const e0=near('el',m),s0=near('sh',m),w0=near('wr',m);
+        if(e0&&s0){const d=e0[1]-s0[1],mg=(view==='angle'?.2:.1)*U;put('elbow',d>=mg?'ok':d>=-mg?'edge':'fix',null,P('el',side),m)}
+        if(e0&&w0){const dev=Math.round(Math.atan2(Math.abs(w0[0]-e0[0]),Math.abs(w0[1]-e0[1]))*DEG);put('forearm',dev>25?'edge':'ok',r1(dev),P('wr',side),m)}
+        const eB=near('el',b),sB=near('sh',b),wB=near('wr',b);
+        if(eB&&sB&&wB){const v=Math.round(ang(sB,eB,wB));put('press',lockSt(v),v,P('el',side),b)}
+      }
+    }
+    // o pior estado da repeticao
+    let worst=null;for(const id in r.k){const st=r.k[id].st;if(!worst||RANK[st]>RANK[worst])worst=st}
+    r.st=worst||'na';
+  }
+  // o pior estado de cada verificacao em todas as repeticoes
+  const ck=[];
+  const pts=[];
+  for(const id of ckIds){
+    let best=null,ri=-1;
+    reps.forEach((r,j)=>{const c=r.k[id];if(c&&(!best||RANK[c.st]>RANK[best.st])){best=c;ri=j}});
+    const u_=['depth','lockout','press','forearm'].includes(id)?'°':cm&&id==='sym'?'cm':'';
+    if(!best){ck.push({id,st:'na',rep:-1,s:0,v:null,u:u_,pt:-1,fi:-1});continue}
+    ck.push({id,st:best.st,rep:ri,s:t[best.fi],v:best.v,u:u_,pt:best.pt,fi:best.fi});
+  }
+  B.ck=ck;
+  B.reps=reps.map(r=>({a:r2(r.a),b:r2(r.b),m:r2(r.m),dn:r.dn,up:r.up,hold:r.hold,rom:r.rom,vel:r.vel,k:Object.fromEntries(Object.entries(r.k).map(([id,c])=>[id,{v:c.v,st:c.st}])),st:r.st}));
+  // saida: pontos limpos, sinais e angulos por imagem
+  B.p=outP(W,H,n,(i,k)=>{const x=X[k][i],y=Y[k][i];return fin(x)?[x,y,VV[k][i]]:null});
+  if(lost)B.gap=lost;   // repeticoes com o corpo perdido a meio: nao contam, mas diz-se
+  if(!reps.length)why=lost||seen0<n*.6?'lost':vi.length<seen0*.6?'cut':'noreps';
+  B.why=why;
+  if(why)B.ck=ck;
+  return B;
+}
+function fillNull(B,n){B.t=B.t.length?B.t:new Array(n).fill(0);B.sig=new Array(n).fill(null);B.kn=new Array(n).fill(null);B.hp=new Array(n).fill(null);B.el=new Array(n).fill(null);B.tk=new Array(n).fill(null);B.ck=[];B.reps=[];B.cm=0;return B}
+
+/* tempo: posicao interpolada, usada 30 vezes por segundo; devolve sempre o mesmo vetor p */
+const BUF=new Array(54);
+function at(B,t){
+  const T=B.t,n=T.length;
+  if(!n)return{p:null,sig:null,kn:null,hp:null,el:null,tk:null,rep:-1,n:0,ph:'',ps:0};
+  let i0,i1,f=0;
+  if(t<=T[0]){i0=i1=0}else if(t>=T[n-1]){i0=i1=n-1}
+  else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m}i0=lo;i1=hi;f=(t-T[lo])/(T[hi]-T[lo])}
+  const L=(a,b)=>{if(a==null&&b==null)return null;if(a==null)return b;if(b==null)return a;return a+(b-a)*f};
+  const pa=B.p[i0],pb=B.p[i1];
+  let p=null;
+  if(pa&&pb){p=BUF;for(let k=0;k<54;k++){const a=pa[k],b=pb[k];p[k]=a==null||b==null?(f<.5?a:b):a+(b-a)*f}}
+  else if(pa||pb)p=pa||pb;
+  let rep=-1,cnt=0;
+  B.reps.forEach((r,j)=>{if(t>=r.a&&t<=r.b)rep=j;if(r.b<=t)cnt++});
+  let ph='', ps=0;            // fase e quando comecou; no peso morto sobe-se primeiro
+  if(rep>=0){const r=B.reps[rep],h=r.hold/2,d=B.lift==='dead';if(t<r.m-h){ph=d?'up':'dn';ps=r.a}else if(t>r.m+h){ph=d?'dn':'up';ps=r.m+h}else{ph='hold';ps=r.m-h}}
+  return{p,sig:L(B.sig[i0],B.sig[i1]),kn:L(B.kn[i0],B.kn[i1]),hp:L(B.hp[i0],B.hp[i1]),el:L(B.el[i0],B.el[i1]),tk:L(B.tk[i0],B.tk[i1]),rep,n:cnt,ph,ps};
+}
+
+/* textos: [titulo, o que se ve, o que fazer]; %v e o numero em graus */
+const TXT={
+  depth:{fix:[['Not deep enough','At the bottom the hip is above the top of the knee.','Go down until the hip crease is below the top of the knee.'],['Falta profundidade','No fundo, a anca está acima do topo do joelho.','Desce até a prega da anca ficar abaixo do topo do joelho.']],
+    edge:[['Depth on the line','At the bottom the hip is about level with the knee. The camera is not exact here.','Go a little lower and keep that depth on every rep.'],['Profundidade no limite','No fundo a anca está quase ao nível do joelho. A câmara não é exata aqui.','Desce um pouco mais e mantém essa profundidade em todas.']],
+    ok:[['Good depth','At the bottom the hip is below the top of the knee.','Keep the same depth on every rep.'],['Boa profundidade','No fundo a anca está abaixo do topo do joelho.','Mantém a mesma profundidade em todas as repetições.']]},
+  lockout:{fix:[['Stand all the way up','At the top the knee or hip is still bent, at %v°.','Lock the knees and hips at the top before the next rep.'],['Acaba de pé, bem esticado','No topo o joelho ou a anca continuam dobrados, a %v°.','Estende joelhos e ancas no topo antes da repetição seguinte.']],
+    edge:[['Almost locked out','At the top the knee or hip is at %v°. The camera can be 10 to 15 degrees off.','Finish each rep standing tall.'],['Quase esticado no topo','No topo o joelho ou a anca estão a %v°. A câmara pode falhar 10 a 15 graus.','Acaba cada repetição de pé e direito.']],
+    ok:[['Locked out at the top','At the top the knee and hip are straight, at %v°.','Keep that finish on every rep.'],['Esticado no topo','No topo o joelho e a anca estão esticados, a %v°.','Mantém esse fim em todas as repetições.']]},
+  knee:{fix:[['Stand all the way up','At the top the knee is still bent, at %v°.','Lock the knees at the top before the next rep.'],['Acaba de pé','No topo o joelho continua dobrado, a %v°.','Estica os joelhos no topo antes da repetição seguinte.']],
+    edge:[['Almost straight at the top','At the top the knee is at %v°. The camera can be 10 to 15 degrees off.','Finish each rep standing tall.'],['Quase esticado no topo','No topo o joelho está a %v°. A câmara pode falhar 10 a 15 graus.','Acaba cada repetição de pé, bem esticado.']],
+    ok:[['Straight at the top','At the top the knee is straight, at %v°.','Keep that finish on every rep.'],['Esticado no topo','No topo o joelho está esticado, a %v°.','Acaba assim em todas as repetições.']]},
+  hips:{edge:[['Hips rise first','At the start of the lift the hips go up faster than the shoulders.','Push the floor away with the whole foot and rise with the chest.'],['A anca sobe primeiro','No início do movimento a anca sobe mais depressa que os ombros.','Empurra o chão com o pé todo e sobe com o peito.']],
+    ok:[['Hips and chest rise together','At the start of the lift the hips and shoulders move together.','Keep it that way.'],['Anca e peito sobem juntos','No início do movimento a anca e os ombros andam juntos.','Mantém assim.']]},
+  heel:{edge:[['Heels come off the floor','At the bottom the heel rises off the floor.','Spread the foot and keep the weight over the midfoot.'],['Os calcanhares saem do chão','No fundo o calcanhar sai do chão.','Abre o pé e mantém o peso no meio do pé.']],
+    ok:[['Feet stay flat','The heels are not seen to rise.','Keep the weight through the whole foot.'],['Pés assentes','Não se vê o calcanhar a subir.','Mantém o peso no pé todo.']]},
+  elbow:{fix:[['Elbows too high at the bottom','At the bottom the elbows are above the shoulder line.','Lower the bar until the elbows are at or below the shoulders.'],['Cotovelos altos no fundo','No fundo os cotovelos estão acima da linha dos ombros.','Baixa a barra até os cotovelos ficarem ao nível ou abaixo dos ombros.']],
+    edge:[['Elbows on the line','At the bottom the elbows are about level with the shoulders.','Lower the bar a little more to the chest.'],['Cotovelos no limite','No fundo os cotovelos estão quase ao nível dos ombros.','Desce a barra um pouco mais até ao peito.']],
+    ok:[['Elbows below the shoulders','At the bottom the elbows are at or below the shoulder line.','Keep the same bar path every rep.'],['Cotovelos abaixo dos ombros','No fundo os cotovelos estão ao nível ou abaixo da linha dos ombros.','Mantém a mesma trajetória da barra.']]},
+  press:{fix:[['Lock out the elbows','At the top the elbow is still bent, at %v°.','Press until the arms are straight before lowering.'],['Estende os cotovelos','No topo o cotovelo continua dobrado, a %v°.','Empurra até os braços ficarem esticados antes de descer.']],
+    edge:[['Almost locked out','At the top the elbow is at %v°. The camera can be 10 to 15 degrees off.','Finish each press with straight arms.'],['Quase esticado','No topo o cotovelo está a %v°. A câmara pode falhar 10 a 15 graus.','Acaba cada supino com os braços esticados.']],
+    ok:[['Arms straight at the top','At the top the elbow is straight, at %v°.','Keep that finish.'],['Braços esticados no topo','No topo o cotovelo está esticado, a %v°.','Mantém esse fim.']]},
+  forearm:{edge:[['Forearms not vertical','At the bottom the forearm leans %v° from vertical.','Keep the bar over the wrists at the chest.'],['Antebraços fora da vertical','No fundo o antebraço está inclinado %v° da vertical.','Mantém a barra por cima dos pulsos no peito.']],
+    ok:[['Forearms vertical','At the bottom the forearm is close to vertical.','Keep it.'],['Antebraços na vertical','No fundo o antebraço está perto da vertical.','Mantém.']]},
+  bar:{edge:[['Bar in front of midfoot','Off the floor the hand is in front of the middle of the foot.','Keep the bar close to the shins from the floor.'],['Barra à frente do meio do pé','Ao sair do chão, a mão está à frente do meio do pé.','Mantém a barra junto às canelas desde o chão.']],
+    ok:[['Bar over midfoot','At the bottom the bar is over the middle of the foot.','Keep it there.'],['Barra sobre o meio do pé','No fundo a barra está sobre o meio do pé.','Mantém.']]},
+  sym:{edge:[['Uneven sides','The two sides are at different heights at the bottom.','Check the bar is level and the weight even on both sides.'],['Lados desalinhados','Os dois lados estão a alturas diferentes no fundo.','Confirma que a barra está nivelada e o peso igual dos dois lados.']],
+    ok:[['Sides level','No clear difference between the two sides.','Keep it.'],['Lados alinhados','Não se vê diferença entre os dois lados.','Mantém.']]}
+};
+const HIDE={
+  side:['From the side we cannot see the curve of the back, the knees caving in or the bar touching the chest.','De lado não se vê a curva das costas, os joelhos para dentro nem o toque da barra no peito.'],
+  angle:['From this angle the degrees are approximate. The curve of the back and knees caving in are not seen. Side on is better.','Deste ângulo os graus são aproximados. A curva das costas e os joelhos para dentro não se veem. De lado é melhor.'],
+  front:['From the front we only check the sides. Depth and lockout need a side view.','De frente só se vê os lados. A profundidade e o fim do movimento pedem vista de lado.']
+};
+function say(c,B,lang){
+  const L=lang==='pt'?1:0;
+  const e=TXT[c.id==='lockout'&&B.lift==='squat'?'knee':c.id]?.[c.st];
+  if(!e)return{t:'',see:'',cue:''};
+  const x=e[L];
+  const v=c.v==null?'':String(Math.round(c.v));
+  return{t:x[0],see:x[1].replace('%v',v),cue:x[2]};
+}
+const f1=v=>Math.floor(v*10+1e-9)/10, dur=r=>r1(f1(r.b)-f1(r.a));   // a duracao de uma repeticao, igual no contador do filme e no painel
+function sum(B,lang){
+  const L=lang==='pt'?1:0;
+  const ck=B.ck||[];
+  const ok=ck.find(c=>c.st==='ok');
+  const list=ck.filter(c=>c.st==='fix').concat(ck.filter(c=>c.st==='edge')).slice(0,3);
+  const items=list.map(c=>{
+    const s=say(c,B,lang);
+    const q=c.fi>=0&&c.pt>=0&&B.p[c.fi]?[B.p[c.fi][3*c.pt],B.p[c.fi][3*c.pt+1],.06]:null;
+    return{s:r1(c.s),title:s.t,see:s.see,cue:s.cue,sure:'medium',part:PART[c.id]||'other',spot:q&&q[0]!=null?q:null};
+  });
+  // tempos arredondados para baixo a 0,1 s: uma repeticao que acaba onde a seguinte comeca nao perde a seguinte (cleanFix compara com o fim ja arredondado)
+  return{good:ok?say(ok,B,lang).see:'',hide:HIDE[B.view][L],next:list[0]?say(list[0],B,lang).cue:'',items:items.map(x=>({...x,s:f1(x.s)})),reps:B.reps.map(r=>[f1(r.a),f1(r.b)])};
+}
+return{J,P,lifts:LIFTS,read,at,say,sum,dur,IDS};
+})();
+
+
+// Leitura do corpo: MediaPipe Pose Landmarker "full" no próprio aparelho, foto a foto. Nada sai do telemóvel.
+const BODYD='./pose-7a3ba94cbb';
+const BODYJ=[7,8,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];   // 18 pontos, ordem de BODY.J
+let BODYM=null,BODYB=null,BODYL=null,BODYDEV='',BODYA=null,BODYIDLE=0,BODYTS=-1,BODYON=null;
+const BODYLOG=[];   // o que mudou de aparelho e porquê (para testes)
+
+const bodyTick=()=>new Promise(y=>setTimeout(y,0));
+function bodyDone(){clearTimeout(BODYIDLE);BODYIDLE=setTimeout(bodyFree,60000)}
+function bodyFree(){
+  clearTimeout(BODYIDLE);BODYIDLE=0;if(BODYA)BODYA.abort();
+  if(BODYL){try{BODYL.close()}catch(e){}BODYL=null;BODYDEV=''}
+  BODYB=BODYM=null;
+}
+
+// Descarrega um ficheiro por partes para mostrar progresso; falha de rede vira {code:'net'}.
+async function bodyLoad(url,f){
+  let r;try{r=await fetch(url)}catch(e){throw{code:'net'}}
+  if(!r.ok)throw{code:'net'};
+  const n=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  try{for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)f(Math.min(1,got/n))}}
+  catch(e){throw{code:'net'}}
+  const out=new Uint8Array(got);let p=0;for(const c of parts){out.set(c,p);p+=c.length}
+  return out;
+}
+
+// Carrega o módulo, o modelo e o wasm locais. Falha não fica guardada: a chamada seguinte tenta outra vez.
+function bodyFiles(f0){
+  BODYON=f0;const on=(...a)=>BODYON(...a);   // o progresso vai para o pedido mais recente
+  if(!BODYB)BODYB=(async()=>{
+    try{BODYM=BODYM||await import(BODYD+'/vision_bundle.mjs')}catch(e){throw{code:'net'}}
+    const buf=await bodyLoad(BODYD+'/pose.task',f=>on(Math.round(70*f),'load'));
+    await bodyLoad(BODYD+'/vision_wasm_internal.wasm',f=>on(70+Math.round(25*f),'load'));   // fica na cache HTTP para o loader
+    let fs;try{fs=await BODYM.FilesetResolver.forVisionTasks(BODYD)}catch(e){throw{code:'device'}}
+    on(100,'load');return{buf,fs};
+  })().catch(e=>{BODYB=null;throw e.code?e:{code:'net'}});
+  return BODYB;
+}
+
+// Cria o leitor no delegado pedido. O buffer do modelo é copiado: cada criação precisa do seu.
+async function bodyLm(B,dev){
+  if(BODYL&&BODYDEV===dev)return BODYL;
+  if(BODYL){try{BODYL.close()}catch(e){}BODYL=null}
+  BODYL=await BODYM.PoseLandmarker.createFromOptions(B.fs,{baseOptions:{modelAssetBuffer:B.buf.slice(),delegate:dev==='gpu'?'GPU':'CPU'},runningMode:'VIDEO',numPoses:3});
+  BODYDEV=dev;return BODYL;
+}
+
+// Posição real da imagem (mediaTime). O Safari pode dar o seeked antes de a imagem estar lá: espera pelos dois.
+// O pedido da imagem é feito antes do salto; depois dele a imagem já passou e nunca chegava. Sem imagem nova (salto para a mesma), 70 ms.
+function bodySeek(v,t,sig){
+  return new Promise(y=>{
+    let done=0,tm,seeked=0,mt=null,id=0;
+    const fin=m=>{if(done)return;done=1;clearTimeout(tm);v.removeEventListener('seeked',onS);if(id)v.cancelVideoFrameCallback?.(id);if(sig)sig.removeEventListener('abort',cut);y(m)};
+    const cut=()=>fin(null);
+    const onS=()=>{seeked=1;if(mt!==null)return fin(mt);clearTimeout(tm);tm=setTimeout(()=>fin(v.currentTime),v.requestVideoFrameCallback?70:30)};
+    if(sig){if(sig.aborted)return fin(null);sig.addEventListener('abort',cut)}
+    if(Math.abs(v.currentTime-t)<.002){tm=setTimeout(()=>fin(v.currentTime),60);return}
+    tm=setTimeout(()=>fin(null),6000);
+    if(v.requestVideoFrameCallback)id=v.requestVideoFrameCallback((_,q)=>{id=0;mt=q.mediaTime;if(seeked)fin(mt)});
+    v.addEventListener('seeked',onS);v.currentTime=t;
+  });
+}
+
+// Lê todas as imagens com um delegado. Devolve as pessoas vistas em cada imagem.
+async function bodyPass(C,dev){
+  const det=[],t0=performance.now();let L=await bodyLm(C.B,dev),prev=-1,seen=0,miss=0;
+  for(let k=0;k<C.N;k++){
+    if(C.sig.aborted)throw{code:'cancelled'};
+    const t=await bodySeek(C.v,k/C.fps,C.sig);
+    if(C.sig.aborted)throw{code:'cancelled'};
+    miss=t===null?miss+1:0;if(miss>2)throw{code:'decode'};   // o vídeo deixou de responder
+    if(t!==null&&t>prev){
+      prev=t;C.x.drawImage(C.v,0,0,C.c.width,C.c.height);
+      const ms=Math.max(BODYTS+1,Math.round(t*1000));BODYTS=ms;
+      let r;
+      try{r=L.detectForVideo(C.c,ms)}
+      catch(e){
+        if(dev==='gpu'&&!seen)throw{code:'switch'};
+        try{BODYL.close()}catch(_){}BODYL=null;     // contexto perdido (p. ex. página escondida): recria uma vez
+        try{L=await bodyLm(C.B,dev);r=L.detectForVideo(C.c,ms)}catch(e2){throw{code:'device'}}
+      }
+      seen++;
+      const ps=(r.landmarks||[]).map(lm=>{const p=[];let x0=1,y0=1,x1=0,y1=0;for(const j of BODYJ){const l=lm[j];p.push(l.x,l.y,l.visibility);x0=Math.min(x0,l.x);y0=Math.min(y0,l.y);x1=Math.max(x1,l.x);y1=Math.max(y1,l.y)}return{p,b:[x0,y0,x1,y1]}});
+      det.push({t,ps});
+      if(dev==='gpu'&&det.length===12&&!C.forced&&det.every(d=>!d.ps.length))throw{code:'switch'};   // GPU sem ninguém nas 12 primeiras
+    }
+    C.on(Math.round(100*(k+1)/C.N),'read');
+    await bodyTick();
+  }
+  return{det,ms:performance.now()-t0};
+}
+
+// Escolhe o levantador e segue-o por distância e tamanho da caixa. Sem seed: o maior e mais central, pesado pelo movimento vertical nos primeiros 3 s.
+function bodyPick(det,seed,asp=1){
+  const cen=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2],area=b=>(b[2]-b[0])*(b[3]-b[1]),hipY=p=>(p[25]+p[28])/2;
+  const has=det.map(d=>d.ps.length>0);let i0=-1,j0=-1;
+  if(seed){
+    let bd=1e9;   // a pessoa mais perto do toque, com 0,1 de penalização por segundo de distância ao instante
+    det.forEach((d,i)=>{if(has[i])d.ps.forEach((q,j)=>{const[cx,cy]=cen(q.b),dd=Math.hypot(cx-seed.x,cy-seed.y)+.1*Math.abs(d.t-seed.t);if(dd<bd){bd=dd;i0=i;j0=j}})});
+  }else{
+    let idx=det.map((d,i)=>i).filter(i=>has[i]&&det[i].t<=3);
+    if(idx.length<3)idx=det.map((d,i)=>i).filter(i=>has[i]).slice(0,30);
+    if(idx.length){
+      const f=idx[0],chains=det[f].ps.map((q,j)=>({seq:[[f,j]]}));
+      for(const i of idx.slice(1)){
+        const used=new Set();
+        for(const ch of chains){
+          const[pi,pj]=ch.seq[ch.seq.length-1],[px,py]=cen(det[pi].ps[pj].b);let bd=.3,bj=-1;
+          det[i].ps.forEach((q,j)=>{if(used.has(j))return;const[cx,cy]=cen(q.b),dd=Math.hypot(cx-px,cy-py);if(dd<bd){bd=dd;bj=j}});
+          if(bj>=0){used.add(bj);ch.seq.push([i,bj])}
+        }
+      }
+      let bs=-1;
+      for(const ch of chains){
+        const s=ch.seq,cnt=s.length/idx.length;let ar=0,cd=0,hy=[1e9,-1e9];
+        for(const[i,j]of s){const q=det[i].ps[j];ar+=area(q.b);const[cx,cy]=cen(q.b);cd+=Math.hypot(cx-.5,cy-.5);const y=hipY(q.p);hy[0]=Math.min(hy[0],y);hy[1]=Math.max(hy[1],y)}
+        ar/=s.length;cd/=s.length;
+        const sc=cnt*ar*(1-Math.min(cd,.5))*(.3+5*(hy[1]-hy[0]));
+        if(sc>bs){bs=sc;[i0,j0]=s[s.length>>1]}   // do meio: na primeira imagem o leitor ainda procura e pode ver a pessoa a dobrar
+      }
+    }
+  }
+  /* a mesma pessoa: centro do tronco perto do anterior e ossos do mesmo tamanho. A caixa nao serve: encolhe para metade num agachamento.
+     Depois de uma falha a margem cresce com o tempo, senao quem se mexeu durante a falha nunca mais era encontrado */
+  const X=(p,k)=>[p[3*k],p[3*k+1]*asp], D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]), mid=(p,k)=>{const a=X(p,k),b=X(p,k+1);return[(a[0]+b[0])/2,(a[1]+b[1])/2]};
+  const body=p=>{const s=mid(p,2),h=mid(p,8);return{c:[(s[0]+h[0])/2,(s[1]+h[1])/2],z:Math.max(D2(s,h),D2(X(p,8),X(p,10)),D2(X(p,9),X(p,11)),D2(X(p,10),X(p,12)),D2(X(p,11),X(p,13)),.02)}};
+  const pick=det.map(()=>-1);
+  if(i0>=0&&j0>=0){
+    pick[i0]=j0;
+    for(const step of[1,-1]){
+      let q0=body(det[i0].ps[j0].p),t0=det[i0].t;
+      for(let i=i0+step;i>=0&&i<det.length;i+=step){
+        if(!has[i])continue;
+        const gap=Math.min(1,Math.abs(det[i].t-t0));let best=1e9,bj=-1,bq=null;
+        det[i].ps.forEach((q,j)=>{const b=body(q.p),d=D2(b.c,q0.c)/q0.z,a=Math.abs(Math.log(b.z/q0.z));if(d<.6+gap&&a<.4+.4*gap&&d+a<best){best=d+a;bj=j;bq=b}});
+        if(bj>=0){pick[i]=bj;q0=bq;t0=det[i].t}
+      }
+    }
+  }
+  return det.map((d,i)=>pick[i]<0?null:d.ps[pick[i]].p.map(v=>+v.toFixed(4)));
+}
+
+// Lê um vídeo (Blob ou URL). Devolve o raw; lança {code}: net, decode, long, cancelled, nobody, device.
+async function bodyScan(src,o={}){
+  const on=o.on||(()=>{}),A=new AbortController();BODYA=A;clearTimeout(BODYIDLE);
+  const cut=()=>A.abort();if(o.signal){if(o.signal.aborted)A.abort();else o.signal.addEventListener('abort',cut)}
+  const v=document.createElement('video'),own=typeof src!=='string',url=own?URL.createObjectURL(src):src;
+  try{
+    const B=await bodyFiles(on);
+    v.muted=v.playsInline=true;v.preload='auto';
+    await new Promise((y,n)=>{const tm=setTimeout(()=>n({code:'decode'}),15000);v.onloadeddata=()=>{clearTimeout(tm);y()};v.onerror=()=>{clearTimeout(tm);n({code:'decode'})};v.src=url;v.load()});
+    if(!v.videoWidth)throw{code:'decode'};
+    if(!isFinite(v.duration))await bodySeek(v,1e6,A.signal);    // webm sem duração: vai ao fim
+    const D=v.duration;if(!(D>0&&isFinite(D)))throw{code:'decode'};if(D>121)throw{code:'long'};
+    const W=v.videoWidth,H=v.videoHeight,fps=Math.min(15,899/D),N=Math.max(1,Math.ceil((D-.02)*fps));
+    const k=Math.min(1,720/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+    const C={B,v,c,x:c.getContext('2d',{alpha:false}),sig:A.signal,on,fps,N,forced:o.dev==='cpu'};
+    let dev=o.dev==='cpu'?'cpu':'gpu',res;
+    for(;;){
+      try{res=await bodyPass(C,dev);break}
+      catch(e){
+        if(dev==='gpu'&&(e.code==='switch'||!e.code)){BODYLOG.push('gpu->cpu:'+(e.code||'create'));dev='cpu';continue}
+        throw e.code?e:{code:'device'};
+      }
+    }
+    const pk=bodyPick(res.det,o.seed||null,H/W);
+    if(!pk.some(p=>p))throw{code:'nobody'};
+    return{v:1,w:W,h:H,D:+D.toFixed(3),t:res.det.map(d=>+d.t.toFixed(3)),p:pk,n:res.det.map(d=>d.ps.length),dev,ips:+(res.det.length/(res.ms/1000)).toFixed(2)};
+  }finally{
+    if(o.signal)o.signal.removeEventListener('abort',cut);
+    v.removeAttribute('src');v.load();if(own)URL.revokeObjectURL(url);
+    if(BODYA===A)BODYA=null;if(!BODYA)bodyDone();   // outro pedido a correr trata disso
+  }
+}
+
+// Desenho do corpo sobre o vídeo: esqueleto, marcas, painel do filme, SVG da app, linha ao vivo e cartão.
+// Globais: bodyInk, bodyPanel, bodySvg, bodyLive, bodyCard. Sem estado: cada chamada pinta um instante de B.
+// Pontos em B.p: 54 valores por imagem (x,y,vis de cada um dos 18 pontos, ordem BODY.J). Lado esquerdo par, direito +1.
+const BD_J={ear:0,sh:2,el:4,wr:6,hip:8,kn:10,an:12,he:14,to:16};
+const BD_GLY={ok:'M7 12.5l3.2 3.2L17 9',edge:'M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.2v.1',fix:'M8 8l8 8M16 8l-8 8',na:'M7 12h10'};   // forma + palavra: nunca só cor
+const BD_CK={   // id do check (os de BODY.IDS): [nome en, nome pt, o que se mede en, o que se mede pt]
+  depth:['Depth','Profundidade','Slope of the thigh at the bottom','Inclinação da coxa no fundo'],
+  lockout:['Finish at the top','Fim em cima','How straight you finish','Até onde ficas esticado'],
+  hips:['Hips and chest','Anca e peito','Whether they rise together','Se sobem ao mesmo tempo'],
+  heel:['Heels','Calcanhares','Heel on the floor at the bottom','Calcanhar no chão no fundo'],
+  elbow:['Elbow','Cotovelo','Elbow against the shoulder line','Cotovelo em relação à linha dos ombros'],
+  press:['Finish at the top','Fim em cima','Elbow at the top','Cotovelo no topo'],
+  forearm:['Forearm','Antebraço','Forearm angle to the vertical','Ângulo do antebraço à vertical'],
+  bar:['Bar off the floor','Barra ao sair do chão','Hand over the middle of the foot','Mão por cima do meio do pé'],
+  sym:['Symmetry','Simetria','Both sides level','Os dois lados nivelados']
+};
+// o vis lido (raw, terceiro valor de cada ponto) vai de 0 a 1; em B so ficam pontos com vis >= .5 ou preenchidos (.5)
+const bdFade=v=>Math.max(0,Math.min(1,(v-.3)/.6));
+const bdDeg=v=>v==null?'-':Math.round(v)+'°';
+const bdEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function bdIdx(T,t){let lo=0,hi=T.length-1;if(t<=T[0])return 0;if(t>=T[hi])return hi;while(hi-lo>1){const m=(lo+hi)>>1;T[m]<=t?lo=m:hi=m}return lo}
+
+const bdAt=(B,t)=>BODY.at(B,t);
+
+// ponto m (0..17) da imagem P, em coordenadas da caixa; null se não se lê
+function bdPt(P,box,m){
+  if(!P)return null;const a=bdFade(P[3*m+2]);if(a<=0)return null;
+  return{x:box.x+P[3*m]*box.w,y:box.y+P[3*m+1]*box.h,a};
+}
+
+// Primitivas (uma lista) para canvas e para SVG: a geometria é uma só.
+// Lado perto na cor da app com articulações claras; lado longe fino e claro; o tronco é a caixa entre os dois.
+function bdScene(B,t,box,o){
+  const q=bdAt(B,Math.floor(t*6)/6),num={kn:q.kn,hp:q.hp,el:q.el};   // o número junto à articulação é o mesmo do painel
+  const L=[],f=bdAt(B,t),P=f.p; if(!P)return L;   // ninguém lido nesta imagem: nada se desenha
+  const U=(o.k||1)*Math.min(box.w,box.h*1.25)/1080,S=B.side,g=(j,s)=>bdPt(P,box,BD_J[j]+s);
+  const bone=(A,Q,w1,w2,c,al)=>{if(!A||!Q)return;const a=Math.min(A.a,Q.a)*al;if(a<=.02)return;
+    const dx=Q.x-A.x,dy=Q.y-A.y,d=Math.hypot(dx,dy)||1,nx=-dy/d*U/2,ny=dx/d*U/2;
+    L.push({t:'bone',q:[A.x+nx*w1,A.y+ny*w1,Q.x+nx*w2,Q.y+ny*w2,Q.x-nx*w2,Q.y-ny*w2,A.x-nx*w1,A.y-ny*w1],c,a,hw:5*U})};
+  const dot=(A,r,c,al)=>{if(A)L.push({t:'dot',x:A.x,y:A.y,r:r*U,c,a:A.a*al})};
+  const limbs=(s,c,al,w,d)=>{for(const[a,b,x,y]of[['sh','el',14,11],['el','wr',11,8],['hip','kn',18,13],['kn','an',13,9],['an','to',8,6],['an','he',8,6],['he','to',6,6]])bone(g(a,s),g(b,s),x*w,y*w,c,al);
+    for(const q of['sh','el','wr','hip','kn','an'])dot(g(q,s),d,'ink',al)};
+  if(o.ref!==false)bdMarks(B,num,box,S,U,g,L,o.lab!==false);
+  limbs(1-S,'ink',.6,.6,6);
+  bone(g('sh',0),g('sh',1),9,9,'ink',.7);bone(g('hip',0),g('hip',1),9,9,'ink',.7);bone(g('sh',1-S),g('hip',1-S),9,9,'ink',.6);
+  bone(g('sh',S),g('hip',S),16,16,'acc',1);
+  if(o.trail!==false)bdTrail(B,f,t,box,S,U,L);
+  limbs(S,'acc',1,1,10);
+  return L.sort((a,b)=>(a.t==='lab')-(b.t==='lab'));   // os números por cima de tudo
+}
+
+// Marcas que explicam: o ângulo que conta e a linha com que se compara. Só o lado perto.
+function bdMarks(B,f,box,S,U,g,L,lab){
+  const N=j=>g(j,S),fs=Math.max(30,36*U),wd=s=>s.length*fs*.56;
+  const label=(x,y,s,c)=>{if(lab)L.push({t:'lab',x,y,s,fs,c,a:1,bx:[box.x+8,box.x+box.w-8]})};
+  const line=(x1,y1,x2,y2,c,dash)=>L.push({t:'line',x1,y1,x2,y2,w:4*U,c,a:.9,dash:dash&&[16*U,14*U]});
+  // o arco fica dentro do ângulo; o número fica do lado de fora, onde não tapa o corpo
+  const arc=(C,A,Q,r,s)=>{if(!C||!A||!Q)return;const a1=Math.atan2(A.y-C.y,A.x-C.x);let d=Math.atan2(Q.y-C.y,Q.x-C.x)-a1;
+    while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    L.push({t:'arc',x:C.x,y:C.y,r:r*U,a1,d,w:5*U,c:'ink',a:Math.min(C.a,A.a,Q.a)});
+    const b=a1+d/2+Math.PI,k=26*U+fs*.6;label(C.x+Math.cos(b)*(k+wd(s)/2),C.y+Math.sin(b)*(k+fs*.6),s,'ink')};
+  const K=N('kn'),H=N('hip'),A=N('an'),Sh=N('sh'),E=N('el'),W=N('wr'),deg=v=>bdDeg(v==null?null:Math.min(180,v));
+  if(B.lift==='squat'){
+    if(K&&H){const low=H.y>K.y,m=.42*Math.min(box.w,box.h);   // a linha do joelho enche quando a anca passa abaixo dela
+      line(Math.max(box.x,K.x-m),K.y,Math.min(box.x+box.w,K.x+m),K.y,low?'acc':'ink',!low);
+      if(low)L.push({t:'ring',x:H.x,y:H.y,r:22*U,w:6*U,c:'ink',a:H.a})}
+    if(f.kn!=null)arc(K,H,A,58,deg(f.kn));
+  }else if(B.lift==='bench'){
+    if(E&&W)line(E.x,E.y,E.x,E.y-Math.hypot(W.x-E.x,W.y-E.y)*1.35,'ink',1);   // a vertical com que o antebraço se compara
+    if(f.el!=null)arc(E,Sh,W,50,deg(f.el));
+  }else{
+    const h=N('he'),q=N('to');
+    if(h&&q&&B.view==='side')line((h.x+q.x)/2,(h.y+q.y)/2,(h.x+q.x)/2,Sh?Sh.y:box.y,'ink',1);   // a vertical do meio do pé
+    if(f.hp!=null)arc(H,Sh,K,62,deg(f.hp));
+  }
+}
+
+// Caminho da carga na repetição: a mão; no agachamento o ombro, porque a barra está nas costas e a mão mal se vê
+function bdTrail(B,f,t,box,S,U,L){
+  if(f.rep<0)return;const r=B.reps[f.rep],m=BD_J[B.lift==='squat'?'sh':'wr']+S,q=[];
+  for(let i=bdIdx(B.t,r.a),e=bdIdx(B.t,t);i<=e;i++){const P=B.p[i];if(P&&bdFade(P[3*m+2])>0)q.push(box.x+P[3*m]*box.w,box.y+P[3*m+1]*box.h)}
+  if(q.length>=4)L.push({t:'poly',pts:q,w:5*U,c:'ink',a:.75});
+}
+
+function bdRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+
+// Canvas: contornos escuros por baixo de cada traço (lê-se em branco e em preto)
+function bdCv(ctx,L,co0){
+  const co={...co0,dim:co0.dim||co0.ink};   // sem cor "longe" dada, o lado longe usa a tinta com menos opacidade
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const stroke=(path,w,c,a,dash)=>{ctx.setLineDash(dash||[]);ctx.globalAlpha=a*.45;ctx.strokeStyle='#000';ctx.lineWidth=w+4;ctx.stroke(path);ctx.globalAlpha=a;ctx.strokeStyle=co[c];ctx.lineWidth=w;ctx.stroke(path);ctx.setLineDash([])};
+  for(const p of L){
+    if(p.t==='bone'){const q=p.q;ctx.beginPath();ctx.moveTo(q[0],q[1]);for(let i=2;i<8;i+=2)ctx.lineTo(q[i],q[i+1]);ctx.closePath();
+      ctx.globalAlpha=p.a*.45;ctx.fillStyle='#000';ctx.strokeStyle='#000';ctx.lineWidth=p.hw;ctx.fill();ctx.stroke();
+      ctx.globalAlpha=p.a;ctx.fillStyle=co[p.c];ctx.fill()}
+    else if(p.t==='dot'){const pa=new Path2D();pa.arc(p.x,p.y,p.r,0,6.2832);ctx.globalAlpha=p.a*.45;ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.stroke(pa);ctx.globalAlpha=p.a;ctx.fillStyle=co[p.c];ctx.fill(pa)}
+    else if(p.t==='ring'){const pa=new Path2D();pa.arc(p.x,p.y,p.r,0,6.2832);stroke(pa,p.w,p.c,p.a)}
+    else if(p.t==='line'){const pa=new Path2D();pa.moveTo(p.x1,p.y1);pa.lineTo(p.x2,p.y2);stroke(pa,p.w,p.c,p.a,p.dash)}
+    else if(p.t==='poly'){const pa=new Path2D();pa.moveTo(p.pts[0],p.pts[1]);for(let i=2;i<p.pts.length;i+=2)pa.lineTo(p.pts[i],p.pts[i+1]);stroke(pa,p.w,p.c,p.a)}
+    else if(p.t==='arc'){const pa=new Path2D();pa.arc(p.x,p.y,p.r,p.a1,p.a1+p.d,p.d<0);stroke(pa,p.w,p.c,p.a)}
+    else if(p.t==='lab'){
+      ctx.font=`700 ${p.fs}px ${co.font||'system-ui,sans-serif'}`;const w=ctx.measureText(p.s).width,h=p.fs*1.6,pad=p.fs*.4;
+      const x=Math.min(Math.max(p.x-w/2-pad,p.bx[0]),p.bx[1]-w-2*pad),y=p.y-h/2;
+      ctx.globalAlpha=.85;ctx.fillStyle=co.bg;bdRR(ctx,x,y,w+2*pad,h,h/2);ctx.fill();
+      ctx.globalAlpha=1;ctx.fillStyle=co[p.c];ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(p.s,x+pad,p.y+1)}
+  }
+  ctx.restore();
+}
+
+// SVG da app: mesma geometria, cores pelas variáveis da app
+const BD_V={ink:'#fff',dim:'#fff',acc:'var(--acc)',bg:'#0b0f16'};   // sobre o vídeo: claro com contorno escuro em qualquer tema
+function bdSv(L,W,H){
+  const hal=(s,w)=>`style="fill:none;stroke:#000;stroke-width:${w+4};stroke-linecap:round;stroke-linejoin:round;opacity:.4"`,
+    ln=(c,w,a,d)=>`style="fill:none;stroke:${BD_V[c]};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round;opacity:${a}${d?`;stroke-dasharray:${d.join(' ')}`:''}"`;
+  let s='';
+  for(const p of L){
+    if(p.t==='bone'){const q=p.q,pts=`${q[0]},${q[1]} ${q[2]},${q[3]} ${q[4]},${q[5]} ${q[6]},${q[7]}`;
+      s+=`<polygon points="${pts}" style="fill:#000;stroke:#000;stroke-width:${p.hw};stroke-linejoin:round;opacity:${p.a*.45}"/><polygon points="${pts}" style="fill:${BD_V[p.c]};opacity:${p.a}"/>`}
+    else if(p.t==='dot')s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" style="fill:${BD_V[p.c]};stroke:#000;stroke-width:3;opacity:${p.a}"/>`;
+    else if(p.t==='ring')s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" ${ln(p.c,p.w,p.a)}/>`;
+    else if(p.t==='line')s+=`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" ${hal(0,p.w)}/><line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" ${ln(p.c,p.w,p.a,p.dash)}/>`;
+    else if(p.t==='poly'){const pts=[];for(let i=0;i<p.pts.length;i+=2)pts.push(p.pts[i]+','+p.pts[i+1]);
+      s+=`<polyline points="${pts.join(' ')}" ${hal(0,p.w)}/><polyline points="${pts.join(' ')}" ${ln(p.c,p.w,p.a)}/>`}
+    else if(p.t==='arc'){const x1=p.x+p.r*Math.cos(p.a1),y1=p.y+p.r*Math.sin(p.a1),a2=p.a1+p.d,x2=p.x+p.r*Math.cos(a2),y2=p.y+p.r*Math.sin(a2),d=`M${x1} ${y1}A${p.r} ${p.r} 0 0 ${p.d>0?1:0} ${x2} ${y2}`;
+      s+=`<path d="${d}" ${hal(0,p.w)}/><path d="${d}" ${ln(p.c,p.w,p.a)}/>`}
+    else if(p.t==='lab'){const w=p.s.length*p.fs*.6,h=p.fs*1.6,pad=p.fs*.4,x=Math.min(Math.max(p.x-w/2-pad,p.bx[0]),p.bx[1]-w-2*pad),y=p.y-h/2;
+      s+=`<rect x="${x}" y="${y}" width="${w+2*pad}" height="${h}" rx="${h/2}" style="fill:${BD_V.bg};opacity:.85"/><text x="${x+pad}" y="${p.y+p.fs*.36}" style="fill:${BD_V[p.c]};font:700 ${p.fs}px var(--sans,system-ui,sans-serif)">${bdEsc(p.s)}</text>`}
+  }
+  return s;
+}
+
+// Os três números que contam em cada levantamento: dois ângulos e os segundos da fase.
+// No filme mudam 6 vezes por segundo; o resto desenha-se a cada imagem.
+function bdCells(B,f,tq,T){
+  const nf=(v,d)=>v==null?'-':v.toFixed(d).replace('.',T('.',',')),deg=v=>v==null?'-':nf(Math.min(180,v),0)+'°',L=B.lift;
+  const ph={dn:T('Going down','A descer'),up:T('Going up','A subir'),hold:T('Pause','Pausa')}[f.ph]||T('Between','Intervalo');
+  const a=L==='squat'?[[T('Knee','Joelho'),f.kn],[T('Trunk','Tronco'),f.tk]]:L==='bench'?[[T('Elbow','Cotovelo'),f.el]]:[[T('Hip','Anca'),f.hp],[T('Knee','Joelho'),f.kn]];
+  const c=a.map(([l,v])=>({l,v:deg(v)}));
+  if(L==='bench')c.push({l:T('Bar height','Altura da barra'),v:f.sig==null?'-':nf(Math.max(0,Math.min(1,f.sig))*100,0)+'%'});
+  return c.concat([{l:ph,v:f.ph?nf(Math.max(0,tq-f.ps),1)+' s':'-'}]);
+}
+function bdTxt(ctx,s,x,y,font,col,num){
+  ctx.font=font;ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  if(!num){ctx.fillText(s,x,y);return}
+  const cw=ctx.measureText('0').width;let cx=x;   // cada dígito ocupa o mesmo espaço: os números não tremem
+  for(const c of s){if(/\d/.test(c)){ctx.fillText(c,cx+(cw-ctx.measureText(c).width)/2,y);cx+=cw}else{ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width}}
+}
+function bdGlyCv(ctx,st,x,y,s,col){
+  ctx.save();ctx.translate(x-s/2,y-s/2);ctx.scale(s/24,s/24);ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
+  if(st!=='edge'){if(st==='na')ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(12,12,10,0,6.2832);ctx.stroke();ctx.setLineDash([])}
+  ctx.stroke(new Path2D(BD_GLY[st]));ctx.restore();
+}
+const bdCol=(st,co)=>st==='fix'?co.acc:st==='na'?co.dim:co.ink;
+
+function bodyPanel(ctx,B,t,box,co,fonts,T,o){
+  const U=box.w/1000,land=box.h>=500,ui=fonts.ui,nu=fonts.num||ui,tq=Math.floor(t*6)/6,f=bdAt(B,tq),ft=bdAt(B,t),m=32*U,x0=box.x+m,W=box.w-2*m,Y=v=>box.y+v*U;
+  ctx.save();
+  if(!land){ctx.globalAlpha=.88;ctx.fillStyle=co.bg;bdRR(ctx,box.x,box.y,box.w,box.h,24*U);ctx.fill();ctx.globalAlpha=1}   // ao alto está por cima da imagem; ao baixo já há fundo
+  bdCells(B,f,tq,T).forEach((c,i)=>{const x=x0+i*W/3;
+    bdTxt(ctx,c.l,x,Y(land?40:44),`600 30px ${ui}`,co.dim);
+    bdTxt(ctx,c.v,x,Y(land?132:108),`700 ${land?96:64}px ${nu}`,co.ink,true)});
+  // curva da série: uma faixa por repetição e o cursor
+  const cy=Y(land?190:138),ch=(land?210:70)*U,T0=B.t[0],T1=B.t.at(-1),X=q=>x0+(q-T0)/((T1-T0)||1)*W,yv=v=>cy+(1-Math.max(0,Math.min(1,v)))*ch;
+  B.reps.forEach((r,i)=>{const a=X(r.a),b=X(r.b),on=i===ft.rep;ctx.globalAlpha=on?.34:.14;ctx.fillStyle=r.st==='fix'||on?co.acc:co.ink;bdRR(ctx,a,cy-10*U,Math.max(4,b-a),ch+20*U,8*U);ctx.fill()});
+  ctx.lineWidth=5*U;ctx.lineJoin='round';ctx.lineCap='round';
+  for(const past of[0,1]){ctx.globalAlpha=past?1:.4;ctx.strokeStyle=co.ink;ctx.beginPath();let pen=0;
+    for(let i=0;i<B.t.length&&(!past||B.t[i]<=t);i++){const v=B.sig[i];if(v==null){pen=0;continue}ctx[pen?'lineTo':'moveTo'](X(B.t[i]),yv(v));pen=1}ctx.stroke()}
+  ctx.globalAlpha=1;
+  if(ft.sig!=null){ctx.beginPath();ctx.arc(X(Math.min(T1,Math.max(T0,t))),yv(ft.sig),12*U,0,6.2832);ctx.fillStyle=co.acc;ctx.fill();ctx.strokeStyle=co.ink;ctx.lineWidth=4*U;ctx.stroke()}
+  // uma etiqueta por repetição: tempo e estado (forma e palavra); as que faltam só com o número
+  const n=B.reps.length,per=land?(n<=8?Math.min(4,Math.max(2,n)):Math.min(8,Math.ceil(n/2))):Math.max(4,Math.min(8,n)),cap=land?per*2:per,off=Math.max(0,Math.min(n-cap,ft.n-cap+1)),gap=12*U,cw=Math.min(W/2,(W-(per-1)*gap)/per),top=Y(land?450:236),h=76*U,wide=cw>200*U;
+  const WORD={ok:T('Right','Certo'),edge:T('On the limit','No limite'),fix:T('To fix','A corrigir'),na:T('Not seen','Não se vê')};
+  B.reps.slice(off,off+cap).forEach((r,k)=>{const i=k+off,x=x0+(k%per)*(cw+gap),y=top+Math.floor(k/per)*(h+gap),done=r.b<=t,c=done?bdCol(r.st,co):co.dim;
+    ctx.globalAlpha=done?1:.45;ctx.strokeStyle=c;ctx.lineWidth=3*U;bdRR(ctx,x,y,cw,h,14*U);ctx.stroke();
+    bdTxt(ctx,String(i+1),x+16*U,y+(done?33:49)*U,`700 30px ${nu}`,done?co.ink:co.dim);
+    if(done){if(wide)bdTxt(ctx,BODY.dur(r).toFixed(1).replace('.',T('.',','))+' s',x+52*U,y+33*U,`600 30px ${nu}`,co.dim);
+      bdGlyCv(ctx,r.st,wide?x+30*U:x+cw-28*U,wide?y+55*U:y+24*U,28*U,c);
+      bdTxt(ctx,wide?WORD[r.st]:BODY.dur(r).toFixed(1).replace('.',T('.',',')),x+(wide?52:16)*U,y+66*U,`600 30px ${wide?ui:nu}`,wide?co.ink:co.dim)}
+    ctx.globalAlpha=1});
+  ctx.restore();
+}
+
+// Desenho sobre a imagem (canvas) e a versão SVG da app
+function bodyInk(ctx,B,t,box,co,o){
+  co=Object.assign({font:null},co,{ink:'#fff',bg:'#0b0f16'});ctx.save();ctx.beginPath();ctx.rect(box.x,box.y,box.w,box.h);ctx.clip();bdCv(ctx,bdScene(B,t,box,o||{}),co);ctx.restore();
+}
+function bodySvg(B,t,W,H){
+  return `<g class="bd-sk">${bdSv(bdScene(B,t,{x:0,y:0,w:W,h:H},{k:1.25,lab:false}),W,H)}</g>`;
+}
+
+// Linha ao vivo sob o vídeo: três números e a fase, numa linha. Só o texto da repetição vai para leitores de ecrã.
+function bodyLive(B,t){
+  const f=bdAt(B,t),cells=bdCells(B,f,t,tr),phs=f.ph?(f.ph==='dn'?tr('going down','a descer'):f.ph==='up'?tr('going up','a subir'):tr('hold','pausa')):'';
+  const total=B.reps.length,k=f.rep>=0?f.rep+1:f.n;
+  const say=f.rep>=0?tr(`Rep ${k} of ${total}, ${phs}`,`Rep. ${k} de ${total}, ${phs}`):tr('Between reps','Entre repetições');
+  return[cells.map(c=>`<div class="bd-c"><span class="bd-l">${bdEsc(c.l)}</span><b class="bd-v">${bdEsc(c.v)}</b></div>`).join(''),say];
+}
+
+// Cartão lateral: checks agrupados (corrigir, no limite, certo, não visível) e repetições com descida e subida
+function bodyCard(B){
+  const dec=tr('.',','),nf=(v,d)=>v==null?'-':Number(v).toFixed(d).replace('.',dec);
+  const G=[['fix',tr('To fix','A corrigir')],['edge',tr('On the limit','No limite')],['ok',tr('Right','Certo')],['na',tr('Not visible','Não visível')]];
+  const W={ok:tr('Right','Certo'),edge:tr('On the limit','No limite'),fix:tr('To fix','A corrigir'),na:tr('Not seen','Não se vê')};
+  const ico=st=>`<svg class="bd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${BD_GLY[st]}"/>${st==='edge'?'':`<circle cx="12" cy="12" r="10"${st==='na'?' stroke-dasharray="3 3"':''}/>`}</svg>`;
+  const ck=B.ck||[];
+  let h=`<div class="bd-card">`;
+  if(!ck.length&&B.why){const M={nobody:tr('Nobody was read in this video.','Não se leu ninguém neste vídeo.'),noreps:tr('No full rep found.','Não encontrei nenhuma repetição completa.'),cut:tr('Part of the body is out of the picture.','Parte do corpo está fora da imagem.'),lost:tr('Your body was lost for part of the video.','Perdi o teu corpo em parte do vídeo.'),short:tr('Too few pictures to read.','Poucas imagens para ler.')};h+=`<p class="bd-msg">${bdEsc(M[B.why]||B.why)}</p>`}
+  for(const[st,name]of G){const rows=ck.filter(c=>c.st===st);if(!rows.length)continue;
+    h+=`<section class="bd-g bd-${st}"><h4>${ico(st)} ${bdEsc(name)}</h4><ul>`;
+    for(const c of rows){const k=BD_CK[c.id],nm=k?tr(k[0],k[1]):c.id,what=k?tr(k[2],k[3]):'',u=c.u==='°'?'°':c.u?' '+c.u:'',val=c.v==null?'':c.id==='depth'?`${nf(Math.abs(c.v),0)}° ${Math.round(c.v)>0?tr('below','abaixo'):Math.round(c.v)<0?tr('above','acima'):''}`:nf(c.v,0)+u,
+      where=c.rep>=0?tr(`Rep ${c.rep+1}, at ${nf(c.s,1)} s`,`Rep. ${c.rep+1}, aos ${nf(c.s,1)} s`):'';
+      h+=`<li>${ico(st)}<div><b>${bdEsc(nm)}</b><span>${bdEsc(what)}</span>${where?`<span>${bdEsc(where)}</span>`:''}</div><em>${bdEsc(val)}</em></li>`}
+    h+=`</ul></section>`}
+  if(B.reps&&B.reps.length){h+=`<section class="bd-reps"><h4>${tr('Reps','Repetições')}</h4><ol>`;
+    const row=r=>{const a=[`${tr('down','desce')} ${nf(r.dn,1)} s`,...(r.hold>=.05?[`${tr('pause','pausa')} ${nf(r.hold,1)} s`]:[])],b=`${tr('up','sobe')} ${nf(r.up,1)} s`;return(B.lift==='dead'?[b,...a.reverse()]:[...a,b]).filter(x=>!/ 0[.,]0 s$/.test(x)).concat(r.rom?[`${nf(r.rom,0)} cm`,`${nf(r.vel,2)} m/s`]:[]).join(' · ')};
+    B.reps.forEach((r,i)=>{h+=`<li>${ico(r.st)}<b>${i+1}</b><span>${row(r)}</span><em>${bdEsc(W[r.st]||'')}</em></li>`});
+    h+=`</ol>${B.gap?`<p class="bd-msg">${B.gap===1?tr('One rep is not counted: I lost sight of you during it.','Uma repetição não conta: perdi-te de vista a meio.'):tr(`${B.gap} reps are not counted: I lost sight of you during them.`,`${B.gap} repetições não contam: perdi-te de vista a meio.`)}</p>`:''}${B.part?`<p class="bd-msg">${tr('The last rep is cut off by the end of the video, so it is not counted.','A última repetição fica cortada no fim do vídeo e não conta.')}</p>`:''}</section>`}
+  return h+`</div>`;
+}
+
+/* ---------- reading the body in a video: button, sheet, job, and what stays with the film.
+   The reader is in corpo-leitor.js, the measures in corpo-regras.js, the drawing in corpo-desenho.js ---------- */
+I.body='<circle cx="12" cy="4.500" r="2"/><path d="M12 7v7M7 9.500h10M12 14l-3.500 6M12 14l3.500 6"/>';
+const bodyMem=new Map(), BLIFT={squat:'Back squat',bench:'Bench press',dead:'Deadlift'};   // film id -> reading
+/* the film made from a reading of this video, newest first */
+const bodyRec=v=>!v?null:v.fx?FIXES().find(r=>r.lf&&r.id===v.id)||null:v.rec?FIXES().find(r=>r.id===v.rec)||null:v.vid?(L=>L.find(r=>r.bd||bodyMem.get(r.id))||L[0]||null)(FIXES().filter(r=>r.lf&&r.vid===v.vid)):null;
+/* the reading is a small file next to the video; the page is drawn again when it arrives */
+function bodyGet(r){
+  if(!r)return null; const q=bodyMem.get(r.id); if(q!==undefined)return q; const u=r.bd&&blobUrl(r.bd); if(!u)return null;
+  bodyMem.set(r.id,null);
+  fetch(u).then(x=>x.json()).then(b=>{if(b?.v===1&&BLIFT[b.lift]&&Array.isArray(b.p)&&b.p.length===b.t?.length){bodyMem.set(r.id,b);if(tab==='videos')redraw()}}).catch(()=>{});
+  return null}
+const bodyOf=v=>v&&!v.fx?bodyGet(bodyRec(v)):null;
+function bodyAsk(){
+  const a=vd.a, o=vOrig(a), nm=o?.nm||'', l=BODY.lifts[nm]||store.get('aos-lift','squat'), tall=store.get('aos-tall',''); if(!a||!canEdit())return;
+  view.querySelectorAll('.vp video').forEach(v=>v.pause());
+  sheet(tr('Read the body','Ler o corpo'),`<p class="s13 dim">${tr('The phone marks your joints, counts the reps and shows what to correct. The video does not leave the phone.','O telemóvel marca as articulações, conta as repetições e mostra o que corrigir. O vídeo não sai do telemóvel.')}</p>
+  <div class="flds"><label class="fld"><span>${tr('Exercise','Exercício')}</span><select id="bdl">${Object.entries(BLIFT).map(([k,n])=>`<option value="${k}"${k===l?' selected':''}>${esc(say(BODY.lifts[nm]===k?nm:n))}</option>`).join('')}</select></label>
+  <label class="fld"><span>${tr('Your height, cm (optional)','A tua altura, cm (opcional)')}</span><input id="bdh" type="number" inputmode="numeric" min="120" max="230" step="1" value="${esc(tall)}"></label></div>
+  <p class="s13 dim">${tr('With your height the numbers come in centimetres. Best filmed from the side, whole body in the picture, good light, one set. For the deadlift, end the video before you let go of the bar.','Com a altura, os números saem em centímetros. Filma de lado, com o corpo inteiro na imagem, boa luz e uma só série. No peso morto, acaba o vídeo antes de largares a barra.')}</p>
+  <p class="s13 dim">${tr('The first time, the reader is fetched once (about 15 MB). After that it works without a network. Reading can take a few minutes on a phone.','Na primeira vez, o leitor é descarregado (cerca de 15 MB). Depois funciona sem rede. No telemóvel, a leitura pode demorar alguns minutos.')}</p>
+  <div class="bar2">${a.seed?`<p class="s13">${tr('Person chosen in the video.','Pessoa escolhida no vídeo.')}</p>`:bn('bodywho',tr('More people in the video? Tap yours','Há mais pessoas no vídeo? Toca na certa'),'sm')}</div>`,bodyGo,tr('Read the body','Ler o corpo'));
+}
+async function bodyGo(){
+  const a=vd.a, l=$('#bdl').value, h=$('#bdh'), tall=+h.value||0, o=vOrig(a); if(!h.checkValidity())return h.reportValidity();
+  store.set('aos-lift',l); store.set('aos-tall',tall||''); ed.close();
+  let f=a.f; if(!f&&o){try{const b=await (await fetch(blobUrl(o.vid))).blob();f=new File([b],'treino.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type})}catch{return toast(tr('The kept video could not be opened. Open it from your photos.','Não consegui abrir o vídeo guardado. Abre-o a partir das tuas fotografias.'))}}
+  if(!f)return; if(o)fxSrc.set(f,o.vid);
+  const n=o?o.n:dayOf(f), nm=o&&BODY.lifts[o.nm]===l?o.nm:logOf(n)?.ex.find(e=>BODY.lifts[e.nm]===l)?.nm||BLIFT[l];
+  fxStart(f,n,nm,null,null,{lift:l,tall,seed:a.seed||null,on:a}); redraw();
+}
+/* a tap on the right person, on the picture that is showing */
+function bodyWho(){
+  ed.close(); const x=view.querySelector('.vp[data-w=a]'), v=x?.querySelector('video'), s=x?.querySelector('.ov'); if(!v?.videoWidth)return;
+  v.pause(); s.dataset.mark=1; s.innerHTML=''; vSay(tr('Tap the person who is lifting, on the video.','Toca, no vídeo, na pessoa que está a treinar.'));
+  s.onpointerup=e=>{const b=s.getBoundingClientRect();s.onpointerup=null;delete s.dataset.mark;vSay('');vd.a.seed={t:v.currentTime,x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height};bodyAsk()};
+}
+const BWHY={
+  nobody:['I could not find a person in this video. Film the whole body, with light.','Não encontrei uma pessoa neste vídeo. Filma o corpo inteiro, com boa luz.'],
+  noreps:['I saw you, but no full rep of this exercise. Check the exercise you picked, or film the whole set.','Vi-te, mas não encontrei uma repetição completa deste exercício. Confirma o exercício que escolheste ou filma a série inteira.'],
+  cut:['Part of the body is out of the picture. Film from further away.','Parte do corpo está fora da imagem. Filma de mais longe.'],
+  lost:['I lost your body for part of the video. Film with more light, with nothing in front of you and the whole body in the picture.','Perdi o teu corpo em parte do vídeo. Filma com mais luz, sem nada à frente e com o corpo inteiro na imagem.'],
+  short:['The video is too short to read.','O vídeo é demasiado curto para ler.'],
+  net:['The reader could not be fetched. Connect to a network and try again.','Não consegui descarregar o leitor. Liga-te à rede e tenta outra vez.'],
+  device:['This browser cannot read the body. On the iPhone, update iOS; on a PC, use Chrome or Edge.','Este browser não consegue ler o corpo. No iPhone, atualiza o iOS; no PC, usa o Chrome ou o Edge.']};
+/* the reading of one job, 0 to 58 % of its bar. The screen stays on: a locked phone stops the page */
+async function bodyRead(j,gate){
+  const G=fxGuard(j); let lk=null, raw; navigator.wakeLock?.request('screen').then(l=>{lk=l},()=>{});
+  try{raw=await fxRace(bodyScan(j.src,{seed:j.body.seed,signal:G.c.signal,on:(p,st)=>{G.beat=Date.now();gate();j.sub=st;j.pct=Math.round(st==='load'?p*.08:8+p*.5);fxUI()}}),G)}
+  finally{G.end();lk?.release().catch(()=>{})}
+  const B=BODY.read(raw,j.body); if(B.why)throw{code:B.why};
+  j.sd=raw.D; j.B=B; return cleanFix(BODY.sum(B,lang),{d:raw.D,pn:0})}
+/* after the film: the reading is kept beside it, and an older reading of the same video goes */
+async function bodyKeep(j){
+  bodyMem.set(j.id,j.B); const on=j.body.on; if(on&&!on.vid){j.was=on.rec;on.rec=j.id}
+  let bd=''; if(files&&j.kp!==false)try{bd=(await files.upload(new File([JSON.stringify(j.B)],`corpo-${j.id}.json`,{type:'application/json'}))).id}catch{}
+  j.kept=!!bd||!files||j.kp===false; return{bd,lf:j.B.lift}}
+/* a new reading that could not be kept does not take the old one away */
+const bodyOld=j=>{if(!j.kept)return;const id=fxSrc.get(j.src);FIXES().filter(r=>r.lf&&r.id!==j.id&&(id?r.vid===id:r.id===j.was)).forEach(vDropFilm)};
+Object.assign(DO,{bodyask:()=>bodyAsk(),bodywho:()=>bodyWho()});
 
 follow(); ready18=1;
 window.aosHost?.hot?.snapshot?.(()=>!ed.open||E.mode==='video'||E.mode==='sheet'?{}:{E,q:E.mode==='plan'?readPlan():readLog()});
