@@ -440,11 +440,24 @@ body.oi-on{overflow:hidden}
 .bd-ok{color:var(--ink,#111)}
 .bd-na{color:var(--ink3,#777)}
 
+/* a resposta primeiro */
+.bd-top{display:flex;align-items:baseline;gap:8px;margin:0;font-size:18px;font-weight:600}.bd-top b{font-size:44px;line-height:1.05}
+.bd-say{margin:0 0 8px;font-size:18px;font-weight:600}
+.bd-do{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}.bd-do li{padding:12px 14px;border-radius:var(--r12);background:var(--up);border-left:4px solid var(--acc)}
+.bd-do b{font-size:17px}.bd-do p{margin:4px 0 10px;font-size:16px;line-height:1.4}
+.bd-do~h3{margin-top:16px}.bd-top~.bar2+h3{margin-top:16px}
+.bd-okl{list-style:none;margin:4px 0 12px;padding:0}.bd-okl li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px}
+.bd-more{margin-top:8px;border-top:1px solid var(--line,rgba(127,127,127,.25))}.bd-more summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;list-style:none}
+.bd-more summary::-webkit-details-marker{display:none}.bd-more summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px}.bd-more[open] summary::before{transform:rotate(45deg)}
+.bd-more h4{margin:16px 0 6px;font-size:15px}.bd-ed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}.bd-ed span{flex:1 1 140px}
+
 .bd-sk text{pointer-events:none}
+.bd-in{margin:14px 0 10px;padding:12px 0 4px;border:solid var(--trk);border-width:1px 0}   /* telemóvel: dentro do cartão do vídeo */
 
 .vtop+.vrd{flex:none;margin:0 0 10px}
 @media(min-width:701px){.vct .bdl{margin-left:auto}.bdl .bd-live{margin:0}.bdl .bd-c{display:flex;align-items:baseline;gap:6px;flex:none;padding:4px 10px}.bdl .bd-v{font-size:18px}}
 @media(max-width:700px){.vpx .bdl{width:100%}.vtop .btn{padding-inline:8px;min-width:max-content}}
+@media(min-width:1001px){.vsb:has(.bd-top){padding-bottom:28px;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}}   /* desvanece: há mais por baixo */
 </style>
 </head>
 <body>
@@ -1506,9 +1519,9 @@ videos:{n:'Videos',v:()=>{
   const a=vd.a, b=vd.b, C=a?.vid?MSG.filter(m=>m.vid===a.vid).sort((x,y)=>x.s-y.s):[], p=a&&pathOf(a);
   return{h:[V.length?tr(`${V.length} video${V.length>1?'s':''} kept.`,`${V.length} vídeo${V.length>1?'s':''} guardado${V.length>1?'s':''}.`):tr('See your technique.','Vê a tua técnica.'),b?tr('Two side by side.','Dois lado a lado.'):C.length?tr(`${C.length} comment${C.length>1?'s':''} on this one.`,`${C.length} comentário${C.length>1?'s':''} neste.`):tr('Slow it down and compare.','Abranda e compara.')],f:[tr('Videos from the iPhone can be kept too','Os vídeos do iPhone também se guardam'),tr('Any video of this device can be opened','Qualquer vídeo deste aparelho dá para abrir')],
   c:()=>!a?card(12,12,tr('What you can do with a video','O que podes fazer com um vídeo'),`<div class="how3">${[['path',tr('Read the body and trace the bar','Lê o corpo e segue a barra'),tr('Film from the side. The phone marks your joints, counts the reps and shows what to correct.','Filma de lado. O telemóvel marca as articulações, conta as repetições e mostra o que corrigir.')],['msg',tr('Comment on the exact second','Comenta no segundo exato'),tr('Stop the video and write. The comment shows up when that moment comes.','Paras o vídeo e escreves. O comentário aparece quando esse momento chega.')],['two',tr('Two sets side by side','Duas séries lado a lado'),tr('Today next to last month, starting on the same moment.','A de hoje ao lado da do mês passado, a começar no mesmo momento.')]].map(([i,t,d])=>`<div>${ic(I[i])}<h3>${t}</h3><p class="dim">${d}</p></div>`).join('')}</div><div class="bar2">${pickVid('vfa',tr('Open a video','Abrir um vídeo')).replace('"btn"','"btn pri"')}${canEdit()?bn('qvid',tr('Add to a workout','Juntar a um treino')):''}</div><p class="s13 low" id="vst" role="status">${tr('A video opened here is gone when you close the app. One added to a workout is kept on this phone.','Um vídeo aberto aqui perde-se quando fechas a app. Se o juntares a um treino, fica guardado neste telemóvel.')}</p>`)
-    :card(8,12,a?(b?tr('Side by side','Lado a lado'):a.loc?esc(a.nm):say(a.nm)):tr('Video','Vídeo'),a?`${b?'':vTop(a)}<div class="vps${b?' two2':''}" data-k="${esc(vKey(a)+'|'+vKey(b))}">${vBox('a',a)}${b?vBox('b',b):''}</div>
+    :card(8,12,a?(b?tr('Side by side','Lado a lado'):a.loc?esc(a.nm):say(a.nm)):tr('Video','Vídeo'),a?`${b||bodyGet(bodyRec(a))?'':vTop(a)}<div class="vps${b?' two2':''}" data-k="${esc(vKey(a)+'|'+vKey(b))}">${vBox('a',a)}${b?vBox('b',b):''}</div>${b||!bodyGet(bodyRec(a))?'':fxCard(1)}
       <div class="vct"><div class="bar2">${b?bn('vboth',ic(I.play)+tr('Play both','Ver os dois'),'pri'):''}${[.25,.5,1].map(x=>bn('vspd',nf(x,x%1?x===.5?1:2:0)+'×','sm'+(vd.spd===x?' on':''),` data-v="${x}" aria-pressed="${vd.spd===x}"`)).join('')}</div>
-      <div class="bar2">${!b&&a.vid&&canEdit()?bn('vcm',ic(I.msg)+tr('Comment here','Comentar aqui')):''}${b?bn('vone',tr('Close the second','Fechar o segundo')):bn('vcmp',ic(I.two)+tr('Compare','Comparar'))}${b?'':bn('vpath',ic(I.path)+(p?tr('Trace the bar again','Refazer o caminho'):tr('Bar path','Caminho da barra')))}${b||a.loc&&!a.fx?'':pickVid('vfa',tr('Open another','Abrir outro'))}</div><p class="s13 dim" id="vst" role="status">${p&&!b?pathTxt(p):!b&&a.f?a.up?tr('Being kept in the workout. Keep the page open.','A guardar no treino. Deixa a página aberta.'):tr('Only on this device, until you close the page.','Só neste aparelho, até fechares a página.'):''}</p></div>`
+      <div class="bar2">${!b&&a.vid&&canEdit()?bn('vcm',ic(I.msg)+tr('Comment here','Comentar aqui')):''}${b?bn('vone',tr('Close the second','Fechar o segundo')):bn('vcmp',ic(I.two)+tr('Compare','Comparar'))}${b?'':bn('vpath',ic(I.path)+(p?tr('Trace the bar again','Refazer o caminho'):tr('Bar path','Caminho da barra')))}${b||a.loc&&!a.fx?'':pickVid('vfa',tr('Open another','Abrir outro'))}</div><p class="s13 dim" id="vst" role="status">${p&&!b?pathTxt(p):!b&&a.f?a.up?tr('Being kept in the workout. Keep the page open.','A guardar no treino. Deixa a página aberta.'):tr('Only on this device, until you close the page.','Só neste aparelho, até fechares a página.'):''}</p></div>${!b&&bodyGet(bodyRec(a))?vTop(a):''}`
       :`<div class="none"><p>${tr('Film a set from the side and open it here. You can slow it down, trace the bar and put two sets side by side.','Filma uma série de lado e abre-a aqui. Dá para abrandar, ver o caminho da barra e pôr duas séries lado a lado.')}</p><p class="s13">${tr('To keep one, add it to a workout. To show it to your coach, use Publish.','Para guardar um, junta-o a um treino. Para o mostrares ao personal, usa Publicar.')}</p></div><div class="bar2">${pickVid('vfa',tr('Open a video','Abrir um vídeo')).replace('"btn"','"btn pri"')}${canEdit()?bn('qvid',tr('Add to a workout','Juntar a um treino')):''}</div>`,a&&!b&&!a.loc?`<small class="nc">${wdd(a.n)}${a.top?`, ${chip(a.top)}`:''}</small>`:'','vidc')
     +fxCard()+card(4,bodyRec(a)?2:ask||a&&fxJob?.body?3:a&&fxOn()?5:6,tr('Comments on this video','Comentários neste vídeo'),`<ul class="rev vcl">${C.map(m=>`<li><button type="button" data-do="vseek" data-s="${m.s}"><b><span class="num hot">${sec(m.s)}</span> ${m.by==='coach'?'Personal':esc(NM())}</b><small>${esc(m.t)}</small></button></li>`).join('')||`<li class="none">${a?.loc?tr('Comments need a video kept in a workout.','Os comentários precisam de um vídeo guardado num treino.'):a?tr('Stop the video where it matters and tap Comment here.','Para o vídeo no ponto certo e toca em Comentar aqui.'):tr('They show here with the exact second.','Aparecem aqui com o segundo exato.')}</li>`}</ul>`)
     +card(4,bodyRec(a)?2:ask||a&&fxJob?.body?3:a&&fxOn()?5:6,tr('Your videos','Os teus vídeos'),`<ul class="rev vcl vmine">${V.map(v=>`<li><button type="button" data-do="vsel" data-vid="${v.vid}"${a?.vid===v.vid?' aria-current="true"':''}><b>${esc(say(v.nm))}</b><small><span class="nc">${wdd(v.n)}</span>${v.top?`, ${chip(v.top)}`:''}${MSG.some(m=>m.vid===v.vid)?(n=>`, ${n} ${n===1?tr('comment','comentário'):tr('comments','comentários')}`)(MSG.filter(m=>m.vid===v.vid).length):''}</small></button></li>`).join('')||`<li class="none">${tr('No video kept yet.','Ainda sem vídeos guardados.')}</li>`}</ul>`)}}},
@@ -2670,10 +2683,10 @@ async function flFrame(S,ctx,t){
       ctx.globalAlpha=f;ctx.strokeStyle=co.acc;ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,R*1.05,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
     }
     flPath(S,ctx,g,st,rx,ry,rw,rh);
-    if(job.body)bodyInk(ctx,job.body,S.drawn,{x:rx,y:ry,w:rw,h:rh},co,{k:1,ref:true});
+    if(job.body)bodyInk(ctx,job.body,S.drawn,{x:rx,y:ry,w:rw,h:rh},co,{k:1,T:(en,pt)=>flT(job,en,pt)});
     ctx.restore();
   }
-  if(job.body&&(g.k==='play'||g.k==='slow'||g.k==='rew'||g.k==='best'&&!land))bodyPanel(ctx,job.body,S.drawn,land?{x:40,y:950,w:1000,h:620}:{x:40,y:1530,w:1000,h:330},co,{ui:S.ui,num:S.num},(en,pt)=>flT(job,en,pt),{});
+  if(job.body&&(g.k==='play'||g.k==='slow'||g.k==='rew'||g.k==='best'&&!land))bodyPanel(ctx,job.body,S.drawn,land?{x:40,y:950,w:1000,h:620}:{x:40,y:1530,w:1000,h:330},co,{ui:S.ui,num:S.num},(en,pt)=>flT(job,en,pt));
   // Contador em todos os quadros com imagem (topo, fixo): número, total e duração da última rep. Tiques pela posição na fonte.
   if(g.k==='rew'||g.k==='slow'){
     const txt=g.k==='rew'?flT(job,'Replay','Repetição'):flN(job,g.r,1)+'×';
@@ -2693,11 +2706,11 @@ async function flFrame(S,ctx,t){
   }
   if(g.k==='freeze'){
     const it=g.it,lbl=flT(job,`Fix ${g.n} of ${g.of}`,`Correção ${g.n} de ${g.of}`)+(it.sure==='medium'?flT(job,' · to confirm',' · a confirmar'):'');
-    const L0=flFit(S.ui,'800',it.title||'',880,300,96,64),Sf=flFit(S.ui,'500',it.see||'',880,240,46,44),Cf=flFit(S.ui,'700',it.cue||'',848,240,58,46);
+    const sm=job.body&&!land,L0=flFit(S.ui,'800',it.title||'',880,300,sm?70:96,sm?56:64),Sf=flFit(S.ui,'500',sm?'':it.see||'',880,240,46,44),Cf=flFit(S.ui,'700',it.cue||'',848,240,sm?52:58,sm?44:46);
     const lh=1.18,hgt=44*1.2+30+L0.ls.length*L0.px*lh+Sf.ls.length*Sf.px*lh+Cf.ls.length*Cf.px*lh+60;
     // o texto vai para cima, salvo se o ponto corrigido estiver na metade de cima (aí vai para baixo)
     const bottom=land||(it.spot&&it.spot[1]<.5);
-    const top=bottom?1536-hgt:300;
+    const top=bottom?1536-hgt:sm?220:300;
     if(bottom)flBot(ctx,S,top);else flTop(ctx,S,top+hgt+60);
     const f=flE(tl/.25);
     ctx.globalAlpha=f;ctx.font=`700 44px ${S.ui}`;ctx.fillStyle=co.acc;ctx.fillText(lbl,70,top+44);ctx.globalAlpha=1;
@@ -2789,7 +2802,7 @@ async function flFrame(S,ctx,t){
   // Contador por último, numa pastilha sólida: nenhuma faixa de texto o tapa (antes a faixa do congelado escondia-o).
   // O contador só aparece quando a série corre: na repetição de uma correção e no cartão final diria "1/5" fora de sítio.
   if(S.reps.length&&!g.n&&g.k!=='end'){
-    const r=flRep(S,st),tot=S.reps.length,rs=r.last?`${flN(job,r.last[1]-r.last[0],1)} s`:'';
+    const r=flRep(S,st),tot=S.reps.length,bq=job.body?bdAt(job.body,st):null;if(bq)r.n=bq.rep<0?r.n:bq.rep+1;const rs=r.last&&!bq?`${flN(job,r.last[1]-r.last[0],1)} s`:'';
     ctx.textBaseline='alphabetic';
     ctx.font=`800 150px ${S.num}`;const w1=ctx.measureText(String(r.n)).width;
     ctx.font=`600 64px ${S.num}`;const w2=ctx.measureText(`/ ${tot}`).width;
@@ -2930,7 +2943,7 @@ const fxMsg=j=>{const p=j.pct;switch(j.stage){
   case'film':return tr(`Making the film with the corrections, ${p}%.`,`A fazer o vídeo com as correções, ${p}%.`)+fxLeft(j)+tr(' Keep the page open.',' Deixa a página aberta.');
   case'store':return tr('Keeping the film on this phone.','A guardar o vídeo neste telemóvel.');
   case'done':{const keep=j.out?'':tr(' It was not saved: it stays here only until you reload the page.',' Não ficou guardado: fica aqui só até recarregares a página.')+(j.nocp?tr(' The original video could not be kept.',' O vídeo original não ficou guardado.'):'');   // no file id: say so, never "it is in Videos" alone
-    return j.fix?((j.out&&tab!=='videos')?tr('Film with corrections ready. It is in Videos.','Vídeo com correções pronto. Está em Vídeos.'):tr('Film with corrections ready.','Vídeo com correções pronto.'))+keep:tr(`Film ready without corrections. ${j.why==='noask'?'This view cannot read the lift, so only the sets are on the film.':'The lift could not be read this time, so no correction was made.'}`,`Vídeo pronto sem correções. ${j.why==='noask'?'Aqui não consigo ler o movimento; o vídeo só mostra as séries.':'Não consegui ler o movimento desta vez, por isso não há correções.'}`)+keep}
+    return j.fix?((j.out&&tab!=='videos')?tr('Film with corrections ready. It is in Videos.','Vídeo com correções pronto. Está em Vídeos.'):j.body?tr('Film of the reading ready.','Vídeo da leitura pronto.'):tr('Film with corrections ready.','Vídeo com correções pronto.'))+keep:tr(`Film ready without corrections. ${j.why==='noask'?'This view cannot read the lift, so only the sets are on the film.':'The lift could not be read this time, so no correction was made.'}`,`Vídeo pronto sem correções. ${j.why==='noask'?'Aqui não consigo ler o movimento; o vídeo só mostra as séries.':'Não consegui ler o movimento desta vez, por isso não há correções.'}`)+keep}
   case'cancelled':return j.kp?tr('Film with corrections cancelled. The video of the workout is kept all the same.','Vídeo com correções cancelado. O vídeo do treino guarda-se na mesma.'):tr('Cancelled. Nothing was kept.','Cancelado. Não ficou nada guardado.');
   case'error':return j.err==='unsupported'?tr('This browser cannot make the film. On the iPhone, update iOS; on a PC, use Chrome or Edge.','Este browser não consegue fazer o vídeo. No iPhone, atualiza o iOS; no PC, usa o Chrome ou o Edge.'):j.err==='timeout'?tr('It stopped moving for too long. Try again.','Parou sem avançar durante muito tempo. Tenta de novo.'):['decode','long'].includes(j.err)?WHY(j.err):BWHY[j.err]?tr(...BWHY[j.err]):tr('The film could not be made. Try again.','Não consegui fazer o vídeo. Tenta outra vez.');
 }return''};
@@ -3064,12 +3077,12 @@ function fxSee(id){
   const r=FIXES().find(x=>x.id===id), m=fxMem.get(id);
   if(!r)return toast(tr('That film is no longer here.','Esse vídeo já não está aqui.'));
   if(!r.out&&!m)return toast(tr('That film was not kept here. Pick the original again to make it.','Esse vídeo não ficou guardado aqui. Escolhe o original outra vez para o fazer.'));
-  vd.a={fx:1,id,loc:r.out?0:1,vid:r.out||'',url:fxUrl(id),pst:m?.pst||'',src:r.vid,nm:`${say(r.nm)}, ${tr('with corrections','com correções')}`,n:r.n};
+  vd.a={fx:1,id,orig:vd.a?.rec===id?vd.a:null,loc:r.out?0:1,vid:r.out||'',url:fxUrl(id),pst:m?.pst||'',src:r.vid,nm:`${say(r.nm)}, ${r.lf?tr('reading','leitura'):tr('with corrections','com correções')}`,n:r.n};
   vd.b=null; vd.off={a:0,b:0}; fxKeep(); if(tab!=='videos')go('videos'); else redraw();
 }
 function fxSwitch(){
   const a=vd.a; if(!a?.fx){const r=FIXES().find(x=>x.vid&&x.vid===a?.vid&&(x.out||fxMem.has(x.id)));if(r)fxSee(r.id);return}
-  const o=VIDS().find(v=>v.vid===a.src); if(o){vd.a=o;vd.b=null;redraw()}else toast(tr('The original is not kept here.','O original não está guardado aqui.'));
+  const o=VIDS().find(v=>v.vid===a.src)||a.orig; if(o){vd.a=o;vd.b=null;redraw()}else toast(tr('The original is not kept here.','O original não está guardado aqui.'));
 }
 const fxSlug=s=>String(say(s)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'treino';
 const fxTag=nm=>say(nm).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
@@ -3096,7 +3109,7 @@ function fxPlace(){const b=$('#fixst'); if(!b||b.hidden)return; let top=innerHei
 addEventListener('resize',fxPlace); if(window.ResizeObserver){const ro=new ResizeObserver(fxPlace);ro.observe($('#lbar'));ro.observe($('#rail'))}
 /* the videos tab: the corrections of the video on the page (first side card), with the list of films when there is none */
 const fxOn=()=>fxBusy()||fxQ.length||fxJob&&fxJob.stage!=='wait';
-function fxCard(){
+function fxCard(inVid){
   const br=bodyRec(vd.a);
   if(!ask&&!br&&!fxJob?.body)return vd.a&&fxOn()?card(4,2,tr('Keeping the video','A guardar o vídeo'),`<p class="fxb"><span class="fxt">${fxJob?esc(fxMsg(fxJob)):''}</span> ${fxBusy()||fxQ.length?bn('fxcancel',tr('Cancel','Cancelar'),'sm'):fxAgain()}</p>`):'';
   const j=fxJob, act=fxBusy()||fxQ.length, a=vd.a, L=FIXES();
@@ -3105,7 +3118,7 @@ function fxCard(){
   const st=act?`<p class="fxb"><span class="fxt">${j?esc(fxMsg(j)):''}</span> ${bn('fxcancel',tr('Cancel','Cancelar'),'sm')}</p>`:j&&j.stage!=='wait'?`<p class="fxb"><span class="fxt">${esc(fxMsg(j))}</span>${fxAgain()}</p>`:'';
   const mk=cur?tr('Make it again','Fazer de novo'):tr('Make the film with corrections','Criar vídeo com correções');
   const make=br||fxJob?.body?'':!a.fx&&canEdit()?(a.loc&&a.f?bn('fxmake',ic(I.cam)+mk,'pri'):`<label class="btn pri" tabindex="0">${ic(I.cam)}${mk}<input type="file" id="fxf" accept="video/*" hidden></label>`):'';
-  const sw=a.fx?bn('fxsw',tr('Show the original','Ver o original'),'sm'):cur?bn('fxsee',tr('Show the film with corrections','Ver com correções'),'sm',` data-v="${cur.id}"`):'';
+  const sw=a.fx?bn('fxsw',tr('Show the original','Ver o original'),'sm'):cur?bn('fxsee',br?tr('Watch the film of the reading','Ver o vídeo da leitura'):tr('Show the film with corrections','Ver com correções'),'sm',` data-v="${cur.id}"`):'';
   const sel=a.fx?`<div class="bar2">${sw}</div>`:(make||sw?`<div class="bar2">${make}${sw}</div>`:'');
   const jt=x=>a.fx?x.fs:x.s, ST={kept:tr('kept','mantém-se'),better:tr('better','melhor'),fixed:tr('fixed','corrigido')};
   const cues=cur?`<ul class="rev vcl">${cur.items.map((x,i)=>x.off?'':`<li><div class="fxq"><b>${esc(x.title)}</b><small>${esc(x.cue)}</small><div class="bar2">${jt(x)!=null?bn('vseek',ic(I.play)+tr('Go to it','Ir até lá'),'sm',` data-s="${jt(x)}"`):''}${canEdit()?bn('fxedit',tr('Change','Mudar'),'sm',` data-v="${cur.id}" data-i="${i}"`)+bn('fxoff',tr('Remove','Tirar'),'sm',` data-v="${cur.id}" data-i="${i}"`):''}</div></div></li>`).join('')}</ul>`:'';
@@ -3113,8 +3126,10 @@ function fxCard(){
   const films=L.filter(x=>x.out||fxMem.has(x.id)).slice(0,FXLIST);
   const list=!cur&&films.length?`<h3 class="s13">${tr('Films with corrections','Vídeos com correções')}</h3><ul class="rev vcl">${films.map(x=>`<li><button type="button" data-do="fxsee" data-v="${x.id}"><b>${esc(say(x.nm))}</b><small><span class="nc">${fd(x.n)}</span> ${x.an?'':tr('No corrections this time.','Sem correções desta vez.')}</small></button></li>`).join('')}</ul>`:'';
   const hint=!cur&&!make&&!sw&&!films.length&&!act?`<p class="s13 dim">${tr('Corrections appear here once a film with corrections is made from this video.','As correções aparecem aqui quando se fizer um vídeo com correções deste vídeo.')}</p>`:'';
-  const B=bodyGet(br);
-  return card(4,br?8:6,br||fxJob?.body?tr('Body reading','Leitura do corpo'):tr('Film with corrections','Vídeo com correções'),`<div class="vsb">${st}${sel}${prev}${cues}${B?bodyCard(B):br&&!act&&!blobUrl(br.bd)?`<p class="s13 dim">${tr('The numbers of this reading are not on this device. Read the body again to see them.','Os números desta leitura não estão neste aparelho. Lê o corpo outra vez para os veres.')}</p>`:''}${list}${hint}</div>`);
+  const B=bodyGet(br), box=B?bodyBox(cur,B,st,a.fx||cur.out||fxMem.has(cur.id)?sw:'',act||j?.stage==='error'):'';
+  if(inVid)return B&&bdNar.matches?`<div class="bd-in">${box}</div>`:'';
+  if(B&&bdNar.matches&&!vd.b)return'';
+  return card(4,br?8:6,br||fxJob?.body?tr('Body reading','Leitura do corpo'):tr('Film with corrections','Vídeo com correções'),B?`<div class="vsb">${box}</div>`:`<div class="vsb">${st}${sel}${prev}${cues}${br&&!act&&!blobUrl(br.bd)?`<p class="s13 dim">${tr('The numbers of this reading are not on this device. Read the body again to see them.','Os números desta leitura não estão neste aparelho. Lê o corpo outra vez para os veres.')}</p>`:''}${list}${hint}</div>`);
 }
 /* a job that failed, or a reading that failed with a film made: the same job again, from the start */
 const fxAgain=()=>fxJob&&!fxBusy()&&(fxJob.stage==='error'||(fxJob.stage==='done'&&fxJob.why==='analysis'))?bn('fxretry',tr('Try again','Tentar de novo'),'sm'):'';
@@ -4097,12 +4112,12 @@ async function bodyScan(src,o={}){
 const BD_J={ear:0,sh:2,el:4,wr:6,hip:8,kn:10,an:12,he:14,to:16};
 const BD_GLY={ok:'M7 12.5l3.2 3.2L17 9',edge:'M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.2v.1',fix:'M8 8l8 8M16 8l-8 8',na:'M7 12h10'};   // forma + palavra: nunca só cor
 const BD_CK={   // id do check (os de BODY.IDS): [nome en, nome pt, o que se mede en, o que se mede pt]
-  depth:['Depth','Profundidade','Slope of the thigh at the bottom','Inclinação da coxa no fundo'],
-  lockout:['Finish at the top','Fim em cima','How straight you finish','Até onde ficas esticado'],
+  depth:['Depth','Profundidade','Thigh at the bottom, against the knee line','Coxa no fundo, em relação à linha do joelho'],
+  lockout:['Full finish','Subida completa','How straight you are at the top','Até onde ficas esticado em cima'],
   hips:['Hips and chest','Anca e peito','Whether they rise together','Se sobem ao mesmo tempo'],
   heel:['Heels','Calcanhares','Heel on the floor at the bottom','Calcanhar no chão no fundo'],
   elbow:['Elbow','Cotovelo','Elbow against the shoulder line','Cotovelo em relação à linha dos ombros'],
-  press:['Finish at the top','Fim em cima','Elbow at the top','Cotovelo no topo'],
+  press:['Full press','Subida completa','How straight the elbow is at the top','Até onde o cotovelo fica esticado em cima'],
   forearm:['Forearm','Antebraço','Forearm angle to the vertical','Ângulo do antebraço à vertical'],
   bar:['Bar off the floor','Barra ao sair do chão','Hand over the middle of the foot','Mão por cima do meio do pé'],
   sym:['Symmetry','Simetria','Both sides level','Os dois lados nivelados']
@@ -4123,55 +4138,51 @@ function bdPt(P,box,m){
 }
 
 // Primitivas (uma lista) para canvas e para SVG: a geometria é uma só.
-// Lado perto na cor da app com articulações claras; lado longe fino e claro; o tronco é a caixa entre os dois.
+// Só o lado da câmara, e só os ossos que contam no exercício: o outro lado e a mão no agachamento confundiam.
+const BD_BONES={squat:[['sh','hip',16,16],['hip','kn',18,13],['kn','an',13,9],['he','to',7,7]],bench:[['sh','hip',14,14],['sh','el',14,11],['el','wr',11,8]],dead:[['sh','hip',16,16],['sh','wr',9,7],['hip','kn',18,13],['kn','an',13,9],['he','to',7,7]]};
 function bdScene(B,t,box,o){
-  const q=bdAt(B,Math.floor(t*6)/6),num={kn:q.kn,hp:q.hp,el:q.el};   // o número junto à articulação é o mesmo do painel
+  const q=bdAt(B,Math.floor(t*6)/6),num={kn:q.kn,hp:q.hp,el:q.el,rep:q.rep};   // o número junto à articulação muda 6 vezes por segundo
   const L=[],f=bdAt(B,t),P=f.p; if(!P)return L;   // ninguém lido nesta imagem: nada se desenha
-  const U=(o.k||1)*Math.min(box.w,box.h*1.25)/1080,S=B.side,g=(j,s)=>bdPt(P,box,BD_J[j]+s);
-  const bone=(A,Q,w1,w2,c,al)=>{if(!A||!Q)return;const a=Math.min(A.a,Q.a)*al;if(a<=.02)return;
+  const U=(o.k||1)*Math.min(box.w,box.h*1.25)/1080,S=B.side,g=(j,s)=>bdPt(P,box,BD_J[j]+s),W=BD_BONES[B.lift];
+  const bone=(A,Q,w1,w2)=>{if(!A||!Q)return;const a=Math.min(A.a,Q.a);if(a<=.02)return;
     const dx=Q.x-A.x,dy=Q.y-A.y,d=Math.hypot(dx,dy)||1,nx=-dy/d*U/2,ny=dx/d*U/2;
-    L.push({t:'bone',q:[A.x+nx*w1,A.y+ny*w1,Q.x+nx*w2,Q.y+ny*w2,Q.x-nx*w2,Q.y-ny*w2,A.x-nx*w1,A.y-ny*w1],c,a,hw:5*U})};
-  const dot=(A,r,c,al)=>{if(A)L.push({t:'dot',x:A.x,y:A.y,r:r*U,c,a:A.a*al})};
-  const limbs=(s,c,al,w,d)=>{for(const[a,b,x,y]of[['sh','el',14,11],['el','wr',11,8],['hip','kn',18,13],['kn','an',13,9],['an','to',8,6],['an','he',8,6],['he','to',6,6]])bone(g(a,s),g(b,s),x*w,y*w,c,al);
-    for(const q of['sh','el','wr','hip','kn','an'])dot(g(q,s),d,'ink',al)};
-  if(o.ref!==false)bdMarks(B,num,box,S,U,g,L,o.lab!==false);
-  limbs(1-S,'ink',.6,.6,6);
-  bone(g('sh',0),g('sh',1),9,9,'ink',.7);bone(g('hip',0),g('hip',1),9,9,'ink',.7);bone(g('sh',1-S),g('hip',1-S),9,9,'ink',.6);
-  bone(g('sh',S),g('hip',S),16,16,'acc',1);
-  if(o.trail!==false)bdTrail(B,f,t,box,S,U,L);
-  limbs(S,'acc',1,1,10);
+    L.push({t:'bone',q:[A.x+nx*w1,A.y+ny*w1,Q.x+nx*w2,Q.y+ny*w2,Q.x-nx*w2,Q.y-ny*w2,A.x-nx*w1,A.y-ny*w1],c:'acc',a,hw:5*U})};
+  if(o.ref!==false)bdMarks(B,num,box,S,U,g,L,o.T);
+  if(B.lift!=='squat')bdTrail(B,f,t,box,S,U,L);
+  for(const[a,b,x,y]of W)bone(g(a,S),g(b,S),x,y);
+  for(const j of new Set(W.flatMap(w=>w.slice(0,2))))if(j!=='he'&&j!=='to'){const A=g(j,S);if(A)L.push({t:'dot',x:A.x,y:A.y,r:10*U,c:'ink',a:A.a})}
   return L.sort((a,b)=>(a.t==='lab')-(b.t==='lab'));   // os números por cima de tudo
 }
 
-// Marcas que explicam: o ângulo que conta e a linha com que se compara. Só o lado perto.
-function bdMarks(B,f,box,S,U,g,L,lab){
-  const N=j=>g(j,S),fs=Math.max(30,36*U),wd=s=>s.length*fs*.56;
-  const label=(x,y,s,c)=>{if(lab)L.push({t:'lab',x,y,s,fs,c,a:1,bx:[box.x+8,box.x+box.w-8]})};
-  const line=(x1,y1,x2,y2,c,dash)=>L.push({t:'line',x1,y1,x2,y2,w:4*U,c,a:.9,dash:dash&&[16*U,14*U]});
+// Marcas que explicam: uma linha de comparação com o nome escrito, só durante a repetição, e o ângulo que conta (só no filme).
+function bdMarks(B,f,box,S,U,g,L,FT){   // FT: a língua do filme; sem ela é o desenho da app, mais pequeno e sem ângulos
+  if(f.rep<0)return; const big=!!FT;
+  const N=j=>g(j,S),fs=big?Math.max(30,36*U):box.w*.045,wd=s=>s.length*fs*.56,bx=big?[box.x+48,box.x+box.w-48]:[box.x+8,box.x+box.w-8];
+  const label=(x,y,s)=>L.push({t:'lab',x,y,s,fs,c:'ink',a:1,bx});
+  const line=(x1,y1,x2,y2)=>L.push({t:'line',x1,y1,x2,y2,w:4*U,c:'ink',a:.9,dash:[16*U,14*U]});
   // o arco fica dentro do ângulo; o número fica do lado de fora, onde não tapa o corpo
-  const arc=(C,A,Q,r,s)=>{if(!C||!A||!Q)return;const a1=Math.atan2(A.y-C.y,A.x-C.x);let d=Math.atan2(Q.y-C.y,Q.x-C.x)-a1;
+  const arc=(C,A,Q,r,v)=>{if(!big||v==null||!C||!A||!Q)return;const a1=Math.atan2(A.y-C.y,A.x-C.x);let d=Math.atan2(Q.y-C.y,Q.x-C.x)-a1;
     while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
     L.push({t:'arc',x:C.x,y:C.y,r:r*U,a1,d,w:5*U,c:'ink',a:Math.min(C.a,A.a,Q.a)});
-    const b=a1+d/2+Math.PI,k=26*U+fs*.6;label(C.x+Math.cos(b)*(k+wd(s)/2),C.y+Math.sin(b)*(k+fs*.6),s,'ink')};
-  const K=N('kn'),H=N('hip'),A=N('an'),Sh=N('sh'),E=N('el'),W=N('wr'),deg=v=>bdDeg(v==null?null:Math.min(180,v));
+    const s=bdDeg(Math.min(180,v)),b=a1+d/2+Math.PI,k=26*U+fs*.6;label(C.x+Math.cos(b)*(k+wd(s)/2),C.y+Math.sin(b)*(k+fs*.6),s)};
+  const T=FT||tr,K=N('kn'),H=N('hip'),A=N('an'),Sh=N('sh'),E=N('el'),W=N('wr');
   if(B.lift==='squat'){
-    if(K&&H){const low=H.y>K.y,m=.42*Math.min(box.w,box.h);   // a linha do joelho enche quando a anca passa abaixo dela
-      line(Math.max(box.x,K.x-m),K.y,Math.min(box.x+box.w,K.x+m),K.y,low?'acc':'ink',!low);
-      if(low)L.push({t:'ring',x:H.x,y:H.y,r:22*U,w:6*U,c:'ink',a:H.a})}
-    if(f.kn!=null)arc(K,H,A,58,deg(f.kn));
+    if(K&&H){const m=.42*Math.min(box.w,box.h),x1=Math.max(box.x,K.x-m),x2=Math.min(box.x+box.w,K.x+m),s=T('knee line','linha do joelho');
+      line(x1,K.y,x2,K.y);label(H.x>K.x?x1+wd(s)/2:x2-wd(s)/2,K.y+fs*1.3,s)}   // o nome fica do lado de fora do corpo, à frente do joelho
+    arc(K,H,A,58,f.kn);
   }else if(B.lift==='bench'){
-    if(E&&W)line(E.x,E.y,E.x,E.y-Math.hypot(W.x-E.x,W.y-E.y)*1.35,'ink',1);   // a vertical com que o antebraço se compara
-    if(f.el!=null)arc(E,Sh,W,50,deg(f.el));
+    if(E&&W){const y=E.y-Math.hypot(W.x-E.x,W.y-E.y)*1.35;line(E.x,E.y,E.x,y);label(E.x,y-fs*.9,T('vertical','vertical'))}
+    arc(E,Sh,W,50,f.el);
   }else{
     const h=N('he'),q=N('to');
-    if(h&&q&&B.view==='side')line((h.x+q.x)/2,(h.y+q.y)/2,(h.x+q.x)/2,Sh?Sh.y:box.y,'ink',1);   // a vertical do meio do pé
-    if(f.hp!=null)arc(H,Sh,K,62,deg(f.hp));
+    if(h&&q&&B.view==='side'){const x=(h.x+q.x)/2,y=(h.y+q.y)/2;line(x,y,x,Sh?Sh.y:box.y);label(x,Math.min(y+fs*1.6,box.y+box.h-fs),T('middle of the foot','meio do pé'))}
+    arc(H,Sh,K,62,f.hp);
   }
 }
 
-// Caminho da carga na repetição: a mão; no agachamento o ombro, porque a barra está nas costas e a mão mal se vê
+// Caminho da mão na repetição; no agachamento não há, porque a barra está nas costas e a mão mal se vê
 function bdTrail(B,f,t,box,S,U,L){
-  if(f.rep<0)return;const r=B.reps[f.rep],m=BD_J[B.lift==='squat'?'sh':'wr']+S,q=[];
+  if(f.rep<0)return;const r=B.reps[f.rep],m=BD_J.wr+S,q=[];
   for(let i=bdIdx(B.t,r.a),e=bdIdx(B.t,t);i<=e;i++){const P=B.p[i];if(P&&bdFade(P[3*m+2])>0)q.push(box.x+P[3*m]*box.w,box.y+P[3*m+1]*box.h)}
   if(q.length>=4)L.push({t:'poly',pts:q,w:5*U,c:'ink',a:.75});
 }
@@ -4217,60 +4228,41 @@ function bdSv(L,W,H){
       s+=`<polyline points="${pts.join(' ')}" ${hal(0,p.w)}/><polyline points="${pts.join(' ')}" ${ln(p.c,p.w,p.a)}/>`}
     else if(p.t==='arc'){const x1=p.x+p.r*Math.cos(p.a1),y1=p.y+p.r*Math.sin(p.a1),a2=p.a1+p.d,x2=p.x+p.r*Math.cos(a2),y2=p.y+p.r*Math.sin(a2),d=`M${x1} ${y1}A${p.r} ${p.r} 0 0 ${p.d>0?1:0} ${x2} ${y2}`;
       s+=`<path d="${d}" ${hal(0,p.w)}/><path d="${d}" ${ln(p.c,p.w,p.a)}/>`}
-    else if(p.t==='lab'){const w=p.s.length*p.fs*.6,h=p.fs*1.6,pad=p.fs*.4,x=Math.min(Math.max(p.x-w/2-pad,p.bx[0]),p.bx[1]-w-2*pad),y=p.y-h/2;
-      s+=`<rect x="${x}" y="${y}" width="${w+2*pad}" height="${h}" rx="${h/2}" style="fill:${BD_V.bg};opacity:.85"/><text x="${x+pad}" y="${p.y+p.fs*.36}" style="fill:${BD_V[p.c]};font:700 ${p.fs}px var(--sans,system-ui,sans-serif)">${bdEsc(p.s)}</text>`}
+    else if(p.t==='lab'){const w=p.s.length*p.fs*.5,h=p.fs*1.6,pad=p.fs*.4,x=Math.min(Math.max(p.x-w/2-pad,p.bx[0]),p.bx[1]-w-2*pad),y=p.y-h/2;
+      s+=`<rect x="${x}" y="${y}" width="${w+2*pad}" height="${h}" rx="${h/2}" style="fill:${BD_V.bg};opacity:.85"/><text x="${x+pad+w/2}" y="${p.y+p.fs*.36}" text-anchor="middle" style="fill:${BD_V[p.c]};font:700 ${p.fs}px var(--sans,system-ui,sans-serif)">${bdEsc(p.s)}</text>`}
   }
   return s;
 }
 
-// Os três números que contam em cada levantamento: dois ângulos e os segundos da fase.
-// No filme mudam 6 vezes por segundo; o resto desenha-se a cada imagem.
-function bdCells(B,f,tq,T){
-  const nf=(v,d)=>v==null?'-':v.toFixed(d).replace('.',T('.',',')),deg=v=>v==null?'-':nf(Math.min(180,v),0)+'°',L=B.lift;
-  const ph={dn:T('Going down','A descer'),up:T('Going up','A subir'),hold:T('Pause','Pausa')}[f.ph]||T('Between','Intervalo');
-  const a=L==='squat'?[[T('Knee','Joelho'),f.kn],[T('Trunk','Tronco'),f.tk]]:L==='bench'?[[T('Elbow','Cotovelo'),f.el]]:[[T('Hip','Anca'),f.hp],[T('Knee','Joelho'),f.kn]];
-  const c=a.map(([l,v])=>({l,v:deg(v)}));
-  if(L==='bench')c.push({l:T('Bar height','Altura da barra'),v:f.sig==null?'-':nf(Math.max(0,Math.min(1,f.sig))*100,0)+'%'});
-  return c.concat([{l:ph,v:f.ph?nf(Math.max(0,tq-f.ps),1)+' s':'-'}]);
-}
+// O que se está a passar agora: a repetição e a fase com os segundos. Fora da repetição, só quantas já estão feitas.
+const bdNow=(B,f,t,T)=>{const n=B.reps.length;return f.rep<0?{l:T('Reps done','Repetições feitas'),v:T(`${f.n} of ${n}`,`${f.n} de ${n}`)}:{l:T('Rep','Repetição'),v:T(`${f.rep+1} of ${n}`,`${f.rep+1} de ${n}`),
+  p:{dn:T('Going down','A descer'),up:T('Going up','A subir'),hold:T('Pause','Pausa')}[f.ph],s:Math.max(0,t-f.ps).toFixed(1).replace('.',T('.',','))+' s'}};
 function bdTxt(ctx,s,x,y,font,col,num){
   ctx.font=font;ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='alphabetic';
   if(!num){ctx.fillText(s,x,y);return}
   const cw=ctx.measureText('0').width;let cx=x;   // cada dígito ocupa o mesmo espaço: os números não tremem
   for(const c of s){if(/\d/.test(c)){ctx.fillText(c,cx+(cw-ctx.measureText(c).width)/2,y);cx+=cw}else{ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width}}
 }
-function bdGlyCv(ctx,st,x,y,s,col){
-  ctx.save();ctx.translate(x-s/2,y-s/2);ctx.scale(s/24,s/24);ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
-  if(st!=='edge'){if(st==='na')ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(12,12,10,0,6.2832);ctx.stroke();ctx.setLineDash([])}
-  ctx.stroke(new Path2D(BD_GLY[st]));ctx.restore();
-}
-const bdCol=(st,co)=>st==='fix'?co.acc:st==='na'?co.dim:co.ink;
 
-function bodyPanel(ctx,B,t,box,co,fonts,T,o){
-  const U=box.w/1000,land=box.h>=500,ui=fonts.ui,nu=fonts.num||ui,tq=Math.floor(t*6)/6,f=bdAt(B,tq),ft=bdAt(B,t),m=32*U,x0=box.x+m,W=box.w-2*m,Y=v=>box.y+v*U;
+// Painel do filme: a fase com os segundos, a subida e descida da série inteira e, por baixo de cada uma, o número e a duração.
+// O número da repetição está no contador de cima; o que há a corrigir está nos cartões do filme: aqui não se repete.
+function bodyPanel(ctx,B,t,box,co,fonts,T){
+  const U=box.w/1000,land=box.h>=500,ui=fonts.ui,nu=fonts.num||ui,tq=Math.floor(t*6)/6,q=bdNow(B,bdAt(B,tq),tq,T),ft=bdAt(B,t),x0=box.x+32*U,W=box.w-64*U,Y=v=>box.y+v*U,big=land?84:64;
   ctx.save();
   if(!land){ctx.globalAlpha=.88;ctx.fillStyle=co.bg;bdRR(ctx,box.x,box.y,box.w,box.h,24*U);ctx.fill();ctx.globalAlpha=1}   // ao alto está por cima da imagem; ao baixo já há fundo
-  bdCells(B,f,tq,T).forEach((c,i)=>{const x=x0+i*W/3;
-    bdTxt(ctx,c.l,x,Y(land?40:44),`600 30px ${ui}`,co.dim);
-    bdTxt(ctx,c.v,x,Y(land?132:108),`700 ${land?96:64}px ${nu}`,co.ink,true)});
-  // curva da série: uma faixa por repetição e o cursor
-  const cy=Y(land?190:138),ch=(land?210:70)*U,T0=B.t[0],T1=B.t.at(-1),X=q=>x0+(q-T0)/((T1-T0)||1)*W,yv=v=>cy+(1-Math.max(0,Math.min(1,v)))*ch;
-  B.reps.forEach((r,i)=>{const a=X(r.a),b=X(r.b),on=i===ft.rep;ctx.globalAlpha=on?.34:.14;ctx.fillStyle=r.st==='fix'||on?co.acc:co.ink;bdRR(ctx,a,cy-10*U,Math.max(4,b-a),ch+20*U,8*U);ctx.fill()});
+  bdTxt(ctx,q.p||T('Between reps','Entre repetições'),x0,Y(land?96:78),`800 ${q.p?big:big*.6}px ${ui}`,q.p?co.ink:co.dim);
+  if(q.p){ctx.font=`700 ${big}px ${nu}`;const cw=ctx.measureText('0').width,sw=[...q.s].reduce((a,c)=>a+(/\d/.test(c)?cw:ctx.measureText(c).width),0);bdTxt(ctx,q.s,x0+W-sw,Y(land?96:78),`700 ${big}px ${nu}`,co.ink,true)}
+  const cy=Y(land?170:122),ch=(land?260:100)*U,T0=B.t[0],T1=B.t.at(-1),X=v=>x0+(v-T0)/((T1-T0)||1)*W,yv=v=>cy+(1-Math.max(0,Math.min(1,v)))*ch;
+  const mid=B.reps.map(r=>X((r.a+r.b)/2)),room=mid.length>1?Math.min(...mid.slice(1).map((x,i)=>x-mid[i])):W,fs=land?44:36;
+  B.reps.forEach((r,i)=>{const a=X(r.a),b=X(r.b),on=i===ft.rep,done=r.b<=t;ctx.globalAlpha=on?.5:.14;ctx.fillStyle=on?co.acc:co.ink;bdRR(ctx,a,cy-10*U,Math.max(4,b-a),ch+20*U,8*U);ctx.fill();ctx.globalAlpha=1;
+    const y=cy+ch+(land?72:58)*U,s=String(i+1),d=done&&room>150*U?BODY.dur(r).toFixed(1).replace('.',T('.',','))+' s':'';   // muitas repetições: só o número cabe
+    ctx.font=`800 ${fs}px ${nu}`;const w1=ctx.measureText(s).width;ctx.font=`500 ${fs*.8}px ${nu}`;const w2=d?ctx.measureText(d).width+14*U:0,x=Math.max(x0,Math.min(mid[i]-(w1+w2)/2,x0+W-w1-w2));
+    if(room>40*U||on){bdTxt(ctx,s,x,y,`800 ${fs}px ${nu}`,done||on?co.ink:co.dim);if(d)bdTxt(ctx,d,x+w1+14*U,y,`500 ${fs*.8}px ${nu}`,co.dim)}});
   ctx.lineWidth=5*U;ctx.lineJoin='round';ctx.lineCap='round';
   for(const past of[0,1]){ctx.globalAlpha=past?1:.4;ctx.strokeStyle=co.ink;ctx.beginPath();let pen=0;
     for(let i=0;i<B.t.length&&(!past||B.t[i]<=t);i++){const v=B.sig[i];if(v==null){pen=0;continue}ctx[pen?'lineTo':'moveTo'](X(B.t[i]),yv(v));pen=1}ctx.stroke()}
   ctx.globalAlpha=1;
   if(ft.sig!=null){ctx.beginPath();ctx.arc(X(Math.min(T1,Math.max(T0,t))),yv(ft.sig),12*U,0,6.2832);ctx.fillStyle=co.acc;ctx.fill();ctx.strokeStyle=co.ink;ctx.lineWidth=4*U;ctx.stroke()}
-  // uma etiqueta por repetição: tempo e estado (forma e palavra); as que faltam só com o número
-  const n=B.reps.length,per=land?(n<=8?Math.min(4,Math.max(2,n)):Math.min(8,Math.ceil(n/2))):Math.max(4,Math.min(8,n)),cap=land?per*2:per,off=Math.max(0,Math.min(n-cap,ft.n-cap+1)),gap=12*U,cw=Math.min(W/2,(W-(per-1)*gap)/per),top=Y(land?450:236),h=76*U,wide=cw>200*U;
-  const WORD={ok:T('Right','Certo'),edge:T('On the limit','No limite'),fix:T('To fix','A corrigir'),na:T('Not seen','Não se vê')};
-  B.reps.slice(off,off+cap).forEach((r,k)=>{const i=k+off,x=x0+(k%per)*(cw+gap),y=top+Math.floor(k/per)*(h+gap),done=r.b<=t,c=done?bdCol(r.st,co):co.dim;
-    ctx.globalAlpha=done?1:.45;ctx.strokeStyle=c;ctx.lineWidth=3*U;bdRR(ctx,x,y,cw,h,14*U);ctx.stroke();
-    bdTxt(ctx,String(i+1),x+16*U,y+(done?33:49)*U,`700 30px ${nu}`,done?co.ink:co.dim);
-    if(done){if(wide)bdTxt(ctx,BODY.dur(r).toFixed(1).replace('.',T('.',','))+' s',x+52*U,y+33*U,`600 30px ${nu}`,co.dim);
-      bdGlyCv(ctx,r.st,wide?x+30*U:x+cw-28*U,wide?y+55*U:y+24*U,28*U,c);
-      bdTxt(ctx,wide?WORD[r.st]:BODY.dur(r).toFixed(1).replace('.',T('.',',')),x+(wide?52:16)*U,y+66*U,`600 30px ${wide?ui:nu}`,wide?co.ink:co.dim)}
-    ctx.globalAlpha=1});
   ctx.restore();
 }
 
@@ -4279,18 +4271,16 @@ function bodyInk(ctx,B,t,box,co,o){
   co=Object.assign({font:null},co,{ink:'#fff',bg:'#0b0f16'});ctx.save();ctx.beginPath();ctx.rect(box.x,box.y,box.w,box.h);ctx.clip();bdCv(ctx,bdScene(B,t,box,o||{}),co);ctx.restore();
 }
 function bodySvg(B,t,W,H){
-  return `<g class="bd-sk">${bdSv(bdScene(B,t,{x:0,y:0,w:W,h:H},{k:1.25,lab:false}),W,H)}</g>`;
+  return `<g class="bd-sk">${bdSv(bdScene(B,t,{x:0,y:0,w:W,h:H},{k:1.25}),W,H)}</g>`;
 }
 
-// Linha ao vivo sob o vídeo: três números e a fase, numa linha. Só o texto da repetição vai para leitores de ecrã.
+// Linha ao vivo sob o vídeo: a repetição e a fase. Só a repetição e a fase vão para leitores de ecrã, não os segundos.
 function bodyLive(B,t){
-  const f=bdAt(B,t),cells=bdCells(B,f,t,tr),phs=f.ph?(f.ph==='dn'?tr('going down','a descer'):f.ph==='up'?tr('going up','a subir'):tr('hold','pausa')):'';
-  const total=B.reps.length,k=f.rep>=0?f.rep+1:f.n;
-  const say=f.rep>=0?tr(`Rep ${k} of ${total}, ${phs}`,`Rep. ${k} de ${total}, ${phs}`):tr('Between reps','Entre repetições');
-  return[cells.map(c=>`<div class="bd-c"><span class="bd-l">${bdEsc(c.l)}</span><b class="bd-v">${bdEsc(c.v)}</b></div>`).join(''),say];
+  const q=bdNow(B,bdAt(B,t),t,tr),c=(l,v)=>`<div class="bd-c"><span class="bd-l">${bdEsc(l)}</span><b class="bd-v">${bdEsc(v)}</b></div>`;
+  return[c(q.l,q.v)+(q.p?c(q.p,q.s):''),`${q.l} ${q.v}${q.p?', '+q.p:''}`];
 }
 
-// Cartão lateral: checks agrupados (corrigir, no limite, certo, não visível) e repetições com descida e subida
+// Todos os números, para quem os quer ver: checks agrupados (corrigir, no limite, certo, não visível) e repetições com descida e subida
 function bodyCard(B){
   const dec=tr('.',','),nf=(v,d)=>v==null?'-':Number(v).toFixed(d).replace('.',dec);
   const G=[['fix',tr('To fix','A corrigir')],['edge',tr('On the limit','No limite')],['ok',tr('Right','Certo')],['na',tr('Not visible','Não visível')]];
@@ -4301,14 +4291,14 @@ function bodyCard(B){
   if(!ck.length&&B.why){const M={nobody:tr('Nobody was read in this video.','Não se leu ninguém neste vídeo.'),noreps:tr('No full rep found.','Não encontrei nenhuma repetição completa.'),cut:tr('Part of the body is out of the picture.','Parte do corpo está fora da imagem.'),lost:tr('Your body was lost for part of the video.','Perdi o teu corpo em parte do vídeo.'),short:tr('Too few pictures to read.','Poucas imagens para ler.')};h+=`<p class="bd-msg">${bdEsc(M[B.why]||B.why)}</p>`}
   for(const[st,name]of G){const rows=ck.filter(c=>c.st===st);if(!rows.length)continue;
     h+=`<section class="bd-g bd-${st}"><h4>${ico(st)} ${bdEsc(name)}</h4><ul>`;
-    for(const c of rows){const k=BD_CK[c.id],nm=k?tr(k[0],k[1]):c.id,what=k?tr(k[2],k[3]):'',u=c.u==='°'?'°':c.u?' '+c.u:'',val=c.v==null?'':c.id==='depth'?`${nf(Math.abs(c.v),0)}° ${Math.round(c.v)>0?tr('below','abaixo'):Math.round(c.v)<0?tr('above','acima'):''}`:nf(c.v,0)+u,
+    for(const c of rows){const k=BD_CK[c.id],nm=c.st!=='na'?BODY.say(c,B,lang).t:k?tr(k[0],k[1]):c.id,lim=B.view==='angle'?12:8,what=(k?tr(k[2],k[3]):'')+(c.id==='depth'&&c.st==='edge'?tr(`. Right from ${lim}° below`,`. Certo a partir de ${lim}° abaixo`):''),u=c.u==='°'?'°':c.u?' '+c.u:'',val=c.v==null?'':c.id==='depth'?`${nf(Math.abs(c.v),0)}° ${Math.round(c.v)>0?tr('below','abaixo'):Math.round(c.v)<0?tr('above','acima'):''}`:nf(c.v,0)+u,
       where=c.rep>=0?tr(`Rep ${c.rep+1}, at ${nf(c.s,1)} s`,`Rep. ${c.rep+1}, aos ${nf(c.s,1)} s`):'';
       h+=`<li>${ico(st)}<div><b>${bdEsc(nm)}</b><span>${bdEsc(what)}</span>${where?`<span>${bdEsc(where)}</span>`:''}</div><em>${bdEsc(val)}</em></li>`}
     h+=`</ul></section>`}
-  if(B.reps&&B.reps.length){h+=`<section class="bd-reps"><h4>${tr('Reps','Repetições')}</h4><ol>`;
+  if(B.reps&&B.reps.length){h+=`<section class="bd-reps"><h4>${tr('Reps','Repetições')}</h4><ol>`;const same=B.reps.every(r=>r.st===B.reps[0].st);   // o estado só se escreve quando as repetições diferem
     const row=r=>{const a=[`${tr('down','desce')} ${nf(r.dn,1)} s`,...(r.hold>=.05?[`${tr('pause','pausa')} ${nf(r.hold,1)} s`]:[])],b=`${tr('up','sobe')} ${nf(r.up,1)} s`;return(B.lift==='dead'?[b,...a.reverse()]:[...a,b]).filter(x=>!/ 0[.,]0 s$/.test(x)).concat(r.rom?[`${nf(r.rom,0)} cm`,`${nf(r.vel,2)} m/s`]:[]).join(' · ')};
-    B.reps.forEach((r,i)=>{h+=`<li>${ico(r.st)}<b>${i+1}</b><span>${row(r)}</span><em>${bdEsc(W[r.st]||'')}</em></li>`});
-    h+=`</ol>${B.gap?`<p class="bd-msg">${B.gap===1?tr('One rep is not counted: I lost sight of you during it.','Uma repetição não conta: perdi-te de vista a meio.'):tr(`${B.gap} reps are not counted: I lost sight of you during them.`,`${B.gap} repetições não contam: perdi-te de vista a meio.`)}</p>`:''}${B.part?`<p class="bd-msg">${tr('The last rep is cut off by the end of the video, so it is not counted.','A última repetição fica cortada no fim do vídeo e não conta.')}</p>`:''}</section>`}
+    B.reps.forEach((r,i)=>{h+=`<li>${same?'':ico(r.st)}<b>${i+1}</b><span>${row(r)}</span><em>${same?'':bdEsc(W[r.st]||'')}</em></li>`});
+    h+=`</ol></section>`}
   return h+`</div>`;
 }
 
@@ -4335,6 +4325,19 @@ function bodyAsk(){
   <p class="s13 dim">${tr('The first time, the reader is fetched once (about 15 MB). After that it works without a network. Reading can take a few minutes on a phone.','Na primeira vez, o leitor é descarregado (cerca de 15 MB). Depois funciona sem rede. No telemóvel, a leitura pode demorar alguns minutos.')}</p>
   <div class="bar2">${a.seed?`<p class="s13">${tr('Person chosen in the video.','Pessoa escolhida no vídeo.')}</p>`:bn('bodywho',tr('More people in the video? Tap yours','Há mais pessoas no vídeo? Toca na certa'),'sm')}</div>`,bodyGo,tr('Read the body','Ler o corpo'));
 }
+/* the reading, answer first: how many reps, what to improve and where, what is right. All the numbers stay closed below */
+function bodyBox(r,B,st,sw,now){
+  const L=lang, n=B.reps.length, on=r.items.map((x,i)=>({x,i})).filter(q=>!q.x.off), at=x=>vd.a?.fx?x.fs:x.s, ok=(B.ck||[]).filter(c=>c.st==='ok').map(c=>BODY.say(c,B,L).t);
+  const say1=on.length?on.length===1?tr('1 thing to improve','1 ponto a melhorar'):tr(`${on.length} things to improve`,`${on.length} pontos a melhorar`):r.items.length?tr('You removed the corrections','Tiraste as correções'):ok.length?tr('Nothing to correct in what the camera sees','Nada a corrigir no que a câmara vê'):tr('The technique is not seen from here. Film from the side.','A técnica não se vê desta posição. Filma de lado.');
+  const gap=B.gap?`<p class="s13 dim">${B.gap===1?tr('One more is left out: I lost sight of you during it.','Há mais uma que fica de fora: perdi-te de vista a meio.'):tr(`${B.gap} more are left out: I lost sight of you during them.`,`Há mais ${B.gap} que ficam de fora: perdi-te de vista a meio.`)}</p>`:'', part=B.part?`<p class="s13 dim">${tr('One more at the end is cut off by the video, so it is left out.','Há mais uma no fim, mas o vídeo corta-a a meio e fica de fora.')}</p>`:'';
+  return`${now?st:''}<p class="bd-top"><b class="num">${n}</b> <span>${n===1?tr('rep','repetição'):tr('reps','repetições')}${B.gap||B.part?n===1?tr(' counted',' contada'):tr(' counted',' contadas'):''}</span></p><p class="bd-say">${say1}</p>${gap}${part}
+  ${on.length?`<ul class="bd-do">${on.map(({x})=>`<li><b>${esc(x.title)}</b><p>${esc(x.cue)}</p>${at(x)!=null?bn('vseek',ic(I.play)+tr('See it in the video','Ver no vídeo'),'sm',` data-s="${at(x)}"`):''}</li>`).join('')}</ul>`:''}
+  ${now?'':st}${sw?`<div class="bar2">${sw}</div>`:''}
+  ${ok.length?`<h3 class="s13">${tr('What is right','O que está certo')}</h3><ul class="bd-okl">${ok.map(t=>`<li><svg class="bd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${BD_GLY.ok}"/></svg>${esc(t)}</li>`).join('')}</ul>`:''}
+  <p class="s13 dim">${tr('The camera can be 10 to 15 degrees off. Check it with your coach.','A câmara pode falhar 10 a 15 graus. Confirma com o teu personal.')}</p>
+  <details class="bd-more"${bodyBox.open?' open':''}><summary>${tr('See all the numbers','Ver todos os números')}</summary>${bodyCard(B)}${on.length&&canEdit()?`<h4>${tr('Do you disagree with a correction?','Não concordas com uma correção?')}</h4>${on.map(({x,i})=>`<div class="bd-ed"><span>${esc(x.title)}</span>${bn('fxedit',tr('Change','Mudar'),'sm',` data-v="${r.id}" data-i="${i}"`)}${bn('fxoff',tr('Remove','Tirar'),'sm',` data-v="${r.id}" data-i="${i}"`)}</div>`).join('')}`:''}</details>`;
+}
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.bd-more'))bodyBox.open=e.target.open},true);   // the page is drawn again often: what was open stays open
 async function bodyGo(){
   const a=vd.a, l=$('#bdl').value, h=$('#bdh'), tall=+h.value||0, o=vOrig(a); if(!h.checkValidity())return h.reportValidity();
   store.set('aos-lift',l); store.set('aos-tall',tall||''); ed.close();
@@ -4372,6 +4375,10 @@ async function bodyKeep(j){
 /* a new reading that could not be kept does not take the old one away */
 const bodyOld=j=>{if(!j.kept)return;const id=fxSrc.get(j.src);FIXES().filter(r=>r.lf&&r.id!==j.id&&(id?r.vid===id:r.id===j.was)).forEach(vDropFilm)};
 Object.assign(DO,{bodyask:()=>bodyAsk(),bodywho:()=>bodyWho()});
+
+/* phone and tablet: the answer sits right under the video, inside its card; on the PC it is the card at the side */
+const bdNar=matchMedia('(max-width:1000px)');
+bdNar.addEventListener('change',()=>{if(tab==='videos'&&bodyRec(vd.a))redraw()});
 
 follow(); ready18=1;
 window.aosHost?.hot?.snapshot?.(()=>!ed.open||E.mode==='video'||E.mode==='sheet'?{}:{E,q:E.mode==='plan'?readPlan():readLog()});
