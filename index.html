@@ -243,6 +243,16 @@ svg text{font-family:var(--fn);font-weight:var(--nt);fill:var(--ink)}.ax{font-si
 #ed .five{grid-template-columns:repeat(5,minmax(0,1fr))}#ed .five>span{grid-column:1/-1}#ed .five button{height:50px;padding:0;border-radius:var(--r12)}#ed .five [aria-pressed=true]{background:var(--acc);color:var(--on)}#ed .five small{display:block;font-size:13px;color:var(--ink3);grid-column:1/3}#ed .five small:last-child{grid-column:4/6;text-align:right}#ed label.btn{align-self:flex-start}
 .dif li>div{flex:1;padding:8px 0}.dif small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.5}.pst{display:block;width:auto;max-width:100%;max-height:56dvh;margin:0 auto;border-radius:12px;border:1px solid var(--edge)}
 .vh{min-height:24px;font-size:16px}.vh.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:9px;animation:pul 1s infinite alternate}@keyframes pul{to{opacity:.25}}#ed #vq{font-size:24px;height:60px}
+/* the coach's desk */
+.vpb{flex:1;min-height:76px;display:flex}.vpb textarea{flex:1;width:100%;padding:12px 14px;font:inherit;font-size:17px;line-height:1.45;resize:none;color:var(--ink);background:var(--up);border:1px solid transparent;border-radius:var(--r12)}
+.vpa{margin-top:8px}.vpa [aria-pressed=true]{background:var(--ink);color:var(--bg)}.vpe{margin:12px 0 4px}#vph:empty{display:none}#vph{margin-top:6px}
+.pvw li{padding:9px 0;color:var(--ink2)}.pvw li b{color:var(--ink)}.pvw small{display:block}.pvw .cg b{color:var(--acct)}.pvw i{font-style:normal;font-weight:600;color:var(--ink)}#ed .pvw{max-height:38dvh}@media(max-width:1000px){#ed .pvw,#ed .dif{max-height:none}}
+#ed .miss{padding:10px 12px;border-radius:var(--r12);background:var(--tint)}.mre2 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acct)}
+.pvc{display:flex;flex-wrap:wrap;gap:8px 18px}.dskb h2 .btn.sm{white-space:nowrap}
+@media(max-width:1000px){.vpb{min-height:112px}.dskv .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.dskv .chips button{flex:none}}
+@media(min-width:1001px){.dskb>ul{padding-bottom:22px;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}}
+#ed:has(#pvm) .eb{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 22px;background:var(--solid)}@media(max-width:1000px){#ed:has(#pvm) .eb{bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px))}}
+#ed .eb .opt,#ed .eb #em{flex:0 0 100%}
 /* the whole screen: rest, intervals, the year */
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(28px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom));border:0;background:var(--bg);color:var(--ink);font-family:inherit}#full[open]{display:flex;flex-direction:column;gap:20px}#full.hot[data-m]:not([data-m=story]){background:var(--acc);color:var(--on)}
 .fm{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;min-height:0}.fm p{font-size:clamp(20px,4vw,34px);color:inherit}#fn{font:600 clamp(110px,31vw,430px)/.95 var(--fn);letter-spacing:-.06em}#full .bar2{justify-content:center;margin:0;align-items:center}#full .btn{min-height:58px;font-size:17px}#full.hot:not([data-m=story]) .btn{background:var(--on);color:var(--acc)}#full .pg{height:12px}#full .pg u{background:var(--acc)}#full.hot:not([data-m=story]) .pg u{background:var(--on)}
@@ -612,15 +622,16 @@ const kg=v=>nf(v,v%1?1:0), t1=v=>nf(v/1000,1);
 const hm=m=>m<59.5?`${Math.round(m)} min`:`${Math.floor(Math.round(m)/60)} h ${String(Math.round(m)%60).padStart(2,'0')}`;
 const ms=s=>`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
 /* what belongs to an athlete is stored under a name of its own: the owner's keys are plain, the others start with @id: */
-const KEY=/^aos-(?:(?:ticks|meals|plan|log|body|day|msg|ver|path|ease|pic|ath|fix)-\d+|acc-(?:sq|bp|dl)|prof|lib|tpl|dish)$/;
-let who=''; const full=k=>who&&!k.startsWith('aos-ath')&&KEY.test(k)?`@${who}:${k}`:k, bare0=k=>k.replace(/^@\w+:/,'');
+const KEY=/^aos-(?:(?:ticks|meals|plan|log|body|day|msg|ver|path|ease|pic|ath|fix)-\d+|acc-(?:sq|bp|dl)|prof|lib|tpl|dish|wk|ctpl)$/;
+let who=''; const full=k=>who&&!/^aos-(?:ath|ctpl)/.test(k)&&KEY.test(k)?`@${who}:${k}`:k, bare0=k=>k.replace(/^@\w+:/,'');
 const mem={}, store={raw(k,d){try{return JSON.parse(mem[k]??localStorage.getItem(k))??d}catch{return d}},put(k,v){mem[k]=JSON.stringify(v);try{localStorage.setItem(k,mem[k])}catch{setTimeout(()=>say2(tr('This phone has no room left. Export a backup in Settings now.','Este telemóvel ficou sem espaço. Exporta já uma cópia nas Definições.')))}},get:(k,d)=>store.raw(full(k),d),set:(k,v)=>store.put(full(k),v)};
 const allRaw=()=>{const K=new Set(Object.keys(mem));try{for(const k of Object.keys(localStorage))K.add(k)}catch{}return[...K]}, allKeys=()=>who?allRaw().filter(k=>k.startsWith(`@${who}:`)).map(bare0):allRaw().filter(k=>k[0]!=='@');
 const athList=()=>allRaw().filter(k=>/^aos-ath-\d+$/.test(k)).map(k=>({id:k.slice(8),nm:store.raw(k,null)?.nm})).filter(a=>a.nm).sort((a,b)=>a.id-b.id);
 {const l=store.raw('aos-live',null);if(l?.who&&Date.now()-l.t0<6*36e5&&athList().some(a=>a.id===l.who))who=l.who;else{const w=store.raw('aos-who','');if(w&&athList().some(a=>a.id===w))who=w}}      // an open workout stays with its athlete after a reload
+{const v=store.raw('aos-vwho',null);if(v?.id&&Date.now()-v.at<12e4&&athList().some(a=>a.id===v.id))who=v.id}         // the permission for the microphone reloads the page
 let role=who&&store.raw('aos-ath-'+who,null)?.im?'coach':'owner', db=null;                                           // owner = the owner, coach = invited editor, viewer = can only look
 const unsent=new Set(store.get('aos-unsent',[]));                    // keys saved here that the shared store has not confirmed
-const save=(k,v)=>{const p=/^aos-(?:plan|acc|prof|lib)/.test(k)&&before();store.set(k,v);if(p)version(p);unsent.add(full(k));store.set('aos-unsent',[...unsent]);flush()};
+const save=(k,v)=>{const p=/^aos-(?:plan|acc|prof|lib|wk)/.test(k)&&before();store.set(k,v);if(p)version(p);unsent.add(full(k));store.set('aos-unsent',[...unsent]);flush()};
 
 /* two languages: tr(english, portuguese) for sentences, say(name) for names and fixed labels */
 let lang=store.get('aos-lang','pt')==='en'?'en':'pt';
@@ -628,7 +639,7 @@ const tr=(en,pt)=>lang==='pt'?pt:en, say=s=>lang==='pt'?PT[s]??s:s;
 const shy=s=>s.replace('gachamento','ga\u00adcha\u00admento').replace('Abdominais','Abdomi\u00adnais').replace('Mobilidade','Mobili\u00addade').replace('Descanso','Des\u00adcanso');   // break points for the narrow week columns
 const PT={
   // tabs, groups, sources
-  Today:'Hoje',Health:'Saúde',Workouts:'Treinos',Analysis:'Análise',Strength:'Força',Nutrition:'Nutrição',Plan:'Plano',Race:'Prova',Year:'Ano',Brain:'Cérebro',Sources:'Fontes',Train:'Treinar',Tools:'Ferramentas',Coach:'Personal',Records:'Recordes',Muscles:'Músculos',Measurements:'Medidas',Settings:'Definições',Progress:'Progresso',More:'Mais',
+  Today:'Hoje',Health:'Saúde',Workouts:'Treinos',Analysis:'Análise',Strength:'Força',Nutrition:'Nutrição',Plan:'Plano',Race:'Prova',Year:'Ano',Brain:'Cérebro',Sources:'Fontes',Train:'Treinar',Students:'Alunos',Tools:'Ferramentas',Coach:'Personal',Records:'Recordes',Muscles:'Músculos',Measurements:'Medidas',Settings:'Definições',Progress:'Progresso',More:'Mais',
   Goal:'Meta',Body:'Corpo',Watch:'Relógio',Food:'Comida',Sleep:'Sono',Pulse:'Pulso',Rule:'Regra',
   // lifts, exercises, muscles
   Squat:'Agachamento',Bench:'Supino',Deadlift:'Peso morto','Back squat':'Agachamento','Paused bench':'Supino com pausa','Leg press':'Prensa de pernas','Calf raise':'Gémeos','Bench press':'Supino','Barbell row':'Remada com barra','Overhead press':'Press militar','Cable crunch':'Abdominais na polia','Front squat':'Agachamento frontal','Romanian deadlift':'Peso morto romeno','Lat pulldown':'Puxada na polia',Accessories:'Acessórios',
@@ -742,14 +753,29 @@ Farmer carry|Passeio do agricultor|RA`.split('\n')){const [a,p,m]=q.split('|'), 
 const own4=n=>week(n)%4===0||week(n)===WKS, eased=n=>store.get('aos-ease-'+week(n),null)?.on===1, light=n=>own4(n)||eased(n), accOf=(k,n)=>store.get('aos-acc-'+k,{list:[]}).list.filter(q=>q.from<=n).at(-1)?.ex;
 /* aos-plan-<day> holds what was changed on a day: exercises, kind (k), time (t) or off, when the session was moved or removed.
    aos-acc-<lift> holds the accessories used from a day on, as a share of that day's planned 1RM. aos-log-<day> holds the sets really done. */
-const nat=n=>n===GOAL?'dl':n===GOAL-1?0:{0:'sq',2:'bp',4:'dl'}[dow(n)]||0, isBig=n=>n===GOAL||TESTS.includes(n), canPlan=n=>n>=Math.max(N0,START)&&n<=GOAL-2&&!isBig(n);
+/* ---------- the week the coach sets: aos-wk holds, from a day on, which weekdays train and with what. A row without a load follows the
+   page's plan (its phases); one with a load keeps it as a share of a lift's 1RM, so the same week fits another athlete.
+   aos-ctpl holds the coach's week templates, one list for every athlete ---------- */
+const DEF=[{d:0,k:'sq'},{d:2,k:'bp'},{d:4,k:'dl'}], REF={Quads:'sq',Glutes:'sq',Calves:'sq',Hamstrings:'dl','Lower back':'dl',Lats:'dl',Traps:'dl',Biceps:'dl'};
+const wkE=n=>store.get('aos-wk',{list:[]}).list.filter(q=>q.from<=n).at(-1), wkDay=n=>wkE(n)?.days.find(q=>q.d===dow(n));
+const prg=(k,nm)=>PROG[k]?.find(q=>q[0]===nm)||Object.values(PROG).flat().find(q=>q[0]===nm), refOf=nm=>prg('',nm)?.[4]||REF[MU[nm]?.[0]]||'bp';
+function wkRow(e,n,k,raw,fine){                                            // raw = a load given for that very day, lighter week or not
+  const q=e.pc==null&&prg(k,e.nm), p=phase(n), D=light(n)&&!(raw&&e.pc!=null)?1:0, r0=q&&q[2]||p.r, r=clamp((e.r||r0)+(e.dr||0),1,100), s=clamp((e.s||q&&q[1]||p.s-(k==='dl'?1:0))+(e.ds||0)-D,1,20);
+  let w=q?q[3]||p.p[0]+(p.p[1]-p.p[0])*(week(n)-p.a)/(p.b-p.a):e.pc||0; if(q&&!q[3]&&r>r0)w=Math.min(w,.94/(1+r/30));      // more reps than the phase has: the load has to allow them
+  return{nm:e.nm,mu:MU[e.nm]||[],s,r,kg:(fine?v=>v:plate)(est(q?q[4]:e.of,n)*(q?w-(D?.1:0):w*(D?.85:1))*(e.x||1))}}
+const dayList=(D,f)=>{const L=D.map(q=>f(START+q.d));return L.length>1?L.slice(0,-1).join(', ')+tr(' and ',' e ')+L.at(-1):L[0]||tr('no day','nenhum dia')}, wkNow=()=>wkE(Math.max(N0,START))?.days||DEF, long=n=>wday(n).replace('-feira','');
+function cleanDays(a){const S=new Set();
+  return(Array.isArray(a)?a:[]).filter(q=>Number.isInteger(q?.d)&&q.d>=0&&q.d<7&&!S.has(q.d)&&S.add(q.d)).sort((a,b)=>a.d-b.d).map(q=>({d:q.d,k:Object.hasOwn(KN,q.k)?q.k:'ac',...(/^\d\d:\d\d$/.test(q.t)&&{t:q.t}),...(q.nt&&{nt:String(q.nt).slice(0,240)}),
+    ...(Array.isArray(q.ex)&&q.ex.length&&{ex:q.ex.slice(0,10).map(e=>({nm:name(e?.nm)||'?',s:Math.round(num(e?.s,0,20)),r:Math.round(num(e?.r,0,100)),of:LK.includes(e?.of)?e.of:'bp',...(+e?.pc>0&&{pc:num(e.pc,0,10)}),...(+e?.x>0&&+e.x!==1&&{x:num(e.x,.2,3)}),...(+e?.ds&&{ds:Math.round(num(e.ds,-10,10))}),...(+e?.dr&&{dr:Math.round(num(e.dr,-50,50))})}))})}))}
+const nat=n=>n===GOAL?'dl':n===GOAL-1?0:!isBig(n)&&wkE(n)?wkDay(n)?.k||0:DEF.find(q=>q.d===dow(n))?.k||0, isBig=n=>n===GOAL||TESTS.includes(n), canPlan=n=>n>=Math.max(N0,START)&&n<=GOAL-2&&!isBig(n);
 function make(n,k,own){
   const big=isBig(n), o={n,k,big,get st(){return n>N0?'planned':n===N0?'today':ticked(n)?'done':'missed'},get nm(){return n===GOAL?tr('1RM goal test','Teste final de 1RM'):big?tr('1RM test','Teste de 1RM'):tr(`${KN[k]} day`,`Dia de ${low(say(KN[k]))}`)}};
-  const acc=accOf(k,n), p=phase(n), w=week(n), deload=light(n), f=(w-p.a)/(p.b-p.a);
+  const acc=accOf(k,n), p=phase(n), w=week(n), deload=light(n), f=(w-p.a)/(p.b-p.a), wd=big?null:wkDay(n);
   const std=([nm,s,r,pc,of,...mu])=>({nm,mu,s:s?s-(deload?1:0):p.s-(k==='dl'?1:0)-(deload?1:0),r:r||p.r,kg:plate(est(of,n)*((pc||p.p[0]+(p.p[1]-p.p[0])*f)-(deload?.1:0)))});
-  o.own=!!own; o.note=own?.note||''; o.by=own?.by||''; o.time=own?.t||'';
+  o.own=!!own; o.note=own?.note||wd?.nt||''; o.by=own?.by||wd&&wkE(n).by||''; o.time=own?.t||wd?.t||'';
   o.ex=own?.ex?own.ex.map(e=>({...e,mu:MU[e.nm]||[]}))
     :big?LK.map(x=>({nm:PROG[x][0][0],s:3,r:1,kg:plate(est(x,n)*.96),mu:PROG[x][0].slice(5)}))
+    :wd?.ex&&wd.k===k?wd.ex.map(e=>wkRow(e,n,k))
     :acc?[std(PROG[k][0]),...acc.map(e=>({nm:e.nm,mu:MU[e.nm]||[],s:Math.max(1,e.s-(deload?1:0)),r:e.r,kg:plate(est(k,n)*e.pc*(deload?.85:1))}))]
     :PROG[k].map(std);
   if(!own?.ex&&!big&&n>=N0)for(const e of o.ex){const a=LIB.up?.[e.nm]&&advise(e.nm,e.r,n);if(a){e.kg=deload?plate(a.kg*.85):a.kg;if(a.r)e.r=a.r}}      // the rule picked for an accessory
@@ -812,7 +838,7 @@ const name=s=>String(s??'').replace(/[<>&"`]/g,'').replace(/'/g,'’').trim().sl
 const rows=(L,x)=>(Array.isArray(L)?L:[]).slice(0,10).map(e=>({nm:name(e?.nm)||'?',s:Math.round(num(e?.s,1,20)),r:Math.round(num(e?.r,1,100)),...x(e)}));
 function clean(k,v){
   if(/^aos-fix-\d+$/.test(k))return cleanRec(k,v);
-  if(/^aos-(?:prof|lib|tpl|msg|body|day|ver|path|ease|pic|dish|ath)/.test(k))return clean2(k,v);
+  if(/^aos-(?:prof|lib|tpl|msg|body|day|ver|path|ease|pic|dish|ath|wk|ctpl)/.test(k))return clean2(k,v);
   if(k.includes('ticks'))return(Array.isArray(v)?v:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<5);
   if(k.includes('meals'))return(Array.isArray(v)?v:[]).slice(0,40).map(m=>({t:/^\d\d:\d\d$/.test(m?.t)?m.t:'',n:String(m?.n??'').slice(0,80),p:num(m?.p,0,5000),c:num(m?.c,0,5000),f:num(m?.f,0,5000),k:num(m?.k,0,20000),guess:['rough guess','part not recognised'].includes(m?.guess)?m.guess:''}));
   if(k.includes('acc'))return{list:(Array.isArray(v?.list)?v.list:[]).slice(-60).map(q=>({from:num(q?.from,0,1e6),ex:q?.ex?rows(q.ex,e=>({pc:num(e?.pc,0,10)})):null}))};
@@ -838,6 +864,8 @@ function clean2(k,v){
     if(o.k)r.k=Math.round(num(o.k,1000,8000)); if(o.p)r.p=Math.round(num(o.p,40,400)); for(const x of ['wu','snd','ez'])if(x in o)r[x]=o[x]?1:0; if(['m','f'].includes(o.sx))r.sx=o.sx; if(o.gear)r.gear=Object.fromEntries(['home','hotel'].map(p=>[p,arr(o.gear[p]).filter(g=>GEAR[g]).slice(0,9)])); return r}
   if(CL3.test(k))return clean3(k,o,arr);
   if(k==='aos-lib')return{up:Object.fromEntries(Object.entries(o.up||{}).slice(0,60).filter(q=>RULE[q[1]?.t]).map(([a,b])=>[name(a),{t:b.t,st:num(b.st,.5,20),...(+b.top>0&&{top:Math.round(num(b.top,1,50))})}])),own:arr(o.own).slice(0,60).map(e=>({nm:name(e?.nm),mu:arr(e?.mu).filter(m=>MUS.includes(m)).slice(0,4),bar:e?.bar?1:0})).filter(e=>e.nm&&e.mu.length),fav:arr(o.fav).slice(0,80).map(name),nt:Object.fromEntries(Object.entries(o.nt||{}).slice(0,80).map(([a,b])=>[name(a),String(b).slice(0,160)]).filter(q=>q[0]&&q[1]))};
+  if(k==='aos-wk')return{list:arr(o.list).slice(-60).map(q=>({from:num(q?.from,0,1e6),by:q?.by==='coach'?'coach':'owner',days:cleanDays(q?.days)})).filter(q=>q.days.length)};
+  if(k==='aos-ctpl')return{list:arr(o.list).slice(-30).map(t=>({nm:name(t?.nm)||'?',days:cleanDays(t?.days)})).filter(t=>t.days.length)};
   if(k==='aos-tpl')return{list:arr(o.list).slice(-30).map(t=>({nm:name(t?.nm)||'?',ex:rows(t?.ex,e=>({kg:num(e?.kg,0,600)}))})).filter(t=>t.ex.length)};
   if(/^aos-msg-/.test(k)){const t=String(o.t??'').slice(0,500);return t?{t,by:o.by==='coach'?'coach':'owner',...(Number.isInteger(o.n)&&{n:o.n}),...(VID.test(o.vid)&&{vid:o.vid,s:Math.round(num(o.s,0,7200)*10)/10})}:null}
   if(/^aos-body-/.test(k)){const r={};for(const x of TAPE)if(+o[x]>0)r[x]=num(o[x],x==='kg'?30:1,x==='fat'?70:300);return Object.keys(r).length?r:null}
@@ -883,8 +911,8 @@ function parseSets(t){
 const DOT={m:[-307.75076,24.0900756,-.1918759221,.0007391293,-.000001093],f:[-57.96288,13.6175032,-.1126655495,.0005158568,-.0000010706]};
 const dots=(t,b,x='m')=>t*500/DOT[x].reduce((a,c,i)=>a+c*b**i,0);
 const allW=()=>new Set([...LOGS.map(l=>l.n),...keysOf(/^aos-ticks-\d+$/).filter(n=>n<=N0&&store.get('aos-ticks-'+n,[]).includes(1))]);
-function streak(){                                                   // whole weeks in a row with three training days; the current week counts once it is full
-  const D=allW(), full=m=>seq(7,i=>D.has(m+i)).filter(Boolean).length>=3; let m=MON, c=0; if(!full(m))m-=7; while(full(m)){c++;m-=7} return c}
+function streak(){                                                   // whole weeks in a row with every training day of the plan; the current week counts once it is full
+  const D=allW(), full=m=>seq(7,i=>D.has(m+i)).filter(Boolean).length>=(wkE(m+6)?.days.length||3); let m=MON, c=0; if(!full(m))m-=7; while(full(m)){c++;m-=7} return c}
 const topRep=(k,r)=>Math.max(repBest(k,r),r===1?LIFT[LK.find(x=>PROG[x][0][0]===k)]?.base||0:0);
 const repBest=(nm,r)=>Math.max(0,...hist(nm).flatMap(h=>h.sets.filter(s=>s.r>=r).map(s=>s.kg)));
 const stuck=nm=>{const b=hist(nm).map(h=>Math.max(0,...h.sets.map(e1)));return b.length>=5&&Math.max(...b.slice(-3))<=Math.max(...b.slice(0,-3))?3:0};
@@ -958,9 +986,7 @@ function diff18(A,B){                                                 // one lin
     return{n,a,t}}).filter(q=>q.t.length)}
 /* ---------- a set said out loud: "noventa por cinco", "cento e dois e meio por três, esforço oito", "five at ninety" ---------- */
 const NUMW={zero:0,um:1,uma:1,one:1,dois:2,duas:2,two:2,tres:3,three:3,quatro:4,four:4,cinco:5,five:5,seis:6,six:6,sete:7,seven:7,oito:8,eight:8,nove:9,nine:9,dez:10,ten:10,onze:11,eleven:11,doze:12,twelve:12,treze:13,thirteen:13,catorze:14,quatorze:14,fourteen:14,quinze:15,fifteen:15,dezasseis:16,dezesseis:16,sixteen:16,dezassete:17,dezessete:17,seventeen:17,dezoito:18,eighteen:18,dezanove:19,dezenove:19,nineteen:19,vinte:20,twenty:20,trinta:30,thirty:30,quarenta:40,forty:40,cinquenta:50,fifty:50,sessenta:60,sixty:60,setenta:70,seventy:70,oitenta:80,eighty:80,noventa:90,ninety:90,cem:100,cento:100,hundred:100,duzentos:200,trezentos:300,quatrocentos:400};
-function heard(t){
-  const W=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.,](\d)/g,'$1.$2').replace(/(\d)([a-z×])/g,'$1 $2').replace(/([x×])(\d)/g,'$1 $2').replace(/[^\w.× ]+/g,' ').split(/\s+/).map(x=>x.replace(/\.$/,'')).filter(Boolean);
-  if(W.some(x=>/^(igual|iguais|same|feito|feita|done)$/.test(x)))return{same:1};
+function numsIn(W){                                                 // number words become numbers
   const isN=x=>x in NUMW||/^\d+(\.\d+)?$/.test(x), val=x=>NUMW[x]??+x, out=[];
   for(let i=0;i<W.length;i++){
     if(!isN(W[i])){out.push(W[i]);continue}
@@ -972,6 +998,11 @@ function heard(t){
       if(!digits&&x&&!/^\d/.test(x)&&isN(x)&&val(x)<l&&(l>=100||l>=20&&val(x)<10)){v+=val(x);l=val(x);i=j;continue}
       break}
     out.push(v)}
+  return out}
+function heard(t){
+  const W=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.,](\d)/g,'$1.$2').replace(/(\d)([a-z×])/g,'$1 $2').replace(/([x×])(\d)/g,'$1 $2').replace(/[^\w.× ]+/g,' ').split(/\s+/).map(x=>x.replace(/\.$/,'')).filter(Boolean);
+  if(W.some(x=>/^(igual|iguais|same|feito|feita|done)$/.test(x)))return{same:1};
+  const out=numsIn(W);
   let kgv, r, e; const N=[], unit=i=>typeof out[i+1]==='string'?out[i+1]:'', pre=i=>typeof out[i-1]==='string'?out[i-1]:'';
   out.forEach((v,i)=>{if(typeof v!=='number')return; if(/^(rpe|esforco|effort)$/.test(pre(i))||/^(de|of)$/.test(pre(i))&&/^(rpe|esforco|effort)$/.test(out[i-2]||''))e=v; else if(/^(kg|kgs|kilo|kilos|quilo|quilos|kilograms?)$/.test(unit(i)))kgv??=v; else if(/^(rep|reps|repeticao|repeticoes|vezes)$/.test(unit(i))&&typeof out[i+2]!=='number')r??=v; else N.push([v,i])});
   if(kgv==null&&r==null&&N.length>1){const m=out.slice(N[0][1]+1,N[1][1]).join(' '); [kgv,r]=/^(de|com|at|a|with|of)$/.test(m)?[N[1][0],N[0][0]]:[N[0][0],N[1][0]]}
@@ -994,7 +1025,7 @@ const logged=n=>n===N0?meals.length>0:store.get('aos-meals-'+n,[]).length>0;
 const prot=n=>n===N0?eaten().p:add(store.get('aos-meals-'+n,[])).p;
 
 const INPUT=[ // what the page runs on: group, name, value, 1 = the owner's answer, 2 = the watch, 0 = still missing
-  ['Goal','Goal date',()=>fd(GOAL,{day:'numeric',month:'short',year:'numeric'}),1],['Goal','Goal total',()=>TARGET+' kg',1],['Goal','Training days',()=>tr('Mon, Wed, Fri','Seg, qua, sex'),1],
+  ['Goal','Goal date',()=>fd(GOAL,{day:'numeric',month:'short',year:'numeric'}),1],['Goal','Goal total',()=>TARGET+' kg',1],['Goal','Training days',()=>wkE(Math.max(N0,START))?cap(dayList(wkNow(),n=>fd(n,{weekday:'short'}))):tr('Mon, Wed, Fri','Seg, qua, sex'),1],
   ...LK.map(k=>['Strength',LIFT[k].n+' 1RM',()=>LIFT[k].base+' kg',1]),['Strength','Past sets and loads','',0],
   ['Body','Body weight',()=>kg(BW)+' kg',1],['Body','Max pulse, from age',()=>HRMAX+' bpm',1],...['Sleep and stages','HRV','Resting pulse','VO2 max','Pulse through the day','Workouts'].map(n=>['Watch',n,'',2]),
   ['Food','Calories a day',()=>nf(DAYT.k)+' kcal',1],['Food','Protein a day',()=>DAYT.p+' g',1],['Food','Past meals','',0]];
@@ -1058,7 +1089,7 @@ const css=p=>parseFloat(getComputedStyle(R).getPropertyValue(p));
 function count(root,g){
   if(still.matches)return;
   const jobs=[],tw=document.createTreeWalker(root,4),gap=css('--gap'),dur=css('--draw'),t0=performance.now();
-  for(let t;t=tw.nextNode();){const p=t.parentElement;if(/\d/.test(t.data)&&!p.closest('.nc,h2,.ax,button,.day'))jobs.push({t,s:t.data,w:(p.closest('.in')?.style.getPropertyValue('--i')||0)*gap})}
+  for(let t;t=tw.nextNode();){const p=t.parentElement;if(/\d/.test(t.data)&&!p.closest('.nc,h2,.ax,button,.day,textarea'))jobs.push({t,s:t.data,w:(p.closest('.in')?.style.getPropertyValue('--i')||0)*gap})}
   const at=(s,k)=>s.replace(lang==='pt'?/\d+(?:\u00a0\d{3})*(?:,\d+)?/g:/\d+(?:,\d{3})*(?:\.\d+)?/g,(m,i)=>{const e=lang==='pt'?m.replace(/\u00a0/g,'').replace(',','.'):m.replace(/,/g,''),dec=(e.split('.')[1]||'').length,o=nf(+e*k,dec);return /[:h] ?$/.test(s.slice(0,i))?o.padStart(m.length,'0'):o});
   const step=now=>{if(g!==gen)return;let live=0;
     for(const j of jobs){if(j.end)continue;const k=clamp((now-t0-j.w)/dur,0,1);if(k<1)live=1;else j.end=1;j.t.data=k<1?at(j.s,1-(1-k)**3):j.s}
@@ -1219,7 +1250,7 @@ brain:{n:'Brain',i:'<circle cx="6" cy="7" r="2"/><circle cx="17" cy="5" r="2"/><
   h:[tr(`It remembers ${FACTS} facts.`,`Recorda ${FACTS} factos.`),tr(`All point to ${TARGET} kg.`,`Todos apontam para ${TARGET} kg.`)],f:[tr(`${HK.w.length} workouts`,`${HK.w.length} treinos`),tr(`${HK.sl.length} nights and ${WKS} plan weeks`,`${HK.sl.length} noites e ${WKS} semanas de plano`),'Hover a dot to read it'],
   c:()=>card(8,12,'What it knows',brain(),'your watch and your plan','tall')
     +card(4,3,'Goal',`<div class="num mid">${TARGET}<small>${tr('kg total by','kg no total até')} <span class="nc">${fd(GOAL,{day:'numeric',month:'short',year:'numeric'})}</span></small></div><p>+${PCT}% ${tr('on','sobre')} ${BASE} kg: ${LK.map(k=>`${low(say(LIFT[k].n))} ${LIFT[k].goal}`).join(', ')}.</p>`,`${nd(DAYS)} ${tr('left','em falta')}`,'mem')
-    +card(4,3,'Rule',`<div class="num mid">1<small>${tr('rep left on every working set','repetição de reserva em cada série')}</small></div><p>${tr(`Lift Monday, Wednesday and Friday. Every fourth week is light.`,`Treina à segunda, quarta e sexta. Uma semana leve em cada quatro.`)}</p>`,'','mem')
+    +card(4,3,'Rule',`<div class="num mid">1<small>${tr('rep left on every working set','repetição de reserva em cada série')}</small></div><p>${tr(`Lift on ${dayList(wkNow(),long)}. Every fourth week is light.`,`Dias de treino: ${dayList(wkNow(),long)}. Uma semana leve em cada quatro.`)}</p>`,'','mem')
     +card(4,3,'Body',`<div class="num mid">${kg(BW)}<small>${tr('kg body weight','kg de peso corporal')}</small></div><p>${tr(`Sleeps ${hm(SLM)} a night. Resting pulse ${H.rhr}, HRV ${H.hrv} ms.`,`Dorme ${hm(SLM)} por noite. Pulso em repouso ${H.rhr}, HRV ${H.hrv} ms.`)}</p>`,'','mem')
     +card(4,3,'Sources',`<div class="num mid">${MINE.length}<small>${tr(`of ${INPUT.length} inputs are in`,`de ${INPUT.length} dados presentes`)}</small></div><p>${tr(`The Apple Watch covers ${WORN.filter(Boolean).length} of the last 90 days.`,`O Apple Watch cobre ${WORN.filter(Boolean).length} dos últimos 90 dias.`)}</p>`,'','mem')})},
 
@@ -1545,12 +1576,22 @@ const PRED=()=>LK.map(k=>[LIFT[k].n,est(k,GOAL)]);
 
 /* ================= 6. render and events ================= */
 /* the list behind More: each line already says what is inside */
+/* the coach's desk: one athlete's plan by voice, every athlete's agenda, and the week templates */
+Object.assign(TABS,{desk:{n:'Students',v:()=>{
+  const A=each(a=>({...a,next:NEXT.find(s=>!ticked(s.n))?.n,wk:[WL.filter(s=>ticked(s.n)).length,WL.length],ag:span(N0,Math.min(GOAL,N0+13)).filter(s=>!ticked(s.n)).map(s=>({id:a.id,nm:a.nm,n:s.n,t:s.time,k:s.nm}))})), G=A.flatMap(a=>a.ag).sort((a,b)=>a.n-b.n||(a.t||'99').localeCompare(b.t||'99')), same=q=>q.t&&G.some(x=>x!==q&&x.n===q.n&&x.t===q.t), today=G.filter(q=>q.n===N0).length, ed0=canEdit(), L=CTPL(), wk=span(PM,PM+6), mic=ed0&&!noMic&&(dic||SR);
+  const SAYS=[tr('Monday squat 5x5 at 140 kg','Segunda agachamento 5x5 com 140 kg'),tr('Bench 4x8 on Wednesday at 19:00','Supino 4x8 na quarta às 19h'),tr('Volume up 10%','Mais 10% de volume'),tr('Tempo 3-1-1 on squat','Ritmo 3-1-1 no agachamento'),tr('Rest 2 minutes','Pausa de 2 minutos'),tr('Move Friday to Saturday','Passa sexta para sábado')];
+  return{h:[tr(`${NM()}’s plan.`,`O plano de ${NM()}.`),tr('Say what changes.','Diz o que muda.')],f:[ATH.length?tr(`${ATH.length+1} students`,`${ATH.length+1} alunos`):tr('1 student','1 aluno'),today?tr(`${today} session${today>1?'s':''} today`,`${today} treino${today>1?'s':''} hoje`):tr('No sessions today','Hoje não há treinos'),`${tr('Trains on','Treina')} ${low(dayList(wkNow(),long))}`],
+  c:()=>card(7,6,tr(`Tell me ${esc(NM())}’s plan`,`Diz o plano de ${esc(NM())}`),`<div class="vpb"><textarea id="vp" rows="3" maxlength="2000" aria-label="${tr('The plan, spoken or typed','O plano, falado ou escrito')}" placeholder="${tr('Monday squat 5x5 at 140 kg, bench 4x8. Wednesday rest.','Segunda agachamento 5x5 com 140 kg, supino 4x8. Quarta descanso.')}"${ed0?'':' disabled'}>${esc(store.get('aos-vdraft'+who,''))}</textarea></div><p id="vph" class="vh s13${tk?' on':''}" role="status">${tk?tr('Listening. Say it all, then tap Stop.','A ouvir. Diz tudo e depois toca em Parar.'):mic?'':ed0?tr('To speak, tap the box and use the microphone of the keyboard.','Para falar, toca na caixa e usa o microfone do teclado.'):''}</p><div class="bar2 vpa">${mic?`<button type="button" class="btn" data-do="dtalk" aria-pressed="${!!tk}">${ic(I.mic)}<span>${tk?tr("Stop","Parar"):tr("Speak","Falar")}</span></button>`:''}${ed0?bn('dsee',tr('See how it looks','Ver como fica'),'pri'):''}${undoV?.who===who?bn('dundo',ic(I.undo)+tr('Undo the last change','Anular a última mudança')):''}</div><p class="s13 dim vpe">${tr('Things you can say','O que podes dizer')}</p><div class="chips">${SAYS.map(q=>`<button type="button" data-do="dsay"${ed0?'':' disabled'}>${q}</button>`).join('')}</div>`,'','o1 dskv')
+    +card(5,ATH.length>1?5:4,tr('Students','Alunos'),`<ul class="rev vcl">${[{id:'',nm:myName()},...ATH].map(a=>{const x=A.find(q=>q.id===a.id);return athRow(a.id,a.nm,x?`${x.wk[0]} ${tr('of','de')} ${x.wk[1]} ${tr('this week','esta semana')}${x.next!=null?`, ${tr('next','próximo')} ${wdd(x.next)}`:''}`:'')}).join('')}</ul>`,ed0?bn('athnew',ic(I.plus)+tr('Add a student','Juntar aluno'),'sm'):'','o2 dskb')
+    +card(5,4,tr('Next 14 days','Próximos 14 dias'),G.length?`<ul class="rev vcl">${G.slice(0,20).map(q=>`<li><button type="button" data-do="dgo" data-id="${q.id}" data-n="${q.n}"><b>${q.n===N0?tr('Today','Hoje'):cap(wdd(q.n))}${q.t?`, ${q.t}`:''}</b><small>${TEAM().length>1?esc(q.nm)+', ':''}${low(esc(q.k))}${same(q)?`, <span class="hot">${tr('two at the same time','dois à mesma hora')}</span>`:''}</small></button></li>`).join('')}${G.length>20?`<li class="none">${tr(`And ${G.length-20} more.`,`E mais ${G.length-20}.`)}</li>`:''}</ul>`:`<p class="dim">${tr('No sessions in the next two weeks.','Sem treinos nas próximas duas semanas.')}</p>`,G.length?bn('dcal',ic(I.cal)+tr('To my calendar','Pôr no calendário'),'sm'):'','o3 dskb')
+    +card(7,6,W<1?tr(`${esc(NM())}’s first week`,`Primeira semana de ${esc(NM())}`):tr(`${esc(NM())}’s week`,`A semana de ${esc(NM())}`),`<ul class="rev vcl">${wk.map(s=>`<li><button type="button"${ed0&&canPlan(s.n)&&!ticked(s.n)?` data-edit="${s.n}" data-as="plan"`:' disabled'}><b>${cap(wdd(s.n))}${s.time?`, ${s.time}`:''}, ${low(s.nm)}${ticked(s.n)?`, <span class="hot">${tr('done','feito')}</span>`:''}</b><small>${s.ex.map(e=>esc(exTxt(e))).join('; ')}</small>${s.note?`<small>${esc(s.note)}</small>`:''}</button></li>`).join('')||`<li class="none">${tr('Rest all week.','Descanso a semana toda.')}</li>`}</ul>`,`${t1(sum(wk.map(s=>s.ton)))} t`,'o4')
+    +card(5,ATH.length>1?3:4,tr('Week templates','Modelos de semana'),`<ul class="rev vcl">${[...L.map((t,i)=>[t,'c'+i]),...STARTERS().map((t,i)=>[t,'s'+i])].map(([t,i])=>`<li><button type="button" data-do="dtpl" data-i="${i}"${ed0?'':' disabled'}><b>${esc(t.nm)}</b><small>${i[0]==='s'?tr('from the app','da app'):tr('yours','teu')}, ${t.days.map(q=>long(START+q.d).slice(0,3)).join(', ')}</small></button>${i[0]==='c'&&ed0?bn('dtdel','×','sm',` data-i="${i.slice(1)}" aria-label="${tr('Delete the template','Apagar o modelo')} ${esc(t.nm)}"`):''}</li>`).join('')}</ul>`,ed0?bn('dtnew',ic(I.plus)+tr('Save the week','Guardar semana'),'sm'):'','o5 dskb')}}}});
 Object.assign(TABS,{more:{n:'More',v:()=>{
   const L=[['health',TABS.health.i],['zones',I.puls],['workouts',TABS.workouts.i],['analysis',TABS.analysis.i],['today',TABS.today.i],['settings',I.set],['sources',TABS.sources.i],['brain',TABS.brain.i]].filter(([k])=>!WATCH.includes(k));
   return{h:[tr('Everything else.','Tudo o resto.'),tr('Your settings and your data.','As definições e os teus dados.')],f:[`${LOGS.length} ${LOGS.length===1?tr('workout logged','treino registado'):tr('workouts logged','treinos registados')}`,wkt()],
   c:()=>card(12,12,tr('Screens','Ecrãs'),`<div class="mor">${L.map(([k,i])=>`<button type="button" data-do="tab" data-to="${k}">${ic(i)}<span><b>${say(TABS[k].n)}</b><small>${say(TABS[k].v().h[0])}</small></span>${ic(I.go).replace('"ic"','"ic go"')}</button>`).join('')}</div>`,'','morc')}}}});
 const shown=new Set();                                                // a screen makes its entrance once; after that it opens at once
-const view=$('#view'), tip=$('#tip'), GROUPS=[['Train',['train','library','videos','tools'],TABS.workouts.i],['Plan',['plan','coach','race'],I.cal.replace(/<\/?svg[^>]*>/g,'')],['Progress',['records','strength','muscles'],TABS.analysis.i],['Body',['body','nutrition','photos'],TABS.health.i],['Settings',['settings'],I.set]], KEYS=GROUPS.flatMap(g=>g[1]), gOf=t=>GROUPS.findIndex(g=>g[1].includes(t)), LOOKS=['glass','calm','editorial','night','kinetic'];
+const view=$('#view'), tip=$('#tip'), GROUPS=[['Train',['train','library','videos','tools'],TABS.workouts.i],['Plan',['plan','desk','coach','race'],I.cal.replace(/<\/?svg[^>]*>/g,'')],['Progress',['records','strength','muscles'],TABS.analysis.i],['Body',['body','nutrition','photos'],TABS.health.i],['Settings',['settings'],I.set]], KEYS=GROUPS.flatMap(g=>g[1]), gOf=t=>GROUPS.findIndex(g=>g[1].includes(t)), LOOKS=['glass','calm','editorial','night','kinetic'];
 function paint(){
   const H1=$('h1');if(H1)H1.style.fontSize='';if(H1&&innerWidth>1000)for(let f=css('--hs');H1.offsetHeight>f*1.6&&f>30;)H1.style.fontSize=(f-=2)+'px';   // one line at any width and date
   for(const el of view.querySelectorAll('.ch')){const w=Math.max(60,el.clientWidth),h=Math.max(30,el.clientHeight);el.hover=el.leave=null;
@@ -1654,7 +1695,9 @@ function planForm(n,keep){
 }
 const readPlan=()=>({k:E.k,day:$('#eday').value,t:$('#etime').value,all:!!$('#ea')?.checked,dup:!!$('#edup')?.checked,note:$('#ent').value.trim(),ex:[...ed.querySelectorAll('.xr')].map(d=>({nm:toKey(d.querySelector('.en').value),s:+d.querySelector('.es').value,r:+d.querySelector('.ep').value,kg:+d.querySelector('.ek').value}))});
 /* accessories from day n on; ex=null goes back to the page's own */
-const setAcc=(n,k,ex)=>save('aos-acc-'+k,{list:[...store.get('aos-acc-'+k,{list:[]}).list.filter(q=>q.from<n),{from:n,ex:ex&&ex.map(e=>({nm:e.nm,s:e.s+(light(n)?1:0),r:e.r,pc:e.kg/est(k,n)/(light(n)?.85:1)}))}]});
+const setAcc=(n,k,ex)=>{const w=ex&&wkE(n), L=light(n), sw=q=>({...q,days:q.days.map(d=>d.k===k&&d.ex?{...d,ex:[d.ex[0],...ex.map(e=>({nm:e.nm,s:e.s+(L?1:0),r:e.r,of:k,pc:e.kg/est(k,n)/(L?.85:1)}))]}:d)});
+  if(w?.days.some(d=>d.k===k&&d.ex)){const A=store.get('aos-wk',{list:[]}).list;save('aos-wk',clean('aos-wk',{list:[...A.filter(q=>q.from<n),sw({...w,from:n}),...A.filter(q=>q.from>n).map(sw)]}))}
+  return save('aos-acc-'+k,{list:[...store.get('aos-acc-'+k,{list:[]}).list.filter(q=>q.from<n),{from:n,ex:ex&&ex.map(e=>({nm:e.nm,s:e.s+(light(n)?1:0),r:e.r,pc:e.kg/est(k,n)/(light(n)?.85:1)}))}]})};
 const setPlan=(n,v)=>save('aos-plan-'+n,clean('aos-plan-0',v)), off=n=>setPlan(n,nat(n)?{off:1,by:role}:null), edDone=()=>{ed.close();refresh()};
 const bad=(el,t)=>{el.setCustomValidity(t);el.reportValidity();$('#em').textContent=t;return 0};
 function savePlan(){
@@ -1802,11 +1845,11 @@ ed.addEventListener('click',e=>{const t=e.target.closest('button'), n=E.n; if(!t
   else if(t.id==='eclose')ed.close()});
 
 /* ---------- the shared store: plan and logs are written by the owner and the coach, ticks and meals by the owner only ---------- */
-const path=k=>{const b=bare0(k), a=k.match(/^@(\w+):/);return(a?`ath/${a[1]}/`:'')+(/^aos-(?:plan|acc|log|msg|prof|lib|tpl|ver|path|ease|ath|fix)/.test(b)?'plan/':'me/')+b};
+const path=k=>{const b=bare0(k), a=k.match(/^@(\w+):/);return(a?`ath/${a[1]}/`:'')+(/^aos-(?:plan|acc|log|msg|prof|lib|tpl|ver|path|ease|ath|fix|wk|ctpl)/.test(b)?'plan/':'me/')+b};
 function refresh(clear){                                               // clear = the form in view was just saved, so do not put its text back
   const typed=clear?[]:[...view.querySelectorAll('input[id],textarea[id]')].filter(i=>/^(s-|b-|aq$)/.test(i.id)&&(i.type==='checkbox'?i.checked!==i.defaultChecked:i.value!==i.defaultValue)).map(i=>[i.id,i.checked,i.value]);
   derive(); ticks=store.get(CK,[]); meals=store.get(MK,[]); if(drag){drag.late=1;return}
-  const f=document.activeElement, id=view.contains(f)&&f.id, c=(id==='meal'||id==='mt')&&f.selectionStart;
+  const f=document.activeElement, id=view.contains(f)&&f.id, c=(id==='meal'||id==='mt'||id==='vp')&&f.selectionStart;
   if(view.firstChild){untip();gen++;show(1);if(id){const x=document.getElementById(id);x?.focus();if(c!==false)x?.setSelectionRange(c,c)}
     for(const [i,a,v] of typed){const x=document.getElementById(i);if(x){x.checked=a;x.value=v}}}
 }
@@ -1836,7 +1879,7 @@ function take(s,p=''){                                                // p = who
   use('assets').then(a=>{files=a;if(a&&['photos','videos'].includes(tab))redraw()}).catch(()=>{});
   const [d,u]=await Promise.all([use('db'),use('user')]); if(!d)return;
   if(u&&await u.isOwner()===false)role=await u.can('data.write')===false?'viewer':'coach';
-  db=d; refresh(); if(role==='coach'&&tab==='train'&&!live)go('coach');
+  db=d; refresh(); if(role==='coach'&&tab==='train'&&!live)go('desk');
   const lost=()=>say2(tr('The shared plan cannot be reached. What you see may be out of date.','Não consigo chegar ao plano partilhado. O que vês pode estar desatualizado.'));
   let first=1;
   follow();
@@ -1931,7 +1974,7 @@ function fileRows(j){
     if(/^aos-pic/.test(k)&&!has(v?.id)||/^aos-fix/.test(k)&&!has(v?.out))return[k,null];
     if(/^aos-log/.test(k)&&Array.isArray(v?.ex))v={...v,ex:v.ex.map(e=>has(e?.vid)?e:{...e,vid:undefined})}; if(/^aos-msg/.test(k)&&!has(v?.vid))v={...v,vid:undefined};
     return[k,clean(k,v)]}).filter(q=>q[1]!=null)}
-const packFile=all=>{const o={}; for(const k of allKeys())if(KEY.test(k)&&!/^aos-ath/.test(k)&&(all||!/^aos-(?:ver|pic|fix)-/.test(k))){const v=store.get(k,null);if(v!=null)o[k]=v}
+const packFile=all=>{const o={}; for(const k of allKeys())if(KEY.test(k)&&!/^aos-ath/.test(k)&&(all||!/^aos-(?:ver-|pic-|fix-|ctpl$)/.test(k))){const v=store.get(k,null);if(v!=null)o[k]=v}
   return JSON.stringify({aos:o,u:who||PRF.u,nm:NM(),by:who?'coach':'owner',full:all?1:0})};
 /* tried before anything is changed: a phone without room must not lose what it has */
 const roomFor=(K,p='')=>{try{localStorage.setItem('aos-try',JSON.stringify(K.map(q=>[p+q[0],q[1]])));return 1}catch{toast(tr('This phone has no room for it. Nothing was changed.','Este telemóvel não tem espaço para isto. Nada mudou.'));return 0}finally{localStorage.removeItem('aos-try')}};
@@ -1940,10 +1983,10 @@ function takeFile(j,no,quiet){
   if(live)return no(tr('Finish the open workout first.','Termina primeiro o treino aberto.'));
   if(j.by==='coach'&&!quiet){
     if(u!==U)return no(tr(`This plan is for ${nm}.`,`Este plano é para ${nm}.`)); if(who)return no(tr('Go back to your own training first.','Volta primeiro ao teu treino.'));
-    const P=K.filter(q=>/^aos-(?:plan|acc|prof|lib|tpl|msg|ease)/.test(q[0])&&(!/^aos-plan-/.test(q[0])||+q[0].slice(9)>=N0)||/^aos-log/.test(q[0])&&q[1].by==='coach'&&store.get(q[0],null)==null).filter(q=>!/^aos-msg/.test(q[0])||store.get(q[0],null)==null), S=new Set(P.map(q=>q[0]));
+    const P=K.filter(q=>/^aos-(?:plan|acc|prof|lib|tpl|msg|ease|wk)/.test(q[0])&&(!/^aos-plan-/.test(q[0])||+q[0].slice(9)>=N0)||/^aos-log/.test(q[0])&&q[1].by==='coach'&&store.get(q[0],null)==null).filter(q=>!/^aos-msg/.test(q[0])||store.get(q[0],null)==null), S=new Set(P.map(q=>q[0]));
     return sheet(tr('Use this plan?','Usar este plano?'),`<p>${tr('It takes the place of the plan from today on. Your logged workouts, weight and food stay as they are.','Fica no lugar do teu plano, de hoje em diante. Os treinos registados, o peso e a comida ficam como estão.')}</p><p class="s13 dim">${tr('Changes you made after sending your file are replaced. The plan of now stays under Versions of the plan.','As mudanças que fizeste depois de enviar o ficheiro são substituídas. O plano de agora fica em Versões do plano.')}</p>`,()=>{
       if(!roomFor(P))return; const A=mineOnly(), F=P.find(q=>q[0]==='aos-prof')?.[1], fresh=F?.st&&F.st!==A.st;   // a new 26 week plan made by the coach brings its own dates
-      putVer(shot18()); for(const k of allKeys())if((/^aos-plan-/.test(k)&&+k.slice(9)>=N0||/^aos-acc-/.test(k)||fresh&&/^aos-ease-/.test(k))&&!S.has(k))store.set(k,null);
+      putVer(shot18()); for(const k of allKeys())if((/^aos-plan-/.test(k)&&+k.slice(9)>=N0||/^aos-(?:acc-|wk$)/.test(k)||fresh&&/^aos-ease-/.test(k))&&!S.has(k))store.set(k,null);
       for(const [k,v] of P)store.set(k,k==='aos-prof'?{...v,...A,...(F.st?{st:F.st,d0:F.d0}:{})}:v); edDone(); location.reload()},tr('Use it','Usar'));
   }
   /* a backup of one's own: what is already here stays. A phone where the first form was filled in again has another number, so the name decides, in Settings only */
@@ -1966,10 +2009,9 @@ async function bring(f){
   sheet(tr('Bring this in?','Trazer isto para a app?'),`<p>${n.length?tr(`${n.length} workouts, from ${fd(n[0],{month:'short',year:'numeric'})} to ${fd(n.at(-1),{month:'short',year:'numeric'})}.`,`${n.length} treinos, de ${fd(n[0],{month:'short',year:'numeric'})} a ${fd(n.at(-1),{month:'short',year:'numeric'})}.`):tr(`${put.length} records.`,`${put.length} registos.`)}</p><p class="s13 dim">${tr('Days that already have something here stay as they are.','Os dias que já têm registo aqui ficam como estão.')}</p>`,()=>{for(const [k,v] of put){store.set(k,v);unsent.add(full(k))}store.set('aos-unsent',[...unsent]);flush();edDone();toast(tr('It is in.','Já está na app.'))},tr('Bring it in','Importar'));
 }
 /* sessions of the next four weeks for the phone's calendar, with a reminder one hour before */
-function ics(){
-  const d=n=>iso(n).replace(/-/g,''), z=s=>s.replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n'), L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Athlete OS//PT'];
-  for(const s of span(N0,Math.min(GOAL,N0+28)))L.push('BEGIN:VEVENT',`UID:aos-${s.n}@athlete-os`,`DTSTAMP:${d(N0)}T000000Z`,`DTSTART:${d(s.n)}T${(s.time||'18:00').replace(':','')}00`,'DURATION:PT1H15M',`SUMMARY:${z(s.nm)}`,`DESCRIPTION:${z(s.ex.map(e=>`${say(e.nm)} ${e.s}x${e.r} ${kg(e.kg)} kg`).join('\n'))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT1H',`DESCRIPTION:${z(s.nm)}`,'END:VALARM','END:VEVENT');
-  return[...L,'END:VCALENDAR'].join('\r\n')}
+const icsZ=s=>s.replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n'), icsSeq=()=>Math.floor(Date.now()/6e4), icsBox=L=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Athlete OS//PT',...L,'END:VCALENDAR'].join('\r\n');
+const icsEv=(s,id,pre='')=>['BEGIN:VEVENT','UID:'+uidOf(id,s.n),`DTSTAMP:${icsD(N0)}T000000Z`,`SEQUENCE:${icsSeq()}`,`DTSTART:${icsD(s.n)}T${(s.time||'18:00').replace(':','')}00`,'DURATION:PT1H15M',`SUMMARY:${icsZ(pre+s.nm)}`,`DESCRIPTION:${icsZ(s.ex.map(e=>`${say(e.nm)} ${e.s}x${e.r} ${kg(e.kg)} kg`).join('\n'))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT1H',`DESCRIPTION:${icsZ(pre+s.nm)}`,'END:VALARM','END:VEVENT'];
+const ics=()=>icsBox(span(N0,Math.min(GOAL,N0+28)).flatMap(s=>icsEv(s,who)));
 
 /* ---------- interval timer ---------- */
 const ivAt=()=>{const c=iv.w+iv.r, t=(Date.now()-iv.on)/1000, i=Math.floor(t/c), q=t-i*c, wk=q<iv.w;return i>=iv.n||i===iv.n-1&&!wk?null:{i,wk,l:Math.ceil(wk?iv.w-q:c-q)}};
@@ -2089,10 +2131,10 @@ function follow(){                                                   // listen t
 }
 function be(id){                                                     // dates belong to the athlete, so the page starts again with theirs
   if(live&&id!==who)return toast(tr('Finish the open workout first.','Termina primeiro o treino aberto.'));
-  store.put('aos-who',id); try{history.replaceState(null,'',id&&store.raw('aos-ath-'+id,null)?.im?'#coach':'#train')}catch{} location.reload();
+  store.put('aos-who',id); try{history.replaceState(null,'',id&&store.raw('aos-ath-'+id,null)?.im?'#coach':tab==='desk'?'#desk':'#train')}catch{} location.reload();
 }
-const athRow=(id,nm)=>{const P=`@${id}:aos-log-`, k=allRaw().filter(k=>id?k.startsWith(P):/^aos-log-\d+$/.test(k)).map(k=>+k.match(/\d+$/)[0]).filter(n=>n<=N0&&store.raw((id?P:'aos-log-')+n,null)).sort((a,b)=>b-a)[0], ready=!id||store.raw(`@${id}:aos-prof`,null), M=id?`@${id}:aos-msg-`:'aos-msg-', since=store.raw('aos-seen'+id,0), fresh=allRaw().some(k=>k.startsWith(M)&&+k.match(/\d+$/)[0]>since&&![undefined,role].includes(store.raw(k,null)?.by));
-  return`<li><button type="button" data-do="be" data-id="${id}"${ready?'':' disabled'}${id===who?' aria-current="true"':''}><b>${esc(nm)}</b><small>${!ready?tr('loading','a carregar'):k?`${tr('last workout','último treino')} ${ago(N0-k)}`:tr('no workout logged yet','ainda sem treinos registados')}${fresh?`, <span class="hot">${tr('new message','mensagem nova')}</span>`:''}</small></button></li>`};
+const athRow=(id,nm,x='')=>{const P=`@${id}:aos-log-`, k=allRaw().filter(k=>id?k.startsWith(P):/^aos-log-\d+$/.test(k)).map(k=>+k.match(/\d+$/)[0]).filter(n=>n<=N0&&store.raw((id?P:'aos-log-')+n,null)).sort((a,b)=>b-a)[0], ready=!id||store.raw(`@${id}:aos-prof`,null), M=id?`@${id}:aos-msg-`:'aos-msg-', since=store.raw('aos-seen'+id,0), fresh=allRaw().some(k=>k.startsWith(M)&&+k.match(/\d+$/)[0]>since&&![undefined,role].includes(store.raw(k,null)?.by));
+  return`<li><button type="button" data-do="be" data-id="${id}"${ready?'':' disabled'}${id===who?' aria-current="true"':''}><b>${esc(nm)}</b><small>${!ready?tr('loading','a carregar'):k?`${tr('last workout','último treino')} ${ago(N0-k)}`:tr('no workout logged yet','ainda sem treinos registados')}${x?`<br>${x}`:''}${fresh?`, <span class="hot">${tr('new message','mensagem nova')}</span>`:''}</small></button></li>`};
 /* ---------- voice ---------- */
 const speak=(t,force)=>{const S=window.speechSynthesis;if(!S||!force&&!store.get('aos-voice',0))return 0;try{S.cancel();const u=new SpeechSynthesisUtterance(t), L=tr('en','pt'), v=S.getVoices();u.lang=tr('en-GB','pt-PT');u.voice=v.find(x=>x.lang.replace('_','-')===u.lang)||v.find(x=>x.lang.startsWith(L))||null;S.speak(u);return 1}catch{return 0}};
 const nextSet=()=>{const e=live?.ex[live.cur], j=e?pend(e):-1;return j<0?null:{nm:say(e.nm),...e.sets[j]}};
@@ -2224,7 +2266,267 @@ let swiped=0; const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const q=drag
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 view.addEventListener('click',e=>{if(swiped&&Date.now()-swiped<400&&e.target.closest('.sts')){swiped=0;e.stopPropagation()}},true);
 
+/* ================= the coach's desk: say the plan, see it, apply it ================= */
+/* what is said becomes: blocks (days with their exercises, time, rest, tempo), sessions that move, how many days a week, and the words nobody understood */
+const DAYW={segunda:0,terca:1,quarta:2,quinta:3,sexta:4,sabado:5,domingo:6,monday:0,tuesday:1,wednesday:2,thursday:3,friday:4,saturday:5,sunday:6};
+const DAYS3='seg|qua|qui|sex|sab|dom|mon|tues?|wed|weds|thu|thurs?|fri|sat|sun', DAY3={seg:0,ter:1,qua:2,qui:3,sex:4,sab:5,dom:6,mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}, DAYN=Object.keys(DAYW).slice(0,7);
+const MONW='janeiro january,fevereiro february,marco march,abril april,maio may,junho june,julho july,agosto august,setembro september,outubro october,novembro november,dezembro december'.split(',').map(x=>x.split(' '));
+const SAID=Object.fromEntries(`agachamento livre,agachamento com barra,agacho,squat:Back squat;supino reto,supino plano,supino com barra,bench:Bench press;terra,levantamento terra,deadlift:Deadlift;stiff,rdl,romeno,terra romeno:Romanian deadlift
+prensa,prensa de perna,press de pernas:Leg press;puxada,puxada alta,puxada a frente,pulldown,puxador:Lat pulldown;remada,remada curvada,row:Barbell row;remada baixa,remada sentada,cable row:Seated cable row;remada unilateral,serrote,remada com halteres:Dumbbell row
+desenvolvimento,desenvolvimento militar,militar,press de ombros:Overhead press;desenvolvimento com halteres:Dumbbell shoulder press;rosca direta,rosca com barra:Barbell curl;rosca,biceps,curl de biceps,curl:Biceps curl;rosca martelo,martelo:Hammer curl;triceps,triceps corda,triceps pulley,extensao de triceps:Triceps pushdown
+gemeo,panturrilha,calf raises:Calf raise;abdominal,abdominais,abs,crunch:Cable crunch;barra fixa,elevacao na barra:Pull-up;flexao,flexoes:Push-up;elevacao pelvica,ponte de gluteo:Hip thrust;cadeira extensora,extensora:Leg extension;mesa flexora,cadeira flexora,flexora:Leg curl
+avanco,passada,afundo,lunge:Walking lunge;bulgaro:Bulgarian split squat;crucifixo,voador,peck deck,abertura:Chest fly;mergulho,fundo nas paralelas:Dip;hiperextensao:Back extension;elevacoes laterais:Lateral raise;encolhimento:Shrug;supino com pausa:Paused bench;frontal,front squats:Front squat;ohp,military press:Overhead press;incline db press,incline db bench,incline db,db incline press,incline press,inclinado com halteres,supino inclinado halteres,press inclinado,press inclinado com halteres:Incline dumbbell press;inclinado:Incline bench;db bench,db bench press,db press,dumbbell press,dumbbell bench press:Dumbbell bench;db row,dumbbell rows:Dumbbell row;db shoulder press:Dumbbell shoulder press`.split(/[;\n]/).flatMap(q=>{const [a,n]=q.split(':');return a.split(',').map(x=>[x,n])}));
+const p1=s=>plain(s).replace(/[-–]/g,' ').replace(/[^\w ]/g,'').replace(/\s+/g,' ').trim();
+const UPW='mais|sobe|subir|aumenta|aumentar|soma|acrescenta|plus|more|add|raise|increase|up', DNW='menos|baixa|baixar|desce|descer|reduz|reduzir|corta|tira|minus|less|lower|reduce|decrease|cut|down', KGW='kgs?|quilos?|kilos?|kilogramas?|kilograms?';
+const DUR='(\\d+(?:\\.\\d+)?) (segundos?|seg|s|secs?|seconds?|minutos?|mins?|minutes?|m)\\b(?: (?:e|and) (meio|half|[1-5]?\\d)\\b(?: (?:segundos?|seg|s|seconds?))?)?';
+const DLT=`(?:(volume|cargas?|peso|series|load|weight) )?(${UPW}|${DNW})(?: (?:o|a|os|as|the|de|em|by|mais|menos|um|1|volume|cargas?|peso|series|sets|load|loads|weight))*? (\\d+(?:\\.\\d+)?) (pct|${KGW}|series?|sets?|repeticoes|repeticao|reps?)\\b(?: (?:a mais|a menos|more|less))?(?: (?:de|em|no|na|of|in|to) (?:the )?(volume|cargas?|peso|load|weight))?`;
+const RST=`(?:tempo de )?(?:pausas?|pauses?|descansos?|descansa|descansar|intervalos?|rest)(?: (?:de|entre|as|series?|between|sets|for|of|com|e|is|a))* ${DUR}(?: (?:entre|between)(?: as)? (?:series|sets))?|(?<!x )${DUR} (?:de |of )?(?:pausa|descanso|intervalo|rest)\\b(?: (?:entre|between)(?: as)? (?:series|sets))?`;
+const RS2=`(?:${RST.split(DUR)[0]})?${DUR} (?:nos?|nas?|para [oa]s?|on|for|in)(?: the)? (outros|restantes|outras|others|acessorios|accessories|principal|main lift|main)\\b`;
+const TMP='(?:ritmo|cadencia|tempo|cadence|pace)(?: (?:de|e|of|is|a))? (?:(\\d) (\\d) (\\d)(?: (\\d)(?! (?:x|por|series?|sets?|repet\\w*|reps?|kg|quilos?)\\b))?|(\\d{3,4})(?! (?:kg|quilos?))|(lento|controlado|explosivo|moderado|rapido|slow|controlled|explosive|moderate|fast))\\b|(?:desce(?:r)? (?:em )?|lower (?:in )?)?(\\d+) (?:segundos?|s|seg|seconds?) (?:a descer|na descida|de descida|a baixar|na excentrica|down|on the way down|lowering)|(?:desce(?:r)?|lower) (?:em|in) (\\d+) (?:segundos?|s|seg|seconds?)\\b|(?:com |with )?(?:pausa|pause|hold) (?:de |of |for )?(\\d) (?:segundos?|s|seg|seconds?)\\b(?: (?:em baixo|no peito|no fundo|la em baixo|at the bottom|on the chest))?';
+const RIR='(?:(?:deixa|deixar|deixando|guarda|com|leave|leaving|keep|with) )?(\\d)(?: (?:a|ou|to|or) (\\d))? (?:rir|(?:repeticoes|repeticao|reps?) (?:na|de|em|in|of) (?:reserva|reserve|the tank))\\b|\\brir (?:de |of )?(\\d)\\b|\\brpe (?:de |of )?(\\d+(?:\\.5)?)\\b';
+const KINDW=[['sq','pernas?|legs?|lower|inferior(?:es)?|quadriceps'],['bp','peito|chest|push|empurrar|superior(?:es)?|upper'],['dl','costas|back|pull|puxar|posterior(?:es)?'],['ac','acessorios?|bracos?|ombros?|arms|shoulders?|accessor(?:y|ies)']], OFFW='descans\\w*|folgas?|off|rest day|rest|sem treinos?|nao (?:vai |ha |tem )?trein\\w*|(?:don t|does not|doesn t|do not|not|no) (?:train|training|workouts?|sessions?)';
+const STOPW=new Set(`o a os as um uma uns umas 1 de do da dos das no na nos nas em com para pra pro por pelo pela e ou que ao aos ele ela aluno aluna atleta vai faz fazer faca treina treinar treino treinos treinas dia dias semana semanas mete meter coloca colocar poe por muda mudar mudanca passa fica ficam quero queria depois entao tambem agora so cada todas todos toda todo sempre plano exercicio exercicios tudo carga cargas peso volume serie series repeticoes repeticao reps rep kg quilos hora horas ritmo feira faze seu sua seus suas dele dela entre rm maximo max 1rm x isso isto ok bom ola oi por favor vez vezes minha meu tem ter the an to of in on at with and or he she does do train training workout set sets put change make then also every each all day days week weeks for from is it please want i hour hours load loads weight time his her their student athlete them sessao sessoes session sessions`.split(/\s+/));
+const durS=(v,u,h)=>Math.round(/^m/.test(u)?v*60+(/meio|half/.test(h||'')?30:+h||0):+v+(/meio|half/.test(h||'')?.5:0));
+const tempoTxt=(a,b,c,d)=>[tr(`down in ${a} s`,`desce em ${a} s`),+b?tr(`hold ${b} s`,`pausa ${b} s`):'',+c?tr(`up in ${c} s`,`sobe em ${c} s`):tr('up fast','sobe com força'),+d?tr(`hold ${d} s at the top`,`pausa ${d} s em cima`):''].filter(Boolean).join(', ');
+const PACE={lento:'slow',slow:'slow',controlado:'controlled',controlled:'controlled',explosivo:'explosive',explosive:'explosive',moderado:'moderate',moderate:'moderate',rapido:'fast',fast:'fast'}, PACEPT={slow:'lento',controlled:'controlado',explosive:'explosivo',moderate:'moderado',fast:'rápido'};
+function hearPlan(text){
+  const R={blocks:[],moves:[],week:0,noteAll:0,once:0,every:0,from:0,freq:0,miss:[],other:null}, NT=[], cut=(s,re,f)=>s.replace(new RegExp(re,'g'),(...m)=>{const x=f(...m);return x==null?m[0]:` ${x} `}), sp=s=>` ${s.replace(/\s+/g,' ').trim()} `;
+  const PL=/\d\s*[x×]\s*\d|\d\s*(?:s[ée]ries|sets|por)\b|(?:^|[^\p{L}])(?:segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|(?:mon|tues|wednes|thurs|fri|satur|sun)day|qua|qui|sex|s[áa]b|tue|wed|thu|fri)s?(?!\p{L})/iu;
+  let s=String(text).slice(0,2000).replace(/(^|[\s,.;])(?:nota|recado|observa[çc][ãa]o|obs|note)\s*[:.]?\s+([^\n.;]{2,})/gi,(m,a,t)=>{const C=t.split(','), i=C.findIndex((c,i)=>i&&PL.test(c)), n=(i<0?C:C.slice(0,i)).join(',').trim();if(PL.test(n))R.noteAll=1;return`${a} | zznota${'abcdefghij'[NT.push(n)-1]||'j'} | ${i<0?'':C.slice(i).join(',')}`});
+  const numw=Object.keys(NUMW).join('|');
+  s=` ${plain(s)} `.replace(/\b([2-6])(?:ª|a) ?-? ?feiras?\b|\b([2-6])ª(?! ?(?:serie|semana|vez|repet))/g,(m,a,b)=>DAYN[(a||b)-2]).replace(new RegExp(`(?<!\\d ?)\\b(${DAYS3}|ter)\\.`,'g'),'$1 ')
+    .replace(/\b((?:pausas?|pauses?|descansos?|descansar?|intervalos?|rest)(?:(?: de| of| for| is| com| a|:))* ?)(\d{1,2}):([0-5]\d)\b/g,(m,a,b,c)=>`${a} ${b*60+ +c} segundos `).replace(/(?<!(?:as|at|pelas) ?)\b([1-9]):([0-5]\d)(?= (?:min\w* )?(?:de |of )?(?:pausa|descanso|intervalo|rest)\b)/g,(m,b,c)=>`${b*60+ +c} segundos`)
+    .replace(/\b(\d{1,2}) ?(?:h|horas?) e (meia|[0-5]\d)\b/g,(m,a,b)=>`${a}:${b==='meia'?30:b}`).replace(/\b(\d{1,2})(?::([0-5]\d))? ?([ap])\.?m\b\.?/g,(m,a,b,c)=>+a>12?m:`${a%12+(c==='p'?12:0)}:${b||'00'} `)
+    .replace(/(\d),(\d),(\d)/g,'$1 $2 $3').replace(/(\d),(\d)/g,'$1.$2').replace(/(\d{1,2}) ?(?::|h) ?([0-5]\d)\b/g,' ~$1:$2 ').replace(/\b(\d{1,2}) ?(?:h|hrs|horas?)\b/g,' ~$1:00 ')
+    .replace(/\b(tempo|cadencia|ritmo|cadence|pace) (\d)(\d) ?x ?(\d)\b/g,'$1 $2 $3 0 $4').replace(/(?<!\d |\d|\w )\bminuto e meio\b|(?<=\b(?:de|a|pausa|descanso|intervalo) )minuto e meio\b/g,'90 segundos').replace(/\bmeio minuto\b|\bhalf a minute\b/g,'30 segundos')
+    .replace(/(^|\s)\+(?=\d)/g,' mais ').replace(/(^|\s)[-−](?=\d)/g,' menos ').replace(/(?<![-–\d])(\d+)[-–](\d+)(?![-–\d])/g,'$1 a $2').replace(new RegExp(`%| per ?cent\\b| por cento\\b(?! e (?:${numw}|\\d))`,'g'),' pct ')
+    .replace(/[;\n]+|[.!?](?=\s)/g,' | ').replace(/(\d)\s*[x×*]\s*(?=\d)/g,'$1 x ').replace(/(\d)([a-z])/g,'$1 $2').replace(/,/g,' , ').replace(/[^\w.:~|, ]+/g,' ').replace(/(?<!~\d{1,2}):/g,' ');
+  s=sp(numsIn(s.split(/\s+/).filter(Boolean)).join(' '));
+  s=sp(s.replace(new RegExp(`(?<!\\d )\\b(${DAYS3})\\b|(?<=^ |[,|] (?:e |and )?|\\b(?:seg|segunda|qua|quarta|qui|quinta|sex|sexta|sab|dom)(?: e| ,|)? |\\bna |\\b(?:de|a partir de) )(ter)\\b(?! (?:que|de|um|uma|mais|menos|\\d (?:treinos|dias)))`,'g'),(m,a,b)=>DAYN[DAY3[(a||b).slice(0,3)]]));
+  const NAMES=new Map(); for(const k of EXN)for(const x of [k,PT[k]||k])NAMES.set(p1(x),k); for(const [a,k] of Object.entries(SAID))if(!NAMES.has(a))NAMES.set(a,k); for(const [a,k] of Object.entries(ALIAS))if(!NAMES.has(p1(a)))NAMES.set(p1(a),k);
+  s=sp(cut(s,`\\b(${[...NAMES.keys()].filter(x=>x.length>1).sort((a,b)=>b.length-a.length).map(x=>x.replace(/ /g,' +')).join('|')})(?:s|es)?\\b`,(m,a)=>'@'+EXN.indexOf(NAMES.get(a.replace(/ +/g,' ')))));
+  const WHO=new Set(); for(const a of [{id:'',nm:myName()},...ATH]){const nm=p1(a.nm), f=nm.split(' ')[0], word=f.length<2||f in DAYW||f.replace(/s$/,'') in DAYW||STOPW.has(f)||f in NUMW, re=word?nm.includes(' ')?`\\b${nm}\\b`:0:`\\b(?:${nm}|${f})\\b`; if(re&&new RegExp(re).test(s)){WHO.add(a.id);if(a.id!==who)R.other??=a; s=sp(cut(s,re,()=>''))}}      // a student called Domingos does not take the day away
+  if(WHO.size>1){R.other=null;R.miss.push(tr('One student at a time, please','Um aluno de cada vez, por favor'));return R}
+  // days and dates: #0 to #6 are weekdays, #n20815 is one date, ^ means "this one only"
+  s=sp(cut(s,`(?:\\b((?:so |only )?(?:d?n?est[ae]|this|next|(?:n?[ao] |d[ao] )?proxim[ao])|todas as|todos os|tod[ao]|cada|every|as|aos|a) )?\\b(${Object.keys(DAYW).join('|')})s?(?: feiras?)?\\b(?! (?:serie|semana|vez))`,(m,a,d)=>`${/est[ae]|this|next|proxim/.test(a||'')?'^':''}${a==='a'?'a ':''}#${DAYW[d]}`));
+  s=sp(cut(s,'\\bdepois de amanha\\b|\\bday after tomorrow\\b',()=>'#n'+(N0+2))); s=sp(cut(s,'\\b(?:amanha|tomorrow)\\b',()=>'#n'+(N0+1))); s=sp(cut(s,'\\b(?:hoje|today)\\b',()=>'#n'+N0));
+  s=sp(cut(s,`(?:#\\d )?\\b(?:(?:dia|day) (\\d{1,2})|(\\d{1,2})(?= (?:(?:de|of) )?(?:${MONW.flat().join('|')})\\b))(?: (?:(?:de|of) )?(${MONW.flat().join('|')}))?\\b(?! (?:x|por|series?))`,(m,d1,d2,mo)=>{const d=d1||d2,M=mo?MONW.findIndex(q=>q.includes(mo))+1:0, n=seq(366,i=>N0+i).find(n=>+iso(n).slice(8)===+d&&(!M||+iso(n).slice(5,7)===M));return n?'#n'+n:null}));
+  const next=d=>d[0]==='n'?+d.slice(1):seq(7,i=>Math.max(N0,START)+i).find(n=>dow(n)===+d);
+  s=sp(cut(s,'\\b(?:a partir d[eao]|a comecar (?:n[ao]|em)|starting(?: on)?|from) \\^?#(\\w+)(?! (?:a|ate|to) #)',(m,d)=>{R.from=next(d);return''}));
+  s=sp(cut(s,'\\b(?:a partir d[ea] |n?[ao] )?(?:proxima semana|semana que vem|next week)\\b',()=>{R.from=MON+7;return''}));
+  s=sp(cut(s,'\\b(?:so )?(?:n?esta semana|this week)(?: only)?\\b|\\b(?:so )?desta vez\\b|\\b(?:so )?(?:uma|1) vez(?: so)?\\b(?! (?:por|a|na|per) )|\\bso hoje\\b|\\bonly once\\b|\\bjust once\\b',()=>{R.once=1;return''})); s=sp(cut(s,'\\b(?:todas as semanas|semanalmente|every week)\\b',()=>{R.every=1;return''}));
+  s=sp(cut(s,`(\\d+(?:\\.\\d+)?) (${KGW}|pct|series?|sets?|repeticoes|repeticao|reps?) (a mais|mais|more|a menos|menos|less)\\b(?! \\d)`,(m,v,u,w)=>`${/menos|less/.test(w)?'menos':'mais'} ${v} ${u}`));
+  s=sp(cut(s,'\\b(?:(?:em )?tod[oa]s [oa]s|every|all|all the) (?:sessoes|treinos|sessions?|workouts?)(?: (?:sao|sempre|as|at|are))* ~(\\d{1,2}):(\\d\\d)',(m,h,mi)=>{if(+h>23)return null;R.allT=`${h.padStart(2,'0')}:${mi}`;return''}));
+  R.week=/\b(?:treina|treinar|treinos|treinam|train|trains|training|workouts|dias|days)\b/.test(s)&&!new RegExp(`\\b(?:${OFFW})\\b`).test(s)?1:0;
+  if(/#n|\^/.test(s)&&!R.every)R.once=1; s=s.replace(/\^/g,'');
+  s=sp(cut(s,'\\b(?:passa|passar|muda|mudar|troca|trocar|move|mover|adia|puxa|swap|change)\\b[^#@|\\d]*#(\\w+) (?:para|pra|to|por|pela|pelo|com) (?:[oa]s? )?#(\\w+)',(m,a,b)=>{R.moves.push([a,b]);return'#'+b})); s=sp(cut(s,'#(\\w+) (?:passa|passar|muda|vai|fica|moves?|goes) (?:para|pra|to) (?:[oa]s? )?#(\\w+)',(m,a,b)=>{R.moves.push([a,b]);return'#'+b}));
+  s=sp(cut(s,'(?:de )?#([0-6]) (?:a|ate|to|until|through) (?:a )?#([0-6])',(m,a,b)=>{if(+b<=+a)return null;R.week=1;return seq(b-a+1,i=>'#'+(+a+i)).join(' ')}));
+  s=sp(cut(s,'\\b(\\d) (?:dias?|treinos?|vez|vezes|x|sessoes|days|times|workouts|sessions)(?: de treino)? (?:por|a|na|per|each) (?:semana|week)\\b',(m,a)=>{if(+a<1||+a>7)return null;R.freq=+a;return''}));
+  s=sp(cut(s,'\\b(?:treina|treinar|train|trains) (?:todos os dias|every day)\\b',()=>{R.freq=7;return''}));
+  s=sp(cut(s,'\\b(?:tira|tirar|retira|retirar|cancela|cancelar|apaga|elimina|remove|drop|cancel|delete|skip)(?: (?:o|a|the))?(?: (?:treino|sessao|workout|session|training))?(?: (?:de|da|do|on))? #(\\w+)(?: (?:treino|sessao|workout|session|training)\\b)?',(m,d)=>`#${d} descanso`));
+  // verbs stick to their exercise, and "3 sets of 8 of X" or "1 more set on X" becomes "X ..."
+  const ART='(?:(?:o|a|os|as|the) )?', PRE='(?:no|na|nos|nas|ao|a|em|do|da|de|to|on|in|of|for|para o|para a)(?: the)?';
+  s=sp(cut(s,`\\b(?:troca|trocar|substitui|substituir|muda|swap|replace) ${ART}@(\\d+) (?:por|pelo|pela|pelos|pelas|para|com|for|with|by) ${ART}@(\\d+)`,(m,a,b)=>`=@${a}=${b}`));
+  s=sp(cut(s,`\\b(?:tira|tirar|retira|retirar|remove|remover|elimina|apaga|sem|corta|take out|drop|without|delete) ${ART}@(\\d+)`,(m,a)=>'-@'+a)); s=sp(cut(s,`\\b(?:junta|juntar|adiciona|adicionar|acrescenta|acrescentar|inclui|add|include|mais) (?:tambem )?${ART}@(\\d+)`,(m,a)=>'+@'+a));
+  s=sp(cut(s,`\\b(aumenta|aumentar|sobe|subir|baixa|baixar|desce|descer|reduz|reduzir|raise|increase|lower|reduce|decrease) ${ART}@(\\d+) (?:(para|pra|to|ate|a) )?(?:(?:em|by|mais|menos) )?(?=\\d)`,(m,v,a,to)=>`@${a} ${to?'com':v}`));
+  s=sp(s.replace(new RegExp(`\\b(\\d+) (${KGW}) (?:e meio|e meia|and a half)\\b`,'g'),'$1.5 $2')); s=sp(s.replace(new RegExp(`\\b(${UPW}|${DNW}) (\\d+(?:\\.\\d+)?)(?= ${PRE} @| *(?:[,|]|$))`,'g'),'$1 $2 quilos')); const UN=`repeticoes|repeticao|reps?|series?|sets?|pct|${KGW}`; for(let i=0;i<9;i++){const o=s;s=s.replace(new RegExp(`(\\b(${UPW}|${DNW}) \\d+(?:\\.\\d+)? (${UN}) ${PRE} @\\d+) (?:, )?(?:(?:e|and) )?(\\d+(?:\\.\\d+)?) (?:(${UN}) )?(?=${PRE} @\\d)`),(m,a,v,u,n,u2)=>`${a} , ${v} ${n} ${u2||u} `);if(o===s)break}      // "5 kg more on the squat and 10 on the leg press": more, both times
+  s=sp(s.replace(new RegExp(`\\b(\\d+(?:\\.\\d+)? (?:repeticoes|repeticao|reps?|series?|sets?|pct|${KGW})) ${PRE} ([-+=]?@[\\d=]+)`,'g'),(m,a,b,i,S)=>{const o=S.slice(0,i);return new RegExp(`\\b(?:${UPW}|${DNW}|x|por|series?|sets?|de|com|a|at|with) $`).test(o)||/@\d+[^|,#@]*$/.test(o)&&!/ (?:e|and) $/.test(o)?m:` ${b} ${a} `}));
+  for(const x of [RIR,DLT,RST,TMP,'\\d+ (?:x|por|series? (?:de|com)|sets? of|de|vezes) \\d+(?: (?:repeticoes|reps?))?(?: (?:com|a|at|with) \\d+(?:\\.\\d+)?(?: (?:'+KGW+'|pct))?)?'])s=sp(s.replace(new RegExp(`(?<!@\\d+ )\\b(${x}) ${PRE} ([-+=]?@[\\d=]+)`,'g'),(...m)=>` ${m.at(-3)} ${m[1]} `));
+  s=sp(s.replace(/(\d+ (?:x|por|series? (?:de|com)|sets? of|vezes) \d+(?: (?:repeticoes|reps?))?) (?:(?:de|of) )?(\+?@\d+)(?! \d+ (?:x|por|series?|sets?)\b)/g,(m,a,b,i,S)=>/@\d+[^|,#@]*$/.test(S.slice(0,i))?m:` ${b} ${a} `));      // "3 sets of 12 push-ups"
+  // which day owns what: "Monday X, Y" goes forward, "X on Monday" goes back. The hour right after a day stays with it
+  const HAS=new RegExp(`@|\\d|\\b(?:${OFFW}|${KINDW.map(q=>q[1]).join('|')})\\b`), HR=/^\s*(?:(?:(?:as|at|pelas) )?~\d{1,2}:\d\d|(?:as|at|pelas) \d{1,2}(?:\.5)?(?!\d)(?: e \d\d)?(?: horas?)?)(?: da (?:noite|tarde|manha))?/, SEP=/[,|][^,|]*$/, G=[], C=[];
+  for(const m of s.matchAll(/#\w+(?:(?: (?:e|and|na|no|nas|nos|on|tambem|as|a|,))* #\w+)*/g)){
+    const i=m[0].lastIndexOf(','), pre=s.slice(G.at(-1)?.z||0,m.index).replace(HR,'').split(/[,|]/).at(-1), post=s.slice(m.index+m[0].length).split(/[,|#]/)[0];
+    for(const [t,o] of i>0&&!/ (?:e|and) /.test(m[0].slice(i))&&HAS.test(pre)&&HAS.test(post.replace(HR,''))?[[m[0].slice(0,i),0],[m[0].slice(i+1),i+1]]:[[m[0],0]])G.push({a:m.index+o,z:m.index+o+t.length,d:[...new Set([...t.matchAll(/#(\w+)/g)].map(q=>q[1]))]})}
+  let cur=[null,s.slice(0,G[0]?.a)], back=1; C.push(cur);
+  G.forEach((g,i)=>{const gap=cur[1], h=i&&gap.match(HR)?.[0]||'', body=gap.slice(h.length), last=body.match(SEP)?.[0].slice(1)??body, sepd=SEP.test(body), next=s.slice(g.z,G[i+1]?.a), post=next.split(/[,|]/)[0].replace(HR,'');
+    let own='', B=0;
+    if(!i||back){if(HAS.test(last)){own=body;cur[1]=h;B=1}}                                   // nothing is waiting for a day, or the last one already had its own
+    else if(sepd&&HAS.test(last)){own=last;cur[1]=gap.slice(0,gap.length-last.length);B=1}
+    else if(/ (?:na|no|nas|on|a|em) $/.test(body)&&!/[@]/.test(post)&&!HAS.test(post)){const m=body.match(/ (?:e|and) (?:(?:o|a|the) )?([-+=]?@(?:(?! (?:e|and) (?:(?:o|a|the) )?[-+=]?@).)*)$/);if(m){own=m[1];cur[1]=gap.slice(0,gap.length-m[0].length);B=1}}
+    C.push(cur=[g.d,next]); if(own)cur.own=own; back=B});
+  for(const q of C){const t=' '+(q.own?q.own+' ':'')+q[1], b=blockOf(t,NT,R.miss,(s.match(/@/g)||[]).length>1); if(q[0]||b.any)R.blocks.push({days:q[0],...b})}
+  if(R.allT)R.blocks.push({days:null,exs:[],dl:[],nt:'',tp:'',t:R.allT,any:true});
+  if(/\b(?:nao|not|don|doesn|never|nunca)\b/.test(R.miss.join(' '))){R.blocks=[];R.moves=[];R.freq=0;R.miss=[tr('I heard a “not”. Say only what stays, or “rest” for a day without training','Ouvi um “não”. Diz só o que fica, ou “descanso” para um dia sem treino')]}
+  else if(!R.moves.length&&!R.freq&&!R.week&&!R.blocks.some(b=>b.any)&&R.miss.length)R.miss=[String(text).trim().slice(0,120)];
+  R.miss=R.miss.map(x=>/\b(?:cardio|corrida|correr|caminhada|bike|bicicleta|passadeira|esteira|eliptica|running|run|treadmill|cycling|swim\w*|natacao)\b/.test(plain(x))?tr(`${x} (cardio is not planned here: say it after “note”)`,`${x} (o cardio não entra no plano: diz isso depois de “nota”)`):x);
+  return R}
+function blockOf(t,NT,miss,many){
+  const n0=miss.length, b={exs:[],dl:[],nt:'',tp:''}, sub=(s,re,f)=>s.replace(new RegExp(re,'g'),(...m)=>{const x=f(...m);return x===0?m[0]:' '}), words=t=>{for(const w of t.split(/[|,]/).map(q=>q.trim().split(/\s+/).filter(x=>x&&!STOPW.has(x)).join(' ')))if(w)miss.push(w)};
+  const [pre,...X]=t.replace(/\|(?=[^@|]*(?:@|$))/g,' | ').split(/(?=[-+=]@\d)|(?<![-+=])(?=@\d)/);
+  const both=(s,o)=>{
+    s=sub(s,'zznota([a-j])',(m,a)=>{b.nt=(b.nt?b.nt+'. ':'')+NT['abcdefghij'.indexOf(a)]});
+    s=sub(s,'~(\\d{1,2}):(\\d\\d)(?: da (noite|tarde))?',(m,h,mi,x)=>{if(+h>23)return 0;b.t=`${String(x&&+h<12?+h+12:+h).padStart(2,'0')}:${mi}`});
+    s=sub(s,`(?:(?:as|${o===b?'at|':''}pelas) (\\d{1,2})(\\.5)?(?!\\d)(?: e (15|30|45))?|\\b(\\d{1,2})(\\.5)?(?= horas?))(?: horas?)?(?: da (noite|tarde|manha))?(?! (?:x|por|series?|sets?|repet\\w*|reps?|pct|${KGW})\\b)`,(m,h,f,q,h2,f2,x)=>{h=+(h??h2);if(!(h<24))return 0;b.t=`${String(/noite|tarde/.test(x||'')&&h<12?h+12:h).padStart(2,'0')}:${f||f2?30:q||'00'}`});
+    s=sub(s,RIR,(m,a,b,c,d)=>{const n=a||c, x=d?`RPE ${d}`:`${b?`${a} ${tr('to','a')} ${b}`:n} ${tr(`rep${(b||n)==='1'?'':'s'} left`,(b||n)==='1'?'repetição de reserva':'repetições de reserva')}`;o.tp=o.tp?o.tp+', '+x:x});
+    s=sub(s,TMP,(m,a,x,c,d,z,w,dn,dn2,hold)=>{const D=z?[...z]:[a,x,c,d];const x9=w?tr(`${PACE[w]} pace`,`ritmo ${PACEPT[PACE[w]]}`):hold?tr(`hold ${hold} s at the bottom`,`pausa ${hold} s em baixo`):dn||dn2?tr(`down in ${dn||dn2} s`,`desce em ${dn||dn2} s`):tempoTxt(...D);o.tp=o.tp?o.tp+', '+x9:x9});
+    s=sub(s,RS2,(m,v,u,h,w)=>{const q=durS(+v,u,h);if(q<10||q>900)return 0;o[/^(?:principal|main)/.test(w)?'restM':'restO']=Math.max(15,q)});
+    s=sub(s,RST,(...m)=>{const [v,u,h]=m[1]?m.slice(1,4):m.slice(4,7), q=durS(+v,u,h);if(q<10||q>900)return 0;o.rest=Math.max(15,q)});
+    return sub(s,DLT,(m,w1,v,q,u,w2)=>{const w=[w1,w2,m].join(' '), g=new RegExp(`^(?:${UPW})$`).test(v)?1:-1;o.dl.push(/^(?:serie|set)/.test(u)?{s:g*q}:/^rep/.test(u)?{r:g*q}:u!=='pct'?{kg:g*q}:/volume|series|sets/.test(w)?{v:g*q/100}:{p:g*q/100})})};
+  let p=both(pre,b); p=sub(p,`\\b(?:${OFFW})\\b`,()=>{b.off=1}); for(const [k,w] of KINDW)p=sub(p,`\\b(?:${w})\\b`,()=>{b.k??=k}); words(p);
+  if(X.length>1){const i=X.at(-1).search(/[|,] (?:e |com |and |with )?(?:pausa|pause|descanso|intervalo|ritmo|cadencia|tempo|rest|cadence|pace)\b/);if(i>0){words(both(' '+X.at(-1).slice(i+1)+' ',b));X[X.length-1]=X.at(-1).slice(0,i)}}                 // said last, after several exercises: it is for all of them
+  if(many&&X.length){const x=X.at(-1), i=x.search(/\| *(?:e |and |with |com )?(?:\d+ \w+ (?:de |of )?)?(?:pausas?|pauses?|descansos?|descansa|intervalos?|rest)\b/);if(i>0){words(both(' '+x.slice(i+1)+' ',b));X[X.length-1]=x.slice(0,i)}}   // a sentence of its own about the rest is for every exercise
+  for(const x of X){const m=x.match(/^([-+=]?)@(\d+)(?:=(\d+))?/), e={op:m[1],nm:EXN[m[2]],dl:[]}; if(m[3])e.to=EXN[m[3]]; let r=both(' '+x.slice(m[0].length)+' ',e);
+    e.join=/ (?:e|and) (?:n?[oa]s?|on|in|to)(?: the)? *$/.test(r); e.link=/^(?:\s|,|\b(?:e|and|os?|as?|the)\b)*$/.test(r)?/ (?:e|and) /.test(r)?2:1:0; r=sub(r,'\\b(?:(?:n?a|the|on the) )?(?:ultima|primeira|last|first)\\b[^|,@]*',m=>{miss.push(m.trim())});
+    r=r.replace(/((?:x|por|series? (?:de|com)|sets? of|de|by) \d+) (?:segundos?|seg|s|secs?|seconds?)\b/,(m,a)=>{const t=tr('seconds, not reps','segundos, não repetições');e.tp=e.tp?e.tp+', '+t:t;return a});
+    r=sub(r,'(\\d+) (?:a|ate|to|ou|or) (\\d+)(?= (?:repeticoes|repeticao|reps?))',(m,q,hi)=>{if(+hi<=+q||+hi>100)return 0;e.r=+q;e.rg=`${q} ${tr('to','a')} ${hi}`}); r=sub(r,`(\\d+) (?:x|por|series?(?: (?:de|com))?|sets?(?: of)?|de|times|by) (\\d+) (?:a|ate|to|ou|or) (\\d+)\\b(?! (?:pct|${KGW}))`,(m,s,q,hi)=>{if(+s<1||+s>20||+hi<=+q||+hi>+q+10||+hi>40)return 0;e.s=+s;e.r=+q;e.rg=`${q} ${tr('to','a')} ${hi}`});
+    r=sub(r,`(\\d+(?:\\.\\d+)?) (?:x|por|series?(?: (?:de|com))?|sets?(?: of)?|de|vezes|times|by) (\\d+)(?: (?:repeticoes|repeticao|reps?|vezes|cada))?\\b(?! (?:pct|${KGW}))`,(m,s,q)=>{if(+q<1||+q>100)return 0;if(+s>20){e.kg=+s;e.r=+q}else if(+s>=1&&+s%1===0){e.s=+s;e.r=+q}else return 0});
+    r=sub(r,`(\\d+(?:\\.\\d+)?) pct(?: (?:de|do|da|of))?(?: (?:1 )?(?:rm|maximo|max))?`,(m,v)=>{if(v>130)return 0;e.pct=v/100}); r=sub(r,`(\\d+) (?:series?|sets?)\\b`,(m,v)=>{if(v<1||v>20)return 0;e.s=+v}); r=sub(r,`(\\d+) (?:repeticoes|repeticao|reps?)\\b`,(m,v)=>{if(v<1||v>100)return 0;e.r=+v});
+    r=sub(r,`(\\d+(?:\\.\\d+)?) (?:${KGW})\\b(?: (?:de|em) cada (?:lado|mao))?`,(m,v)=>{if(+v>600)return 0;e.kg=+v}); r=sub(r,'\\b(?:peso corporal|peso do corpo|sem carga|sem peso|body ?weight)\\b',()=>{e.kg=0});
+    if(e.kg==null&&e.pct==null)r=sub(r,'\\b(?:com|at|with|a|para|to|x) (\\d+(?:\\.\\d+)?)\\b(?! (?:x|por|pct))',(m,v)=>{if(+v<2||+v>600||e.kg!=null)return 0;e.kg=+v});
+    if(e.kg==null&&e.pct==null&&e.s&&e.r)r=r.replace(/^([\s,|]*)(\d+(?:\.\d+)?)(?=[\s,|]*$)/,(m,a,v)=>{if(+v<2||+v>600)return m;e.kg=+v;return a});
+    if(e.kg!=null||e.pct!=null||e.s||e.r||e.op)r=r.replace(new RegExp(`\\b(?:${UPW}|${DNW})\\b`,'g'),' ');
+    words(r); e.bare=e.kg==null&&e.pct==null&&!e.s&&!e.r&&!e.dl.length&&!e.tp&&!e.rest&&!e.op; b.exs.push(e)}
+  // "squat and bench 3x5" gives both the same; "take out the leg press and the calves" takes out both
+  for(let i=b.exs.length-2;i>=0;i--){const e=b.exs[i], n=b.exs[i+1];if(e.link&&(e.link===2||e.and)&&!e.dl.length&&/^[+]?$/.test(e.op)&&!n.op&&!n.bare)Object.assign(e,{...n,nm:e.nm,op:e.op,link:e.link,dl:n.dl.map(d=>({...d})),bare:false}); if(i&&(e.link===2||e.and)&&b.exs[i-1].link)b.exs[i-1].and=1}
+  b.exs.forEach((e,i)=>{const p=b.exs[i-1];if(e.bare&&p?.join&&!p.op&&!p.bare)Object.assign(e,{...p,nm:e.nm,join:e.join,dl:p.dl.map(d=>({...d}))});if(e.bare&&p?.op==='-'&&p.link){e.op='-';e.bare=false}});
+  b.un=miss.length>n0; const k=b.exs.length&&b.exs.every(e=>e.bare)&&LK.find(k=>PROG[k][0][0]===b.exs[0].nm); if(k){b.k??=k;if(b.exs.length===1)b.exs=[]}          // "Monday squat" names the day
+  b.any=!!(b.exs.length||b.dl.length||b.nt||b.tp||b.t||b.off||b.k||b.rest||b.restM||b.restO||b.exs.some(e=>e.restO)); return b}
+/* ---------- from what was said to a plan: worked out on copies, shown, and only written when the coach taps Apply ---------- */
+const myName=()=>{const w=who;who='';try{return NM()}finally{who=w}}, TEAM=()=>[{id:who}];
+/* fn runs as each athlete in turn; everything goes back to the one that is open, so nothing here may wait */
+const each=fn=>{const was=who;try{return TEAM().map(a=>{who=a.id;derive();return fn({id:a.id,nm:NM()})})}finally{who=was;derive()}};
+/* fn sees the documents given as if they were saved */
+const trial=(P,fn)=>{const M=P.map(([k])=>[full(k),mem[full(k)]]);try{for(const [k,v] of P)mem[full(k)]=JSON.stringify(v);derive();return fn()}finally{for(const [k,v] of M)if(v===undefined)delete mem[k];else mem[k]=v;derive()}};
+const rowsOf=(k,n)=>{const m=PROG[k].map(q=>({nm:q[0],s:0,r:0,of:q[4]})), a=accOf(k,n);return a?[m[0],...a.map(e=>({nm:e.nm,s:e.s,r:e.r,pc:e.pc,of:k}))]:m};
+const naD=n=>(dow(n)>4?'no ':'na ')+long(n), DN=d=>cap(long(START+d)), exTxt=e=>`${say(e.nm)} ${e.s}×${e.r}${e.kg?` ${tr('at','com')} ${kg(e.kg)} kg`:''}`;
+const NOKG=new Set(['Plank','Push-up','Pull-up','Chin-up','Dip','Back extension','Hanging leg raise','Ab wheel']), rel=e=>!e.op&&e.dl.length&&!e.s&&!e.r&&e.kg==null&&e.pct==null, mod=e=>rel(e)||!e.op&&(e.tp||e.rest)&&!e.s&&!e.r&&e.kg==null&&e.pct==null;   // rel: only more or less than now
+function planOf(q,o={}){                                              // q: what was heard, or {tpl: days}. o.sc 'w' every week or '1' this time; o.keep: the other exercises of the day stay
+  const first=Math.max(N0+(ticked(N0)?1:0),START,q.from||0), warn=[], miss=[...(q.miss||[])], P=[], wide=!!(q.freq||q.tpl||q.every), sc=wide?'w':o.sc||(q.once?'1':'w'), okDay=n=>canPlan(n)&&!ticked(n);
+  let m0=first-dow(first)+(dow(first)?7:0); for(let i=0;i<5&&(light(m0)||TESTS.some(t=>week(t)===week(m0)));i++)m0+=7; const tail=m0+6>GOAL-2;if(tail)m0=first-dow(first);      // the week shown: whole, not a light one
+  let plain1=0, noKg=new Set(), fixed=0;
+  const rowOf=(e,k,n)=>{const h=hist(e.nm,n).at(-1), g=prg(k,e.nm), r={nm:e.nm,s:e.s||(g?0:3),r:e.r||(g?0:10),of:g?.[4]||refOf(e.nm)}; if(!g){if(h)r.pc=Math.max(...h.sets.map(s=>s.kg))/est(r.of,n);if(!h&&!NOKG.has(e.nm)&&e.kg==null&&e.pct==null)noKg.add(e.nm)} return r};
+  const round=v=>warn.push(tr(`${kg(v)} kg becomes ${kg(plate(v))} kg: loads go in steps of 2.5 kg.`,`${kg(v)} kg fica em ${kg(plate(v))} kg: as cargas sobem de 2,5 em 2,5 kg.`));
+  const bump=(r,d,n,k,raw)=>{                                         // one change to one exercise
+    if(d.s){if(r.s)r.s=clamp(r.s+d.s,1,20);else r.ds=clamp((r.ds||0)+d.s,-10,10)} if(d.r){if(r.r)r.r=clamp(r.r+d.r,1,100);else r.dr=clamp((r.dr||0)+d.r,-50,50)}
+    if(d.p||d.kg){const now=wkRow(r,n,k,raw).kg;if(!now)return;const f=d.p?1+d.p:Math.max(.2,(now+d.kg)/wkRow(r,n,k,raw,1).kg);if(d.kg&&plate(now+d.kg)!==now+d.kg)round(now+d.kg);if(r.pc!=null)r.pc*=f;else r.x=clamp((r.x||1)*f,.2,3)}};
+  const vol=(L,v,n,k,raw)=>{                                          // volume: whole sets in or out until sets x reps x kg is as close as it gets
+    const W=e=>{const x=wkRow(e,n,k,raw);return x.s*x.r*(x.kg||20)}, goal=sum(L.map(W))*(1+v), g=v>0?1:-1, S0=L.map(e=>wkRow(e,n,k,raw).s);
+    for(let i=0;i<40;i++){const now=sum(L.map(W)), B=L.map((e,j)=>{const c={...e};bump(c,{s:g},n,k,raw);const x=wkRow(e,n,k,raw).s,y=wkRow(c,n,k,raw).s;return[c,y===x||y>10||Math.abs(y-S0[j])>Math.max(1,Math.ceil(S0[j]*Math.abs(v)))?1e9:Math.abs(now-W(e)+W(c)-goal)]}), b=B.reduce((a,x,i)=>x[1]<a[0]-1e-6?[x[1],i]:a,[i?Math.abs(now-goal):1e8,-1]);if(b[1]<0)break;Object.assign(L[b[1]],B[b[1]][0])}};
+  const change=(day,b,n,raw)=>{                                       // one block on one day
+    const ex=()=>day.ex??=rowsOf(day.k,n); if(b.t)day.t=b.t; if(b.nt)day.nt=b.nt; if(b.k&&b.k!==day.k){day.k=b.k;day.ex=null}
+    const pl=b.exs.filter(e=>!e.op&&(day.fresh||!mod(e))), swapAll=pl.length>1; if(swapAll)plain1=1; const twice=pl.find((e,i)=>pl.findIndex(x=>x.nm===e.nm)<i); if(twice)warn.push(tr(`${say(twice.nm)} was said twice for the same day: the last one stays.`,`${say(twice.nm)} foi dito duas vezes no mesmo dia: fica o último.`));
+    if(swapAll&&!o.keep||day.fresh&&pl.length){const old=day.fresh?[]:ex(); day.ex=[...new Set(b.exs.filter(e=>!e.op).map(e=>e.nm))].map(nm=>[nm,pl.find(e=>e.nm===nm)]).map(([nm,e])=>old.find(r=>r.nm===nm)||e&&rowOf(e,day.k,n)).filter(Boolean); if(!b.k)day.k=LK.find(k=>pl.some(e=>e.nm===PROG[k][0][0]))||'ac'}
+    for(const e of b.exs){let r=ex().find(r=>r.nm===e.nm);
+      if(e.op==='-'){if(!r)miss.push(tr(`${say(e.nm)} is not on ${long(n)}`,`${say(e.nm)} não está ${naD(n)}`));else if(ex().length<2)warn.push(tr('A day needs at least one exercise. Say "rest" to clear it.','Um dia precisa de pelo menos um exercício. Diz "descanso" para o tirar.'));else day.ex=ex().filter(x=>x!==r);continue}
+      if(e.op==='='){if(!r){miss.push(tr(`${say(e.nm)} is not on ${long(n)}`,`${say(e.nm)} não está ${naD(n)}`));continue}const x=wkRow(r,n,day.k,raw), y=rowOf({...e,nm:e.to,s:x.s+(light(n)&&!raw?1:0),r:x.r},day.k,n);day.ex=ex().map(z=>z===r?y:z);r=y}
+      if(!r&&rel(e)){miss.push(tr(`${say(e.nm)} is not on ${long(n)}`,`${say(e.nm)} não está ${naD(n)}`));continue}
+      if(!r){if(ex().length>9){warn.push(tr('Ten exercises is the most a day can hold.','Um dia leva no máximo dez exercícios.'));continue} r=rowOf(e,day.k,n);day.ex.push(r)}
+      if(e.s){r.s=e.s;delete r.ds} if(e.r){r.r=e.r;delete r.dr} if(e.pct!=null||e.kg!=null){r.pc=e.pct??e.kg/est(r.of,n);delete r.x;noKg.delete(r.nm);if(e.kg&&plate(e.kg)!==e.kg)round(e.kg);if(isMain(r.nm)&&e.kg)fixed=1}
+      for(const d of e.dl)d.v?vol([r],d.v,n,day.k,raw):bump(r,d,n,day.k,raw); if(e.tp||e.rg)tempo(day,say(r.nm),[e.rg&&`${e.rg} ${tr('reps','repetições')}`,e.tp].filter(Boolean).join(', '))}
+    for(const d of b.dl){const L=ex();if(d.v)vol(L,d.v,n,day.k,raw);else for(const r of L)bump(r,d,n,day.k,raw)} if(b.tp)tempo(day,tr('Every exercise','Em todos'),b.tp); delete day.fresh};
+  const tempo=(day,nm,t)=>{const L=(day.nt||'').split(/(?<=\.) /).filter(x=>x&&!x.startsWith(nm+': '));day.nt=[...L.map(x=>/\.$/.test(x)?x:x+'.'),`${nm}: ${t}.`].join(' ').slice(0,240)};
+  const has=(day,b)=>b.exs.filter(e=>day.ex.some(r=>r.nm===e.nm)), empty=b=>!b.any||b.t&&!(b.exs.length||b.dl.length||b.nt||b.tp||b.off||b.k);
+  const loose=(b,days,go)=>{                                          // no day was said: it goes where the exercise already is
+    const E=b.exs, rest=E.filter(e=>!days.some(d=>d.ex.some(r=>r.nm===e.nm))); for(const e of rest)miss.push(tr(`${say(e.nm)}: on which day?`,`${say(e.nm)}: em que dia?`)); if(b.off||b.k&&!E.length)miss.push(tr('On which day?','Em que dia?'));
+    for(const d of days){const mine2=has(d,b);if(mine2.length||b.dl.length||b.tp||b.t||b.nt)go(d,{...b,k:null,off:0,exs:mine2.map(e=>e.op?e:{...e,op:'~'})})}};
+  const none=d=>miss.push(tr(`There is no session on ${long(START+d)}. Say what to do on that day`,`Não há treino ${naD(START+d)}. Diz o que se faz nesse dia`));
+  const turn=(M,at)=>{                                                // every session moves at the same time; one that was in the way takes a day left free
+    const V=[]; for(const [a,b] of M){if(!at(a)){miss.push(tr(`There is no session on ${long(sc==='w'?START+a:a)}`,`Não há treino ${naD(sc==='w'?START+a:a)}`));continue} if(a!==b&&!V.some(v=>v[0]===a||v[1]===b))V.push([a,b])}
+    const from=x=>V.some(v=>v[0]===x), free=V.map(v=>v[0]).filter(a=>!V.some(v=>v[1]===a)), out=new Map(V.map(([a,b])=>[b,at(a)])); for(const [,b] of V)if(at(b)&&!from(b))out.set(free.shift(),at(b)); for(const a of free)out.set(a,null); return out};
+  if(sc==='w'){
+    let D=structuredClone(q.tpl||wkE(first)?.days||DEF); const at=d=>D.find(x=>x.d===d), n1=d=>m0+d<first&&m0+d+7<GOAL?m0+d+7:m0+d, dn=x=>x[0]==='n'?dow(+x.slice(1)):+x, one=b=>day=>change(day,b,n1(day.d));
+    if(q.tpl)for(const x of D){const y=(wkE(first)?.days||DEF).find(y=>y.d===x.d);x.t??=y?.t;const nt=[...ntOf(y?.nt)[1],...ntOf(x.nt)[0]].join(' ');if(nt)x.nt=nt}
+    if(q.tpl)for(const x of D)for(const e of x.ex||[])if(!prg(x.k,e.nm)&&!(e.pc>0)){delete e.pc;Object.assign(e,{pc:rowOf({nm:e.nm},x.k,n1(x.d)).pc})}
+    for(const [d,x] of turn((q.moves||[]).map(m=>m.map(dn)),at))if(x)x.d=d;
+    const remap=L=>{const S=D.sort((a,b)=>a.d-b.d);D=L.sort((a,b)=>a-b).map((d,i)=>S[i]?{...S[i],d}:{d,k:'ac'})};
+    const B=q.blocks||[], only=B.filter(b=>b.days&&empty(b)), named=[...new Set(B.flatMap(b=>b.days||[]).map(dn))];
+    if(q.freq)remap(named.length===q.freq?named:[[0],[0,3],[0,2,4],[0,1,3,4],[0,1,2,3,4],[0,1,2,3,4,5],[0,1,2,3,4,5,6]][q.freq-1]);
+    for(const b of B){
+      if(!b.days){for(const d of D)d.ex??=rowsOf(d.k,n1(d.d));loose(b,D,(d,x)=>change(d,x,n1(d.d)));continue}
+      const L=b.days.map(dn);
+      if(empty(b)){const mv=(q.moves||[]).some(m=>m.some(x=>L.includes(dn(x))));if(q.week&&!b.un&&!mv&&!q.freq){if(L.length>1)remap([...L]);else if(!at(L[0]))D.push({d:L[0],k:'ac'})}if(!b.un||b.t)for(const d of L){const x=at(d);if(!x)none(d);else if(b.t)x.t=b.t}continue}
+      for(const d of L){if(b.off&&!b.exs.length){D=D.filter(x=>x.d!==d);continue} let x=at(d);if(!x){if(b.exs.length&&b.exs.every(e=>e.op==='-'||e.op==='='||rel(e))||!b.exs.length&&!b.k&&!b.nt){miss.push(tr(`There is no session on ${long(START+d)}`,`Não há treino ${naD(START+d)}`));continue}x={d,k:b.k||'ac',...(!b.k&&{fresh:1})};D.push(x)}one(b)(x)}}
+    if(!D.length){warn.push(tr('The week needs at least one training day.','A semana precisa de pelo menos um dia de treino.'));D=structuredClone(wkE(first)?.days||DEF)}
+    const later=store.get('aos-wk',{list:[]}).list.find(x=>x.from>first);
+    const days=cleanDays(D), was=wkE(first)?.days||cleanDays(DEF); if(JSON.stringify(days)!==JSON.stringify(was))P.push(['aos-wk',clean('aos-wk',{list:[...store.get('aos-wk',{list:[]}).list.filter(x=>x.from<first),{from:first,by:role,days}]})]);
+    if(P.length&&later)warn.push(tr(`This takes the place of the change that was set for ${wdd(later.from)}.`,`Isto fica no lugar da mudança que estava marcada para ${wdd(later.from)}.`));
+    const own=span(first,GOAL).filter(s=>!s.big&&plan(s.n)&&(plan(s.n).ex||plan(s.n).k)).length+seq(Math.max(0,GOAL-first),i=>first+i).filter(n=>plan(n)?.off).length; if(P.length&&own)warn.push(tr(`${own} day${own>1?'s':''} changed by hand stay${own>1?'':'s'} as ${own>1?'they are':'it is'}.`,`${own} dia${own>1?'s mudados':' mudado'} à mão fica${own>1?'m':''} como está${own>1?'o':''}.`.replace('estáo','estão')));
+  }else{
+    const DOC=new Map(), dn=x=>x[0]==='n'?+x.slice(1):seq(7,i=>first+i).find(n=>dow(n)===+x), get=n=>{if(!DOC.has(n)){const s=ses(n);DOC.set(n,s?{k:s.k,t:s.time,nt:s.note,ex:s.ex.map(e=>{const of=refOf(e.nm);return{nm:e.nm,s:e.s,r:e.r,of,pc:e.kg/est(of,n)}})}:null)}return DOC.get(n)}, shut=n=>{warn.push(tr(`${cap(wdd(n))} cannot be changed: it is a test day, is already done or is outside the plan.`,`${cap(wdd(n))} não se pode mudar: é dia de teste, já foi feito ou está fora do plano.`))};
+    for(const [n,x] of turn((q.moves||[]).map(m=>m.map(dn)).filter(m=>{const n=m.find(n=>!okDay(n));if(n!=null)shut(n);return n==null}),get))DOC.set(n,x);
+    for(const b of q.blocks||[]){
+      if(!b.days){const L=seq(7,i=>first+i).filter(okDay).map(n=>({n,...get(n)})).filter(d=>d.ex);loose(b,L,(d,x)=>change(DOC.get(d.n),x,d.n,1));continue}
+      const L=b.days.map(dn).sort((a,b)=>a-b), end=first-dow(first)+6;
+      if(empty(b)&&q.week&&!b.un&&L.length>1&&!(q.moves||[]).length&&!b.t&&b.days.every(x=>x[0]!=='n')&&L.every(n=>n<=end&&okDay(n))){const S=seq(end-first+1,i=>first+i).filter(okDay), X=S.map(get).filter(Boolean);for(const n of S){const i=L.indexOf(n);DOC.set(n,i<0?null:X[i]||{k:'ac',ex:rowsOf('ac',n)})}continue}      // only these days, this week
+      for(const n of L){if(!okDay(n)){shut(n);continue} let x=get(n); if(b.off&&!b.exs.length){DOC.set(n,null);continue}
+        if(!x){if(empty(b)&&!(q.week&&!b.un)){if(!(q.moves||[]).length&&!b.un)none(dow(n));continue}x={k:b.k||'ac',ex:null,...(!b.k&&b.exs.length&&{fresh:1})};DOC.set(n,x)} if(!empty(b)||b.t)change(x,b,n,1); x.ex??=rowsOf(x.k,n)}}
+    for(const [n,x] of DOC){const s=ses(n), a=s&&JSON.stringify([s.k,s.time,s.note,bare(s.ex)]), v=x&&{by:role,note:x.nt||'',t:x.t,...(x.k!==nat(n)&&{k:x.k}),ex:(x.ex||rowsOf(x.k,n)).map(e=>{const r=wkRow(e,n,x.k,1);return{nm:r.nm,s:r.s,r:r.r,kg:r.kg}})};
+      if(!x&&!s||v&&a===JSON.stringify([x.k,x.t||'',v.note,v.ex]))continue; P.push(['aos-plan-'+n,clean('aos-plan-0',v||(nat(n)?{off:1,by:role}:null))])}}
+  const R=[...PRO.rest]; for(const b of q.blocks||[]){if(b.rest)R[0]=R[1]=b.rest;for(const e of b.exs)if(e.rest)R[isMain(e.to||e.nm)?0:1]=e.rest;for(const x of [b,...b.exs]){if(x.restM)R[0]=x.restM;if(x.restO)R[1]=x.restO}} const two=f=>new Set((q.blocks||[]).flatMap(f).filter(Boolean)).size>1; if(two(b=>[b.rest,b.restM])||two(b=>b.exs.map(e=>isMain(e.to||e.nm)&&e.rest))||two(b=>b.exs.map(e=>!isMain(e.to||e.nm)&&e.rest)))warn.push(tr('The app keeps one rest for the main lift and one for the others, the same every day: the last one you said stays.','A app guarda uma pausa para o principal e outra para os outros, iguais em todos os dias: fica a última que disseste.')); const rest=R.join()!==PRO.rest.join()&&R; if(rest)P.push(['aos-prof',clean('aos-prof',{...store.get('aos-prof',{}),rest})]);
+  if(fixed&&sc==='w')warn.push(tr('With a load given, the main lift stops following the phases of the plan and grows with the 1RM.','Com uma carga dada, o exercício principal deixa de seguir as fases do plano e sobe com o 1RM.')); if(q.noteAll)warn.push(tr('What you said after “note” became the note. Say the note last.','O que disseste depois de “nota” ficou na nota. Diz a nota no fim.')); if(noKg.size)warn.push(tr(`No load yet for ${[...noKg].map(say).join(', ')}.`,`Ainda sem carga: ${[...noKg].map(say).join(', ')}.`));
+  const a=sc==='w'?tail?first:m0:Math.min(...P.map(p=>+p[0].match(/-(\d+)$/)?.[1]||1e9)), z=sc==='w'?tail?GOAL:m0+6:Math.max(...P.map(p=>+p[0].match(/-(\d+)$/)?.[1]||0)), see=()=>span(a,z).map(s=>({n:s.n,k:s.k,nm:s.nm,t:s.time,nt:s.note,ton:s.ton,ex:s.ex.map(e=>[e.nm,e.s,e.r,e.kg])}));
+  let was=[], now=[]; if(P.length&&a<1e9){was=see();now=trial(P,see);if(tail&&sc==='w'&&JSON.stringify(was)===JSON.stringify(now)&&P.some(p=>p[0]==='aos-wk')){P.splice(P.findIndex(p=>p[0]==='aos-wk'),1);warn.push(tr('No session until the goal test would change.','Nenhum treino até ao teste final mudaria.'))}}
+  if(tail&&sc==='w'&&P.length&&now.some(s=>s.n<GOAL&&light(s.n)))warn.push(tr('These last weeks are lighter in the plan: one set and some load less than you said.','Estas últimas semanas são mais leves no plano: menos uma série e menos carga do que disseste.'));
+  return{P,sc,wide,tail:tail&&sc==='w',warn:[...new Set(warn)],miss:[...new Set(miss)],rest,first,a,z,multi:plain1,other:q.other,was,now}}
+/* what changed, the notes too */
+const difN=r=>{const D=diff18(r.was,r.now);for(const s of r.now){const w=r.was.find(x=>x.n===s.n);if(!w||(w.nt||'')===(s.nt||''))continue;let x=D.find(x=>x.n===s.n);if(!x)D.push(x={n:s.n,t:[]});x.t.push(`${tr('Note','Nota')}: ${(s.nt||tr('none','nenhuma')).replace(/\.$/,'')}`)}return D.sort((a,b)=>a.n-b.n)};
+console.assert([['segunda agachamento cinco por cinco com cento e quarenta quilos, quarta descanso','0:Back squat/5/5/140;2:off'],['three sets of eight on squat on Monday at 19:00','0@19:00:Back squat/3/8'],['Segunda às 18h30: tira a prensa','0@18:30:-Leg press'],['supino 4x8 na quarta e terra 3x5 a 80% na sexta','2:Bench press/4/8;4:Deadlift/3/5/80%'],['menos 10% de volume','null:v-0.1'],['pausa de 2 minutos','null:r120'],['supino 4x8 na quarta às 19h, agachamento 3x3 na segunda','2@19:00:Bench press/4/8;0:Back squat/3/3'],['Monday squat 5x5 and bench 4x8 on Wednesday at 19:00','0:Back squat/5/5;2@19:00:Bench press/4/8'],['bench 4x8 on Wednesday, Friday deadlift 3x5, Saturday rest','2:Bench press/4/8;4:Deadlift/3/5;5:off'],['segunda agachamento e prensa 3x10','0:Back squat/3/10,Leg press/3/10'],['tira a prensa e os gémeos','null:-Leg press,-Calf raise'],['Wed RDL 3x10, Fri bench 5x5 at 75 kg','2:Romanian deadlift/3/10;4:Bench press/5/5/75'],['Tuesday at 6:30pm bench 4x8 rest 2:30','1@18:30:Bench press/4/8'],['ter e sex agachamento 3x5, sem treino na quinta','1+4:Back squat/3/5;3:off'],['agachamento 3x5 a 100 kg, deixa 2 repetições na reserva','null:Back squat/3/5/100'],['leg press 4x10 200','null:Leg press/4/10/200'],['prancha 3x60s','null:Plank/3/60'],['terça 3 séries de 12 flexões, todas as sessões às 18h','1:Push-up/3/12;null@18:00:'],['mais 5 quilos no agachamento, 2,5 no supino e na remada','null:k5:Back squat,k2.5:Bench press,k2.5:Barbell row']].every(([t,w])=>{const q=hearPlan(t), g=q.blocks.map(b=>`${b.days?.join('+')??null}${b.t?'@'+b.t:''}:${[b.off&&'off',b.rest&&'r'+b.rest,...b.dl.map(d=>'v'+d.v),...b.exs.map(e=>e.op+e.dl.map(d=>'k'+d.kg+':').join('')+[e.nm,e.s,e.r,e.kg??(e.pct&&e.pct*100+'%')].filter(x=>x!=null).join('/'))].filter(Boolean).join(',')}`).join(';');return g===w&&!q.miss.length||console.log('hearPlan',t,g,q.miss)}),'spoken plan self-check');
+
+/* ---------- the preview ---------- */
+let pv=null, undoV=null;
+function preview(again){
+  if(!pv)return; const q=pv.tpl?{tpl:pv.tpl}:hearPlan(pv.text), r=planOf(q,pv), D=difN(r), ch=new Map(D.map(x=>[x.n,x])), v=L=>sum(L.map(s=>s.ton)), dv=v(r.was)?Math.round((v(r.now)/v(r.was)-1)*100):0; pv.r=r;
+  const nt=s=>r.was.find(x=>x.n===s.n)?.nt!==s.nt&&s.nt, days=[...r.now.filter(s=>r.sc==='w'||ch.has(s.n)||nt(s)),...D.filter(x=>!r.now.some(s=>s.n===x.n)).map(x=>({n:x.n,off:1}))].sort((a,b)=>a.n-b.n), lab=n=>r.sc==='w'&&!r.tail?DN(dow(n)):cap(wdd(n));
+  const seg=(d,L,on)=>`<div class="seg">${L.map(([k,t])=>`<button type="button" data-do="${d}" data-v="${k}" aria-pressed="${k===on}">${t}</button>`).join('')}</div>`, nothing=!r.P.length;
+  sheet(nothing?tr('Nothing to change yet','Ainda não há nada para mudar'):`${tr('This is how it looks for','Assim fica para')} ${esc(NM())}`,`${r.other?`<p class="nt"><b>${esc(r.other.nm)}?</b> ${tr(`You said ${esc(r.other.nm)}, but the open plan is ${esc(NM())}’s.`,`Falaste em ${esc(r.other.nm)}, mas o plano aberto é de ${esc(NM())}.`)}</p><div class="bar2">${bn('pvwho',tr(`Change to ${esc(r.other.nm)}`,`Mudar para ${esc(r.other.nm)}`),'',` data-id="${r.other.id}"`)}</div>`:''}
+  ${r.miss.length?`<p class="nt miss"><b>${tr('Not understood:','Não percebi:')}</b> ${r.miss.map(esc).join('; ')}.</p>`:''}${nothing?`<p class="dim">${!r.miss.length&&!r.warn.length?tr('The plan is already like that.','O plano já está assim.')+' ':''}${tr('Say the day, the exercise, the sets and the reps. For example: Monday squat 5 by 5 at 140 kilos.','Diz o dia, o exercício, as séries e as repetições. Por exemplo: segunda agachamento 5 por 5 com 140 quilos.')}</p>${r.warn.length?`<p class="nt">${r.warn.map(esc).join(' ')}</p>`:''}`:`
+  <div class="pvc">${r.wide||r.sc==='w'&&!r.now.length?'':seg('pvs',[['w',tr('Every week','Todas as semanas')],['1',tr('Only this time','Só esta vez')]],r.sc)}${r.multi?seg('pvk',[['',tr('Only these exercises','Só estes exercícios')],['1',tr('Keep the others too','Manter também os outros')]],pv.keep?'1':''):''}</div>
+  ${days.length?`<ul class="rev vcl pvw">${days.map(s=>`<li class="${ch.has(s.n)||nt(s)?'cg':''}"><div><b>${lab(s.n)}${s.off?`, ${tr('rest','descanso')}`:`, ${low(esc(s.nm))}${s.t?`, ${s.t}`:''}`}</b>${s.off?'':`<small>${s.ex.map(([nm,a,b,c])=>{const e={nm,s:a,r:b,kg:c}, o=r.was.find(x=>x.n===s.n)?.ex.find(x=>x[0]===nm), dif=!o||o.join()!==[nm,a,b,c].join();return dif?`<i>${esc(exTxt(e))}</i>`:esc(exTxt(e))}).join('<br>')}</small>${s.nt?`<small>${esc(s.nt)}</small>`:''}`}</div></li>`).join('')}</ul>`:''}
+  <p class="s13">${[r.rest&&`${tr('Rest','Pausa')}: ${ms(r.rest[0])} ${tr('on the main lift','no principal')}, ${ms(r.rest[1])} ${tr('on the others','nos outros')}.`,days.length&&`${tr('Volume','Volume')}: ${t1(v(r.was))} → ${t1(v(r.now))} t${dv?` (${dv>0?'+':'−'}${Math.abs(dv)}%)`:''}.`,r.sc==='w'&&r.P.some(p=>p[0]==='aos-wk')&&tr(`From ${wdd(r.first)} on, every week. The loads shown are of the week of ${fd(r.a)}.`,`A partir de ${wdd(r.first)}, todas as semanas. As cargas são as da semana de ${fd(r.a)}.`)].filter(Boolean).join(' ')}</p>
+  ${r.warn.length?`<p class="s13 dim">${r.warn.map(esc).join(' ')}</p>`:''}${D.length?`<details class="mre2"><summary>${tr('What changes from now','O que muda em relação a agora')}</summary><ul class="rev vcl dif">${D.map(x=>`<li><div><b>${lab(x.n)}</b><small>${x.t.map(esc).join('<br>')}</small></div></li>`).join('')}</ul></details>`:''}
+  <div class="opt"><label class="tick"><input type="checkbox" id="pvm"${pv.msg?' checked':''}><span>${tr(`Tell ${esc(NM())} in the chat`,`Avisar ${esc(NM())} na conversa`)}</span></label></div>`}`,nothing?null:applyPlan,tr('Apply','Aplicar')); E.id='pv'; const eb=ed.querySelector('.eb'), op=ed.querySelector('.opt'); if(op)eb.prepend($('#em'),op);      // always in sight, with the buttons
+}
+const cutTo=(t,n)=>t.length<=n?t:t.slice(0,n-1).replace(/[,.][^,.]*$/,'')+'…';
+function applyPlan(){
+  const r=pv?.r; if(!r?.P.length||!canEdit())return ed.close(); if(live)return $('#em').textContent=tr('Finish the open workout first.','Termina primeiro o treino aberto.');
+  const old=r.P.map(([k])=>[k,store.get(k,null)]), tell=$('#pvm')?.checked, L=difN(r), lab=n=>r.sc==='w'&&!r.tail?DN(dow(n)):cap(wdd(n));
+  for(const [k,v] of r.P)save(k,v); undoV={who,old,now:r.P.map(([k])=>JSON.stringify(store.get(k,null)))}; if(tell&&(L.length||r.rest))sendMsg(cutTo(`${tr('Your plan changed','O teu plano mudou')}${r.sc==='w'?` (${tr('from','a partir de')} ${wdd(r.first)})`:''}. ${L.map(x=>`${lab(x.n)}: ${x.t.join(', ')}`).join('. ')}${r.rest?` ${tr('Rest','Pausa')}: ${ms(r.rest[0])} / ${ms(r.rest[1])}.`:''}`,490));
+  if(!pv.tpl)store.set('aos-vdraft'+who,''); pv=null; edDone(); toast(tr(`Done. ${NM()}’s plan has changed.`,`Feito. O plano de ${NM()} já mudou.`))}
+
+/* ---------- the microphone: the host's dictation, else the browser's; without either, the one on the keyboard ---------- */
+let tk=null, tkOn=0, noMic=0;
+const vpSet=t=>{store.set('aos-vdraft'+who,t.slice(0,2000));const b=$('#vp');if(b)b.value=t.slice(0,2000)}, vhSay=(t,on)=>{const h=$('#vph');if(h){h.textContent=t;h.classList.toggle('on',!!on)}const m=view.querySelector('[data-do=dtalk]');if(m){m.setAttribute('aria-pressed',!!on);m.querySelector('span').textContent=on?tr('Stop','Parar'):tr('Speak','Falar')}};
+const talkEnd=(t='')=>{const r=tk;tk=null;try{r?.rec?.stop()?.catch?.(()=>{})}catch{}vhSay(t)};
+function talk(){
+  if(tk)return talkEnd(); if(live)hush(); const base=(store.get('aos-vdraft'+who,'').trim()+' ').trimStart(), me=tk={who}, hear=t=>{if(tk===me&&me.who===who)vpSet(base+t)};
+  const no=()=>{if(tk!==me)return;noMic=1;tk=null;redraw();setTimeout(()=>{vhSay(tr('No microphone here. Tap the text box and use the microphone of the keyboard, or type.','Aqui não há microfone. Toca na caixa de texto e usa o microfone do teclado, ou escreve.'));$('#vp')?.focus()})};
+  vhSay(tr('Listening. Say it all, then tap Stop.','A ouvir. Diz tudo e depois toca em Parar.'),1);
+  if(dic){me.rec=dic;me.t='';if(!tkOn){tkOn=1;dic.onState(q=>{if(tk?.rec===dic&&q.state==='idle')talkEnd()});dic.onPartial(q=>tk?.rec===dic&&tk.hear(tk.t+q.text));dic.onFinal(q=>{if(tk?.rec!==dic)return;tk.t+=q.text+' ';tk.hear(tk.t.trim())})}me.hear=hear;dic.start().catch(no);return}
+  store.set('aos-vwho',{id:who,at:Date.now()});                        // the permission reloads the page: it opens again on this athlete
+  const r=me.rec=new SR(); r.lang=tr('en-GB','pt-PT'); r.continuous=true; r.interimResults=true;
+  r.onresult=e=>{let t='';for(const x of e.results){const y=x[0].transcript.trim();t=y.startsWith(t)&&t?y:(t+' '+y).trim()}hear(t)};         // some phones repeat what came before
+  r.onerror=e=>/not-allowed|service|audio-capture/.test(e.error)?no():tk===me&&talkEnd(e.error==='no-speech'?tr('I heard nothing. Tap Speak and try again.','Não ouvi nada. Toca em Falar e tenta outra vez.'):''); r.onend=()=>{if(tk===me)talkEnd()};
+  try{r.start()}catch{no()}}
+
+/* ---------- the calendar: every athlete in one file, or one weekly event at a time ---------- */
+const uidOf=(id,n)=>`aos-${id?id+'-':''}${n}@athlete-os`, icsD=n=>iso(n).replace(/-/g,'');
+function icsAll(){
+  const ev=each(a=>span(N0,Math.min(GOAL,N0+28)).map(s=>({u:uidOf(a.id,s.n),n:s.n,t:icsEv(s,a.id,TEAM().length>1?NM()+': ':'')}))).flat(), was=store.raw('aos-icsout',{}), U=new Set(ev.map(e=>e.u)), gone=Object.entries(was).filter(([u,n])=>n>=N0&&!U.has(u));   // sent before and no longer there
+  store.put('aos-icsout',Object.fromEntries([...ev.map(e=>[e.u,e.n]),...gone])); return icsBox([...ev.flatMap(e=>e.t),...gone.flatMap(([u,n])=>['BEGIN:VEVENT','UID:'+u,`DTSTAMP:${icsD(N0)}T000000Z`,`SEQUENCE:${icsSeq()}`,`DTSTART:${icsD(n)}T180000`,'STATUS:CANCELLED',`SUMMARY:${tr('Cancelled','Cancelado')}`,'END:VEVENT'])])}
+const gcal=(nm,s)=>{const t=(s.time||'18:00').replace(':','')+'00', h=String(Math.min(23,+t.slice(0,2)+1)).padStart(2,'0')+(+t.slice(0,2)<23?t.slice(2):'5900');return'https://calendar.google.com/calendar/render?action=TEMPLATE&'+new URLSearchParams({text:`${tr('Training','Treino')} ${nm}`,dates:`${icsD(s.n)}T${t}/${icsD(s.n)}T${h}`,recur:`RRULE:FREQ=WEEKLY;UNTIL=${icsD(GOAL)}T235959Z`})};
+
+/* ---------- templates to start from: loads are shares of the 1RM, so they fit whoever gets them ---------- */
+const STARTERS=()=>{const m=(k,s=0,r=0)=>({nm:PROG[k][0][0],s,r,of:k}), a=(nm,s,r,pc,of=refOf(nm))=>({nm,s,r,of,pc});return[
+  {nm:tr('Full body, 2 days','Corpo inteiro, 2 dias'),days:[{d:0,k:'sq',ex:[m('sq'),m('bp'),a('Barbell row',3,8,.35,'dl'),a('Cable crunch',3,12,.35,'bp')]},{d:3,k:'dl',ex:[m('dl'),a('Overhead press',3,8,.46,'bp'),a('Lat pulldown',3,10,.34,'dl'),a('Leg press',3,10,.95,'sq')]}]},
+  {nm:tr('Strength, 3 days','Força, 3 dias'),days:DEF.map(q=>({...q,ex:PROG[q.k].map(x=>({nm:x[0],s:0,r:0,of:x[4]}))}))},
+  {nm:tr('Muscle, 4 days','Massa muscular, 4 dias'),days:[{d:0,k:'sq',ex:[m('sq',4,8),a('Leg press',3,12,.95,'sq'),a('Leg curl',3,12,.2,'dl'),a('Calf raise',4,12,.5,'sq')]},{d:1,k:'bp',ex:[m('bp',4,8),a('Overhead press',3,10,.42,'bp'),a('Lateral raise',3,15,.08,'bp'),a('Triceps pushdown',3,12,.25,'bp')]},{d:3,k:'dl',ex:[m('dl',3,6),a('Romanian deadlift',3,10,.5,'dl'),a('Leg extension',3,12,.3,'sq'),a('Cable crunch',3,12,.35,'bp')]},{d:4,k:'ac',ex:[a('Barbell row',4,10,.32,'dl'),a('Lat pulldown',3,12,.3,'dl'),a('Incline dumbbell press',3,10,.24,'bp'),a('Biceps curl',3,12,.07,'dl')]}]}]};
+/* a note has the pace of the exercises, which goes into a template, and what is said about the student, which never does */
+const ntOf=nt=>{const A=[],B=[], N=new Set([...EXN.flatMap(k=>[k,PT[k]||k]),'Em todos','Every exercise']);for(const x of (nt||'').split(/(?<=\.) /).filter(Boolean))(N.has(x.split(': ')[0])&&/: (?:(?:\d a )?\d (?:repeti|reps? left|to \d reps)|RPE|segundos,|seconds,|desce|sobe|pausa|ritmo|down|up|hold|\w+ pace|\d+ (?:a|to) \d+)/.test(x)?A:B).push(x);return[A,B]};
+const CTPL=()=>store.raw('aos-ctpl',{list:[]}).list, setCtpl=L=>save('aos-ctpl',clean('aos-ctpl',{list:L}));
+const weekOf=()=>{const n=Math.max(N0,START);return cleanDays((wkE(n)?.days||DEF).map(q=>({...q,nt:ntOf(q.nt)[0].join(' '),ex:q.ex||rowsOf(q.k,n)})))};
 Object.assign(DO,{
+  // the coach's desk
+  dtalk:()=>talk(), dsay:b=>{const t=store.get('aos-vdraft'+who,'').trim();vpSet((t?t.replace(/[.;,]?$/,'. '):'')+b.textContent);$('#vp').focus()},
+  dsee:()=>{if(tk)talkEnd();const t=$('#vp').value.trim();if(!t){vhSay(tr('Say or write something first.','Diz ou escreve primeiro alguma coisa.'));return $('#vp').focus()}pv={text:t,msg:role==='coach'};preview()},
+  pvs:b=>{pv.msg=$('#pvm')?.checked;pv.sc=b.dataset.v;preview()}, pvk:b=>{pv.msg=$('#pvm')?.checked;pv.keep=!!b.dataset.v;preview()}, pvwho:b=>{const t=pv.text;if(live)return;store.set('aos-vdraft'+who,'');store.put('aos-vdraft'+b.dataset.id,t);be(b.dataset.id);if(who===b.dataset.id){pv={text:t,msg:role==='coach'};preview()}},
+  dundo:()=>{if(undoV?.who!==who)return;let kept=0;undoV.old.forEach(([k,v],i)=>{if(JSON.stringify(store.get(k,null))===undoV.now[i])save(k,clean(k,v));else kept=1});undoV=null;refresh();toast(kept?tr('Part of the plan was changed again after this, so that part stays.','Uma parte do plano mudou outra vez depois disto, por isso essa parte fica.'):tr('The plan is back as it was.','O plano voltou ao que era.'))},
+  dgo:b=>{const id=b.dataset.id,n=+b.dataset.n;if(id!==who){be(id);if(who!==id)return}if(canEdit()&&canPlan(n))setTimeout(()=>edit(n,'plan'),0)},
+  dtpl:b=>{const i=b.dataset.i,t=(i[0]==='c'?CTPL():STARTERS())[+i.slice(1)];if(t){pv={tpl:cleanDays(t.days),text:'',msg:role==='coach'};preview()}},
+  dtnew:()=>sheet(tr('Save this week as a template','Guardar esta semana como modelo'),`<label class="s13 dim">${tr('Name','Nome')}<input id="dtn" maxlength="40" required value="${esc(tr(`${NM()}’s week`,`Semana de ${NM()}`))}"></label><p class="s13 dim">${tr('It keeps the days, exercises, sets and reps. The loads follow the 1RM of each student.','Guarda os dias, os exercícios, as séries e as repetições. As cargas seguem o 1RM de cada aluno.')}</p>`,()=>{const nm=name($('#dtn').value);if(!nm)return bad($('#dtn'),tr('Write a name.','Escreve um nome.'));setCtpl([...CTPL().filter(t=>t.nm!==nm),{nm,days:weekOf()}]);edDone();toast(tr('Template saved.','Modelo guardado.'))}),
+  dtdel:b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr('Delete?','Apagar?');b.ariaLabel=tr('Tap again to delete the template','Toca outra vez para apagar o modelo');return}setCtpl(CTPL().filter((_,i)=>i!==+b.dataset.i));refresh();view.querySelector('[data-do=dtnew]')?.focus()},
+  dcal:()=>{const f=!window.aosHost?.use||dlc, L=each(a=>{const m=Math.max(PM,N0);return span(m,m+6).filter(s=>!s.big).map(s=>({nm:a.nm,s:{n:s.n,time:s.time},k:s.nm}))}).flat();sheet(tr('Put in my calendar','Pôr no meu calendário'),`<p>${tr('Changes made here later do not reach your calendar by themselves.','As mudanças feitas aqui depois não passam sozinhas para o teu calendário.')} ${f?tr('Open the file again and the same sessions are updated.','Volta a abrir o ficheiro e os mesmos treinos ficam atualizados.'):''}</p>${f?`<div class="bar2">${bn('dics',ic(I.cal)+tr('File for iPhone, Outlook or Google','Ficheiro para iPhone, Outlook ou Google'),'pri')}</div><p class="s13 dim">${tr('The next four weeks of every student, with a reminder one hour before.','As próximas quatro semanas de todos os alunos, com aviso uma hora antes.')}</p>`:''}<p class="s13 dim">${tr('Or straight to Google Calendar, one training day at a time, repeating every week:','Ou direto no Google Calendar, um dia de treino de cada vez, a repetir todas as semanas:')}</p><div class="bar2">${L.map(q=>`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(gcal(q.nm,q.s))}">${esc(q.nm)}, ${long(q.s.n)}, ${q.s.time||'18:00'}</a>`).join('')}</div>${L.some(q=>!q.s.time)?`<p class="s13 dim">${tr('Days without a time go in at 18:00. Say “Monday at 19:00” to set one.','Os dias sem hora ficam às 18:00. Diz “segunda às 19h” para marcares uma.')}</p>`:''}`)},
+  dics:()=>give('alunos.ics',icsAll(),'text/calendar'),
   // athletes
   aths:()=>sheet(tr('Athletes','Atletas'),`<ul class="rev vcl">${athRow('',MY())}${ATH.map(a=>athRow(a.id,a.nm)).join('')}</ul><p class="s13 dim">${tr('Each one has a plan, workouts and food of their own, on this phone. To open somebody’s training, open their file in the Coach screen.','Cada um tem o seu plano, os seus treinos e a sua comida, neste telemóvel. Para abrires o treino de alguém, abre o ficheiro dessa pessoa no ecrã Personal.')}</p><div class="bar2">${canEdit()?bn('athnew',ic(I.plus)+tr('Add an athlete','Juntar atleta')):''}${canEdit()&&who?bn('athdel',`${tr('Delete','Apagar')} ${esc(NM())}`):''}</div>`),
   be:b=>be(b.dataset.id),
@@ -2275,6 +2577,7 @@ Object.assign(DO,{
 });
 ed.addEventListener('input',e=>{const i=e.target.id;if(i==='vq')hearing(null);else if(i==='di'||i==='dn')dishLive()});
 ed.addEventListener('close',hush);
+view.addEventListener('input',e=>{if(e.target.id==='vp')store.set('aos-vdraft'+who,e.target.value)});
 ed.addEventListener('change',e=>{if(e.target.id==='vfb'){ed.close();loc(e.target.files[0],'b')}});
 view.addEventListener('change',e=>{const i=e.target;if(i.id==='fxf'){fxMakeFile(i.files[0]);i.value='';return}if(i.id==='vfa'){vd.b=null;loc(i.files[0],'a')}else if(i.id==='phf'){addPhoto(i.files[0]);i.value=''}else if(i.id==='pha'||i.id==='phb'){ph[i.id[2]]=+i.value;redraw()}else if(i.id==='rst'||i.id==='rtp'){const nm=i.dataset.nm;lib(l=>{if(l.up?.[nm])l.up[nm][i.id==='rst'?'st':'top']=+i.value})}});
 view.addEventListener('input',e=>{if(e.target.id==='phx'){ph.x=+e.target.value;e.target.closest('.cmp').style.setProperty('--x',ph.x+'%')}});
@@ -4389,7 +4692,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(sysDay
 $('#stars').innerHTML=seq(150,i=>i).filter(i=>rnd(i,41)>.89||rnd(i,42)**1.4*420>150).map(i=>`<circle cx="${(rnd(i,41)*1440).toFixed()}" cy="${(rnd(i,42)**1.4*420).toFixed()}" r="${(.4+rnd(i,43)*.9).toFixed(1)}" opacity="${(.2+rnd(i,44)*.6).toFixed(2)}"/>`).join('');
 $('#contour').innerHTML=seq(15,i=>`<path d="M${900-i*22} -10C${860-i*34} ${150+i*16} ${1010-i*26} ${290+i*22} ${1210-i*14} ${330+i*26}S${1420} ${470+i*24} 1450 ${520+i*26}"/>`).join('');
 setLook(LOOKS.includes(store.get('aos-look'))?store.get('aos-look'):'night');
-go(TABS[location.hash.slice(1)]?location.hash.slice(1):'train');awake();navigator.storage?.persist?.().catch(()=>{});
+const vw=store.raw('aos-vwho',null);store.put('aos-vwho',null);
+go(vw&&Date.now()-vw.at<12e4?'desk':TABS[location.hash.slice(1)]?location.hash.slice(1):'train');awake();navigator.storage?.persist?.().catch(()=>{});
 {let q=null;try{q=JSON.parse(sessionStorage.getItem('aos-restore'));sessionStorage.removeItem('aos-restore')}catch{} if(q)takeFile(q,toast,1)}
 }
 </script>
