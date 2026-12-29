@@ -638,10 +638,10 @@ const tudo = () => Object.keys(L).filter(k => KEY.test(k.replace(/^@\d+:/, '')) 
 function apagarDaqui() { for (const k of Object.keys(L)) if (/^(aos-|@)/.test(k) && !/^aos-(lang|look)$/.test(k)) L.removeItem(k); try { sessionStorage.removeItem('aos-restore') } catch {} }
 
 function quem() {
-  draw = quem; const k = (id, a, b) => `<button type="button" class="oi-k" data-k="${id}"><b>${a}</b><span>${b}</span></button>`;
-  const d = box(`${window.aosGo ? '' : lng()}<h1>${T('Who are you?', 'Quem és tu?')}</h1><p>${T('Each person has an account of their own.', 'Cada pessoa tem a sua conta.')}</p>
+  draw = quem; put('aos-perg', 1); const k = (id, a, b) => `<button type="button" class="oi-k" data-k="${id}"><b>${a}</b><span>${b}</span></button>`;
+  const d = box(`${window.aosGo ? '' : lng()}<h1>${T('Who are you?', 'Quem és tu?')}</h1><p>${T('Each person has an account of their own.', 'Cada pessoa tem a sua conta.')}${window.aosGo && ownProf() ? ' ' + T('What you have on this phone goes with you.', 'O que já tens neste telemóvel vai contigo.') : ''}</p>
   ${k('atleta', T('I am an athlete', 'Sou atleta'), T('I train, I log my sets and I choose who sees my training.', 'Treino, registo as séries e escolho quem vê o meu treino.'))}${k('personal', T('I am a coach', 'Sou personal'), T('I make my students’ plans and see their workouts.', 'Faço o plano dos meus alunos e vejo os treinos deles.'))}
-  <button type="button" class="oi-s" id="oi-in">${T('I already have an account', 'Já tenho conta')}</button><button type="button" class="oi-a" id="oi-no">${window.aosGo ? T('Back', 'Voltar') : T('Use it without an account, only on this phone', 'Usar sem conta, só neste telemóvel')}</button>`, T('Who are you?', 'Quem és tu?'));
+  <button type="button" class="oi-s" id="oi-in">${T('I already have an account', 'Já tenho conta')}</button><button type="button" class="oi-a" id="oi-no">${window.aosGo ? T('Not now', 'Agora não') : T('Use it without an account, only on this phone', 'Usar sem conta, só neste telemóvel')}</button>`, T('Who are you?', 'Quem és tu?'));
   if (!window.aosGo) lngOn(quem); d.querySelectorAll('.oi-k').forEach(b => b.onclick = () => conta(b.dataset.k)); d.querySelector('#oi-in').onclick = () => conta(); d.querySelector('#oi-no').onclick = () => window.aosGo ? close() : form();
 }
 
@@ -778,6 +778,7 @@ if (!window.aosGo && acc()) {                                                   
   const S = pronto(), w = get('aos-who', ''); if (S.length) { window.aosGo = true; if (!S.includes(w)) put('aos-who', S[0]) }
 }
 if (!window.aosGo) acc() ? acc().tipo === 'personal' ? sala() : form() : phone && !alone ? install() : comecar();
+else if (NUVEM && !acc() && !get('aos-perg')) quem();                                             // who was here before there were accounts is asked once
 })();
 </script>
 <script>
