@@ -1,6 +1,6 @@
 {
- "name": "Athlete OS",
- "short_name": "Athlete OS",
+ "name": "Viking Army",
+ "short_name": "Viking Army",
  "description": "Treino de força, com plano, registos e recordes",
  "lang": "pt-PT",
  "id": "./",
@@ -8,8 +8,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#0b0d11",
- "theme_color": "#0b0d11",
+ "background_color": "#0a0a0a",
+ "theme_color": "#0a0a0a",
  "icons": [
   {
    "src": "icon-192.png",

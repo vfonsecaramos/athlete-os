@@ -1,4 +1,4 @@
-# Athlete OS
+# Viking Army
 
 App de treino de força para o ecrã principal do telemóvel, em português e inglês. Funciona sem rede e não recolhe estatísticas.
 
@@ -10,12 +10,14 @@ App de treino de força para o ecrã principal do telemóvel, em português e in
 ## Dois perfis
 
 - **Atleta:** cria a conta, preenche os números e treina. Em Plano > Personal escreve o e-mail do personal para lhe dar acesso, e tira-o quando quiser.
-- **Personal:** cria a conta com esse e-mail e confirma-o pelo link que recebe. Os alunos que lhe deram acesso aparecem sozinhos, e dita ou escreve o plano de cada um.
+- **Personal:** cria a conta com esse e-mail e confirma-o pelo link que recebe. Os alunos que lhe deram acesso aparecem sozinhos, e dita ou escreve o plano de cada um. Em qualquer ecrã carrega em **Falar** e diz, por exemplo, "treino do João, na segunda agachamento 5 por 5 com 100 quilos": a app percebe o aluno, mostra como fica e só muda com um toque.
 - **Sem conta:** a app funciona só naquele telemóvel. O plano e a cópia de segurança passam por ficheiro, em Definições.
 
 Com conta, os treinos ficam na Firebase (Google), em servidores na Bélgica, e só os vê o próprio e quem ele autorizar. As fotografias e os vídeos ficam no telemóvel. A chave que está na página identifica o projeto e é pública por natureza: quem decide os acessos são as regras no servidor.
 
 ## Licenças
+
+O logótipo Viking Army pertence ao personal trainer da marca e não está incluído em nenhuma licença aberta. Os desenhos viking foram feitos para esta app. Os resultados de powerlifters vêm do [OpenPowerlifting](https://www.openpowerlifting.org), em domínio público. As fases de força seguem o guia público da [Juggernaut Training Systems](https://www.jtsstrength.com/periodization-powerlifting-definitive-guide/), sem ligação à marca.
 
 As contas usam o [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk) (Apache 2.0).
 
