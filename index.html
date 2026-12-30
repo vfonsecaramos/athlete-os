@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Viking Army</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-UKgnr9lllJKyCum8u0vQAzgvAAG9oV6mE+arlClqyE4=' 'sha256-wIdBmAw5ujCRCRJBJnISq2hJTYKC3+umKmB7cR0TQ3o='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-XkX/k9ss+msRjQn808Xt29faFRzmeXarXMKFhviiPUc=' 'sha256-EKN9IHB6ua2KHKEm7tNZatGhdsss+MSMoyTayy0fgw0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0a"><meta name="google" content="notranslate"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viking Army"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="App de treino de força: um exercício de cada vez, plano de 26 semanas, recordes, medidas e comida. Fica no ecrã principal e funciona sem rede.">
@@ -753,7 +753,7 @@ const isMail = m => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(m), LINK = 
 const stud = id => get('aos-ath-' + id, null), ownProf = () => { const p = get('aos-prof', {}); return /^\d{10,16}$/.test(p.u || '') && !!p.nm };
 const close = () => { document.getElementById('oi')?.remove(); document.body.classList.remove('oi-on') };
 let nv = null, N = null, fora = '', estado = {}, wait = null;                                    // fora: why this phone is not in touch; wait: the coach's waiting room, when it is open
-const nuvem = () => nv ??= import(new URL('./nuvem-505b9a2eb4/nuvem.js', location.href).href).then(m => { N = m.ligar(NUVEM); N.lingua(en ? 'en' : 'pt'); return N }).catch(e => { nv = null; throw e });
+const nuvem = () => nv ??= import(new URL('./nuvem-ccef7e6f18/nuvem.js', location.href).href).then(m => { N = m.ligar(NUVEM); N.lingua(en ? 'en' : 'pt'); return N }).catch(e => { nv = null; throw e });
 const PQ = e => ({
   'auth/email-already-in-use': T('There is already an account with this e-mail. Sign in instead.', 'Já existe uma conta com este e-mail. Escolhe "Já tenho conta".'),
   'auth/invalid-credential': T('The e-mail or the password is not right.', 'O e-mail ou a palavra-passe não estão certos.'), 'auth/wrong-password': T('The e-mail or the password is not right.', 'O e-mail ou a palavra-passe não estão certos.'), 'auth/user-not-found': T('There is no account with this e-mail.', 'Não há conta com este e-mail.'),
@@ -871,7 +871,7 @@ const sessao = (async () => {
 })().catch(e => { console.warn('sessao', e); return null });
 
 async function sairJa(sure) {
-  const m = T('Sending what is left.', 'A enviar o que falta.'); alertar(m); window.aosApp?.news(); const left = () => N && !fora ? get('aos-unsent', []).filter(k => KEY.test(k.replace(/^@\d+:/, ''))).length : get('aos-unsent', []).length;
+  const m = T('Sending what is left.', 'A enviar o que falta.'); alertar(m); window.aosApp?.news(); const left = () => N && !fora ? get('aos-unsent', []).filter(k => /^@\d{10,16}:aos-coachnote$/.test(k) || KEY.test(k.replace(/^@\d+:/, ''))).length : get('aos-unsent', []).length;
   for (let i = 0; window.aosApp && !sure && !fora && left() && i < 40; i++) await new Promise(r => setTimeout(r, 200));
   if (left() && !sure && window.aosApp) { const d = box(`<h1>${T('Some records were not sent', 'Há registos por enviar')}</h1><p>${T(`${left()} records are only on this phone. If you sign out now, they are lost.`, `${left()} registos estão só neste telemóvel. Se saíres agora, perdem-se.`)}</p><button type="button" class="oi-b" id="oi-x">${T('Stay', 'Ficar')}</button><button type="button" class="oi-s" id="oi-y">${T('Sign out and lose them', 'Sair e perder os registos')}</button>`, T('Sign out', 'Sair')); d.querySelector('#oi-x').onclick = close; d.querySelector('#oi-y').onclick = () => sairJa(1); return }
   try { await (await nuvem()).sair() } catch { return alertar(PQ()) } apagarDaqui(); location.reload();
@@ -2333,7 +2333,7 @@ function studentWeek(a){
   const ready=!!PRO.lift&&(!aosHost.cloud(a.id)||received.get(a.id)?.size===2);
   const items=PRO.lift?span(monday,monday+6).map(s=>({...sessionData(s),n:s.n,title:s.nm,done:ticked(s.n),...a})):[];
   const msg=MSG.findLast(m=>m.by==='owner'), log=LOGS.findLast(l=>l.note);
-  const notes=[[tr('Private · this device','Privada · neste dispositivo'),store.raw(noteKey(a.id),'')],[tr('Message','Mensagem'),msg?.t],[log&&wdd(log.n),log?.note]].filter(q=>q[1]);
+  const notes=[[aosHost.on()?tr('Private · my account','Privada · minha conta'):tr('Private · this device','Privada · neste dispositivo'),store.raw(noteKey(a.id),'')],[tr('Message','Mensagem'),msg?.t],[log&&wdd(log.n),log?.note]].filter(q=>q[1]);
   return {...a,ready,items,notes};
 }
 const agButton=(action,text,id,cls='sm')=>bn(action,text,cls,` data-id="${id}"`);
@@ -2353,11 +2353,39 @@ function agenda(){
   +card(5,6,tr('Students','Alunos'),`<div class="aglist">${pupils.map(a=>`<div class="agrow">${agPlan(a)}${agButton('profile',tr('Profile','Perfil'),a.id)}${agButton('agnote',tr('Note','Nota'),a.id)}</div>`).join('')||tr('Add your first athlete.','Junta o primeiro atleta.')}</div>`,canEdit()?bn('athnew',tr('Add','Juntar'),'sm'):'','agpeople')
   +card(5,6,tr('Notes and comments','Notas e comentários'),`<div class="aglist">${notes.map(a=>`<div class="agentry">${agButton('agnote',esc(a.nm)+' ›',a.id,'agname')}${a.notes.map(([k,v])=>`<p><small>${esc(k)}</small>${esc(v)}</p>`).join('')}</div>`).join('')||tr('Tap Note beside a name to add a reminder.','Toca em Nota junto ao nome para guardar um lembrete.')}</div>`,'','agnotes')};
 }
+// Keep the device key out of KEY, athlete exports and the shared plan.
+const privateId=k=>/^@(\d{10,16}):aos-coachnote$/.exec(k)?.[1];
+let privateStore=null;
+function listenNotes(d){
+  const uid=store.raw('aos-conta',{}).uid;
+  if(!uid||!d.notes)return;
+  privateStore=d.notes(uid);
+  const lost=()=>say2(tr('Private notes could not sync. Try again online.','Não foi possível sincronizar as notas privadas. Tenta novamente com ligação.'));
+  let first=true;
+  privateStore.watch(rows=>{
+    let changed=false;
+    for(const [id,v] of rows){
+      const k=noteKey(id);
+      if(!unsent.has(k)&&store.raw(k,'')!==v){store.put(k,v);changed=true}
+    }
+    if(first){
+      first=false;
+      for(const k of allRaw()){
+        const id=privateId(k);
+        if(id&&!rows.has(id)&&!unsent.has(k)&&store.raw(k,''))privateStore.set(id,store.raw(k,''),true).catch(lost);
+      }
+    }
+    if(changed)refresh();
+  },lost);
+}
 function coachNote(id){
   const a=athList().find(x=>x.id===id);if(!a||!canEdit())return;
   const key=noteKey(id);
-  sheet(esc(a.nm),`<label>${tr('Private note','Nota privada')}<textarea id="agtext" rows="5" maxlength="800">${esc(store.raw(key,''))}</textarea></label><p class="s13 dim">${tr('Only on this device. Signing out clears it. Leave blank to remove.','Só neste dispositivo. Ao sair da conta, a nota é apagada. Deixa em branco para remover.')}</p>`,()=>{
-    if(athList().some(x=>x.id===id)&&canEdit())store.put(key,$('#agtext').value.trim().slice(0,800));
+  sheet(esc(a.nm),`<label>${tr('Private note','Nota privada')}<textarea id="agtext" rows="5" maxlength="800">${esc(store.raw(key,''))}</textarea></label><p class="s13 dim">${aosHost.on()?tr('Only you can see this note. It syncs across your devices. Leave blank to remove.','Só tu vês esta nota. Sincroniza entre os teus dispositivos. Deixa em branco para remover.'):tr('Only on this device. Leave blank to remove.','Só neste dispositivo. Deixa em branco para remover.')}</p>`,()=>{
+    if(athList().some(x=>x.id===id)&&canEdit()){
+      store.put(key,$('#agtext').value.trim().slice(0,800));
+      if(aosHost.on()){unsent.add(key);store.set('aos-unsent',[...unsent]);flush()}
+    }
     edDone();
   });
 }
@@ -3099,6 +3127,13 @@ async function flush(){
   clearTimeout(agT); agT=setTimeout(pubAg,600);
   if(!db||busy||role==='viewer')return; busy=1;
   try{while(unsent.size){const [k]=unsent, v=store.raw(k,null);
+    const note=privateId(k);
+    if(note){
+      if(!privateStore)throw Error('private notes unavailable');
+      await privateStore.set(note,v);
+      if(v===store.raw(k,null))unsent.delete(k);
+      store.set('aos-unsent',[...unsent]);continue;
+    }
     const C=aosHost.cloud(k.match(/^(?:@|aos-ath-)(\d+)/)?.[1]); if(!KEY.test(bare0(k))||C&&(k[0]!=='@'||path(k).includes('/me/')))unsent.delete(k);   // of a student with an account only the plan is written
     else{await db.doc(path(k)).set({v,at:Date.now()}); if(JSON.stringify(v)===JSON.stringify(store.raw(k,null)))unsent.delete(k)}
     store.set('aos-unsent',[...unsent])}
@@ -3127,7 +3162,7 @@ function take(s,part,p=''){                                                // p 
   use('assets').then(a=>{files=a;if(a&&['photos','videos'].includes(tab))redraw()}).catch(()=>{});
   const [d,u]=await Promise.all([use('db'),use('user')]); if(!d)return;
   if(u&&await u.isOwner()===false)role=await u.can('data.write')===false?'viewer':'coach';
-  db=d; refresh();
+  db=d; listenNotes(d); refresh();
   const lost=()=>say2(tr('The shared plan cannot be reached. What you see may be out of date.','Não consigo chegar ao plano partilhado. O que vês pode estar desatualizado.'));
   let first=1;
   follow();
@@ -3984,7 +4019,7 @@ Object.assign(DO,{
       try{await aosHost.largar(who);if(ed.open)ed.close()}catch{toast(tr('I could not reach the server. Try again.','Não consegui chegar ao servidor. Tenta outra vez.'))}return}
     if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr(`Delete ${NM()} and every record? It cannot be undone.`,`Apagar ${NM()} e todos os registos? Não dá para voltar atrás.`);return} if(live)return toast(tr('Finish the open workout first.','Termina primeiro o treino aberto.'));
     const id=who, K=allRaw().filter(k=>k.startsWith(`@${id}:`)), vids=[...LOGS.flatMap(l=>l.ex.map(e=>e.vid)),...PICS().map(p=>p.id)].filter(Boolean);
-    try{if(db)for(const k of K)await db.doc(path(k)).delete()}catch{return toast(tr('Not deleted: the shared store did not answer. Try again.','Não foi apagado: o registo partilhado não respondeu. Tenta outra vez.'))}
+    try{if(db)for(const k of K){if(k===noteKey(id))await privateStore.set(id,'');else await db.doc(path(k)).delete()}}catch{return toast(tr('Not deleted: the shared store did not answer. Try again.','Não foi apagado: o registo partilhado não respondeu. Tenta outra vez.'))}
     for(const f of vids)files?.delete(f).catch(()=>{}); purge(`@${id}:`); who='';save('aos-ath-'+id,null);follow();be('');toast(tr('Deleted.','Apagado.'))},
   // workout
   voice:()=>{if(!nowSet()||nowSet().ok)return;sheet(tr('Say the set','Dita a série'),`<p id="vh" class="vh" aria-live="polite"></p><input id="vq" autocomplete="off" enterkeyhint="done" aria-label="${tr('Load and reps','Carga e repetições')}" placeholder="${tr('ninety by five','noventa por cinco')}"><p class="s13 dim">${tr('Load first, then reps. You can add "effort eight", or say "same" to log what is planned.','Primeiro a carga, depois as repetições. Podes juntar "esforço oito", ou dizer "igual" para registar o planeado.')}</p>`,()=>{const q=heard($('#vq').value);q?sayset(q):hearing(null,1)},tr('Log','Registar'));E.id='voice';listen()},
