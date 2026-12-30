@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Viking Army</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-vL5v2WiwGio5b7Lpfre8k/4jntJkzFza2LKURSQYnys=' 'sha256-CgZf624Ue/5H+cK6JYVF8htVYWuuGNQZ4iNYZutA3tQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-vL5v2WiwGio5b7Lpfre8k/4jntJkzFza2LKURSQYnys=' 'sha256-AE9tJ5x0czMJ7xJ5yfmMhmRp/Uc0ZGjvGxveu5N8DYU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0a"><meta name="google" content="notranslate"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viking Army"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="App de treino de força: um exercício de cada vez, plano de 26 semanas, recordes, medidas e comida. Fica no ecrã principal e funciona sem rede.">
@@ -3308,7 +3308,15 @@ view.addEventListener('input',e=>{const i=e.target, v=+i.value, s=live&&(i.id===
   else if(i.id==='pk'){cp.kg=clamp(v,0,600);$('#o2').innerHTML=cp.kg>=PRO.bar?`${barSvg(cp.kg)}<p class="dim">${tr('Each side','Cada lado')}: ${plates(cp.kg)}</p>`:`<p class="dim">${tr(`The bar alone is ${kg(PRO.bar)} kg.`,`Só a barra tem ${kg(PRO.bar)} kg.`)}</p>`}
   else if(['iw','ir','in'].includes(i.id)){const k=i.id[1];iv[k]=Math.round(clamp(v||0,k==='r'?0:1,600));if(!iv.on)$('#ivn').innerHTML=ivTxt()}
   else if(i.dataset.att){at.v??=Object.fromEntries(LK.map((k,q)=>[k,[...attempts()[q]]]));at.v[i.dataset.att.slice(0,2)][+i.dataset.att[2]]=v;$('#o4').innerHTML=attTxt()}});
-view.addEventListener('change',e=>{const i=e.target;if(live&&(i.id==='lk'||i.id==='lr'))setTimeout(()=>{if(!ed.open&&!document.activeElement?.closest?.('[data-do],#lk,#lr'))redraw()},0);else if(i.id==='imp'){bring(i.files[0]);i.value=''}});
+view.addEventListener('change',e=>{
+  const i=e.target;
+  if(live&&(i.id==='lk'||i.id==='lr')){
+    // O WebKit pode tirar o foco ao campo sem o dar ao botão. Preservá-lo até ao clique.
+    if(!view.querySelector('[data-do]:active'))setTimeout(()=>{
+      if(i.isConnected&&!ed.open&&!document.activeElement?.closest?.('[data-do],#lk,#lr'))redraw();
+    },0);
+  }else if(i.id==='imp'){bring(i.files[0]);i.value=''}
+});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='lk'||e.target.id==='lr'){e.preventDefault();setDone()}else if(e.target.id==='lq'&&!e.isComposing){e.preventDefault();$('#lib [data-do=exs]')?.click()}else if(e.target.id==='aq'){e.preventDefault();DO.ai()}else if(e.target.matches('label.btn'))e.target.click()}});
 ed.addEventListener('input',e=>{if(e.target.id==='pq')$('#pl').innerHTML=pickRows(E.list,e.target.value)});
 ed.addEventListener('change',e=>{if(e.target.id==='fp')readFood(e.target.files[0])});
