@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Viking Army</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-vL5v2WiwGio5b7Lpfre8k/4jntJkzFza2LKURSQYnys=' 'sha256-AE9tJ5x0czMJ7xJ5yfmMhmRp/Uc0ZGjvGxveu5N8DYU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-UKgnr9lllJKyCum8u0vQAzgvAAG9oV6mE+arlClqyE4=' 'sha256-wIdBmAw5ujCRCRJBJnISq2hJTYKC3+umKmB7cR0TQ3o='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://www.google.com/images/cleardot.gif; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0a"><meta name="google" content="notranslate"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viking Army"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="App de treino de força: um exercício de cada vez, plano de 26 semanas, recordes, medidas e comida. Fica no ecrã principal e funciona sem rede.">
@@ -284,6 +284,8 @@ svg text{font-family:var(--fn);font-weight:var(--nt);fill:var(--ink)}.ax{font-si
 #ed .five{grid-template-columns:repeat(5,minmax(0,1fr))}#ed .five>span{grid-column:1/-1}#ed .five button{height:50px;padding:0;border-radius:var(--r12)}#ed .five [aria-pressed=true]{background:var(--acc);color:var(--on)}#ed .five small{display:block;font-size:13px;color:var(--ink3);grid-column:1/3}#ed .five small:last-child{grid-column:4/6;text-align:right}#ed label.btn{align-self:flex-start}
 .dif li>div{flex:1;padding:8px 0}.dif small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.5}.pst{display:block;width:auto;max-width:100%;max-height:56dvh;margin:0 auto;border-radius:12px;border:1px solid var(--edge)}
 .vh{min-height:24px;font-size:16px}.vh.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:9px;animation:pul 1s infinite alternate}@keyframes pul{to{opacity:.25}}#ed #vq{font-size:24px;height:60px}
+.agbar,.agtools,.agrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.agbar .btn{min-width:42px;font-family:inherit}.agtools{margin:4px 0 12px}.aglist{overflow:auto;min-height:0;overflow-wrap:anywhere;scrollbar-width:thin}.agday>b,.agentry small,.agpick small,.agday small{display:block;color:var(--ink2);font-size:13px}.agday>b{padding:9px 10px;background:var(--up);border-radius:8px}.agday.current>b{background:var(--acc);color:var(--on)}.agday button{width:100%;display:grid;grid-template-columns:58px 1fr auto;align-items:center;text-align:left;gap:8px;padding:10px;font-weight:600}.agday time{font-variant-numeric:tabular-nums;color:var(--acct)}.agday small,.agpick small{font-weight:400}.agday button:hover,.agname:hover{background:var(--up)}.agname.btn{flex:1;text-align:left;justify-content:flex-start;background:none;padding:0;color:var(--ink);white-space:normal;overflow-wrap:anywhere;min-width:80px}.agrow,.agentry,.agpick{padding:8px 0;border-bottom:1px solid var(--edge)}.agentry p{margin:4px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}.agpick{display:flex;gap:12px;align-items:center}.agpick input{width:22px;height:22px;accent-color:var(--acc);flex:none}.agpeople,.agnotes{scroll-margin-top:80px}
+@media(max-width:1000px){#sub:has([data-tab=agenda]:not([hidden])){grid-auto-columns:auto;padding-inline:4px}#sub:has([data-tab=agenda]:not([hidden])) button{font-size:clamp(11px,3.3vw,14px)}.agtools .pri{width:100%}.agtools .sm{flex:1}.aglist{overflow:visible}.agmain .agbar button{min-height:44px}}
 /* the coach's desk */
 .vpb{flex:1;min-height:76px;display:flex}.vpb textarea{flex:1;width:100%;padding:12px 14px;font:inherit;font-size:17px;line-height:1.45;resize:none;color:var(--ink);background:var(--up);border:1px solid transparent;border-radius:var(--r12)}
 .vwh{display:flex;gap:10px;align-items:center;justify-content:space-between}#vwho:empty{display:none}#vwho .chips{margin-top:8px}#ed #vs{font-size:18px;line-height:1.4;margin:0}#ed [data-do=vtalk]{min-width:120px}#ed [data-do=vtalk][aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -296,6 +298,8 @@ svg text{font-family:var(--fn);font-weight:var(--nt);fill:var(--ink)}.ax{font-si
 @media(min-width:1001px){.dskb>ul{padding-bottom:22px;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}}
 #ed:has(#pvm) .eb{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 22px;background:var(--solid)}@media(max-width:1000px){#ed:has(#pvm) .eb{bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px))}}
 #ed .eb .opt,#ed .eb #em{flex:0 0 100%}
+.pf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.pf label,.pfd{display:grid;min-width:0;gap:4px}.pf input,.pf select{min-width:0;color:var(--ink)}.pf label:has(#pf-aim),.pfd,.pfd span{grid-column:1/-1}.pfd{grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px;color:var(--ink3)}.pfd button{border-radius:var(--r12);padding:0;font:inherit}.pfd button[aria-pressed=true]{color:var(--on);background:var(--acc);font-weight:700}.pf :disabled{opacity:1;-webkit-text-fill-color:currentColor}#ed:has(.pf) .go{flex:1}
+@media(min-width:1001px){.pf{grid-template-columns:repeat(6,minmax(0,1fr))}.pf label{grid-column:span 2}.pf label:has(#pf-aim),.pf label:has(#pf-lvl),.pf label:has(#pf-slot),.pf label:has(#pf-mins){grid-column:span 3}}
 /* six exercises or more: the list scrolls, it never climbs over the main lift */
 @media(min-width:1001px){.hero>.lead{min-height:146px}.hero>.lead .bar{max-height:146px}.hero>.todo{min-height:0;overflow-y:auto}.hero>.todo:has(li:nth-child(5)){padding-bottom:18px;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}}
 /* the whole screen: rest, intervals, the year */
@@ -708,7 +712,7 @@ async function askInstall(button, back) {
 function form(again, key = 'aos-prof') {
   const p = again ? get(key, {}) : {}, t = today(), v = (k, x) => +p.lift?.[k]?.[x] || '';
   const d = box(`${again ? '' : lng()}<h1>${again ? T('New 26 week plan', 'Novo plano de 26 semanas') : T('Your numbers', 'Os teus números')}</h1><p>${again ? T('Write what you lift today. Your records stay.', 'Escreve o que levantas hoje. Os teus registos ficam.') : acc() ? T('The plan is made with them.', 'O plano é feito com eles.') : T('The plan is made from them. They stay on this phone.', 'O plano é feito com eles. Ficam só neste telemóvel.')}</p>
-  <form id="oi-f">${again ? '' : `<label>${T('Name', 'Nome')}<input ${FLD} id="oi-nm" maxlength="40" required autocomplete="given-name" value="${ES(acc()?.nm || '')}"></label><div class="oi-r">${num('kg', T('Weight, kg', 'Peso, kg'), 30, 300, .1)}${num('ag', T('Age', 'Idade'), 14, 90, 1)}<label>${T('Sex', 'Sexo')}<select ${FLD} id="oi-sx"><option value="m">${T('Man', 'Homem')}</option><option value="f">${T('Woman', 'Mulher')}</option></select></label></div>`}
+  <form id="oi-f">${again ? '' : `<label>${T('Name', 'Nome')}<input ${FLD} id="oi-nm" maxlength="40" required autocomplete="given-name" value="${ES(acc()?.nm || '')}"></label><div class="oi-r">${num('kg', T('Weight, kg', 'Peso, kg'), 30, 300, .1)}${num('cm', T('Height, cm', 'Altura, cm'), 120, 230, 1, '', '')}${num('ag', T('Age', 'Idade'), 14, 90, 1)}<label>${T('Sex', 'Sexo')}<select ${FLD} id="oi-sx"><option value="m">${T('Man', 'Homem')}</option><option value="f">${T('Woman', 'Mulher')}</option></select></label></div>`}
   <h2>${T('Main lifts', 'Levantamentos')}</h2><p class="oi-n">${T('Your best recent set: load and reps. With 1 rep it is your 1RM. An empty goal means 10% more.', 'A tua melhor série recente: carga e repetições. Com 1 repetição é o teu 1RM. Meta em branco é mais 10%.')}</p>
   <div class="oi-t"><span></span><small>kg</small><small>Reps</small><small>${T('Goal, kg', 'Meta, kg')}</small>${LIFTS.map(([k, a, b]) => `<span>${T(a, b)}</span><input ${FLD} id="oi-${k}" type="number" inputmode="decimal" min="10" max="600" step="0.5" value="${v(k, 'base')}" required aria-label="${T(a, b)}, kg"><input ${FLD} id="oi-${k}r" type="number" inputmode="numeric" min="1" max="12" step="1" value="1" required aria-label="${T(a, b)}, reps"><input ${FLD} id="oi-${k}g" type="number" inputmode="decimal" min="20" max="700" step="0.5" aria-label="${T(a, b)}, ${T('goal', 'meta')}">`).join('')}</div>
   <h2>${T('Plan', 'Plano')}</h2><label>${T('First week, starts on Monday', 'Primeira semana, começa à segunda')}<input ${FLD} id="oi-st" type="date" min="${isoOf(monOf(t) - 175)}" max="${isoOf(nextMon(t))}" value="${isoOf(nextMon(t))}" required></label><p class="oi-n">${T('Monday, Wednesday and Friday. You can move any workout.', 'Segunda, quarta e sexta. Podes mudar o dia de qualquer treino.')}</p>
@@ -727,7 +731,7 @@ function form(again, key = 'aos-prof') {
     else {
       const nm = $('nm').value.replace(/[<>&"`]/g, '').replace(/'/g, '’').trim(); if (!nm) return err(T('Write your name.', 'Escreve o teu nome.'), $('nm')); const sx = $('sx').value;
       L.setItem('aos-body-' + t, JSON.stringify({ kg })); L.setItem('aos-sx', JSON.stringify(sx));
-      L.setItem('aos-prof', JSON.stringify({ nm, u: String(Date.now()), ag: Math.round(+$('ag').value), sx, lift, st, d0, k: +$('k').value || Math.round(kg * 33 / 50) * 50, p: +$('p').value || Math.min(400, Math.max(40, Math.round(kg * 2 / 5) * 5)) }));
+      L.setItem('aos-prof', JSON.stringify({ nm, u: String(Date.now()), ag: Math.round(+$('ag').value), ...($('cm').value && { cm: +$('cm').value }), sx, lift, st, d0, k: +$('k').value || Math.round(kg * 33 / 50) * 50, p: +$('p').value || Math.min(400, Math.max(40, Math.round(kg * 2 / 5) * 5)) }));
     }
     if (acc() && !again) mandar(tudo());
     location.reload();
@@ -969,7 +973,7 @@ const KEY=/^aos-(?:(?:ticks|meals|plan|log|body|day|msg|ver|path|ease|pic|ath|fi
 let who=''; const full=k=>who&&!/^aos-(?:ath|ctpl)/.test(k)&&KEY.test(k)?`@${who}:${k}`:k, bare0=k=>k.replace(/^@\w+:/,'');
 const mem={}, store={raw(k,d){try{return JSON.parse(mem[k]??localStorage.getItem(k))??d}catch{return d}},put(k,v){mem[k]=JSON.stringify(v);try{localStorage.setItem(k,mem[k])}catch{setTimeout(()=>say2(tr('This phone has no room left. Export a backup in Settings now.','Este telemóvel ficou sem espaço. Exporta já uma cópia nas Definições.')))}},get:(k,d)=>store.raw(full(k),d),set:(k,v)=>store.put(full(k),v)};
 const allRaw=()=>{const K=new Set(Object.keys(mem));try{for(const k of Object.keys(localStorage))K.add(k)}catch{}return[...K]}, allKeys=()=>who?allRaw().filter(k=>k.startsWith(`@${who}:`)).map(bare0):allRaw().filter(k=>k[0]!=='@');
-const athList=()=>allRaw().filter(k=>/^aos-ath-\d+$/.test(k)).map(k=>({id:k.slice(8),nm:store.raw(k,null)?.nm})).filter(a=>a.nm).sort((a,b)=>a.id-b.id);
+const athList=()=>allRaw().filter(k=>/^aos-ath-\d+$/.test(k)).map(k=>({id:k.slice(8),nm:store.raw(k,null)?.nm})).filter(a=>a.nm).map(a=>{const nm=store.raw('@'+a.id+':aos-prof',{})?.nm;return nm&&nm!=='?'?{...a,nm}:a}).sort((a,b)=>a.id-b.id);
 {const l=store.raw('aos-live',null);if(l?.who&&Date.now()-l.t0<6*36e5&&athList().some(a=>a.id===l.who))who=l.who;else{const w=store.raw('aos-who','');if(w&&athList().some(a=>a.id===w))who=w}}      // an open workout stays with its athlete after a reload
 {const v=store.raw('aos-vwho',null);if(v?.id&&Date.now()-v.at<12e4&&athList().some(a=>a.id===v.id))who=v.id}         // the permission for the microphone reloads the page
 let role=who&&store.raw('aos-ath-'+who,null)?.im?'coach':'owner', db=null;                                           // owner = the owner, coach = invited editor, viewer = can only look
@@ -1021,15 +1025,21 @@ const PT={
    HK stands in for a watch: this version has none. */
 const HK={"end":20000,"sl":[[19938,1,1,1,1],[19939,1,1,1,1],[19940,1,1,1,1],[19941,1,1,1,1],[19942,1,1,1,1],[19943,1,1,1,1],[19944,1,1,1,1],[19945,1,1,1,1],[19946,1,1,1,1],[19947,1,1,1,1],[19948,1,1,1,1],[19949,1,1,1,1],[19950,1,1,1,1],[19951,1,1,1,1],[19952,1,1,1,1],[19953,1,1,1,1],[19954,1,1,1,1],[19955,1,1,1,1],[19956,1,1,1,1],[19957,1,1,1,1],[19958,1,1,1,1],[19959,1,1,1,1],[19960,1,1,1,1],[19961,1,1,1,1],[19962,1,1,1,1],[19963,1,1,1,1],[19964,1,1,1,1],[19965,1,1,1,1],[19966,1,1,1,1],[19967,1,1,1,1],[19968,1,1,1,1],[19969,1,1,1,1],[19970,1,1,1,1],[19971,1,1,1,1],[19972,1,1,1,1],[19973,1,1,1,1],[19974,1,1,1,1],[19975,1,1,1,1],[19976,1,1,1,1],[19977,1,1,1,1],[19978,1,1,1,1],[19979,1,1,1,1],[19980,1,1,1,1],[19981,1,1,1,1],[19982,1,1,1,1],[19983,1,1,1,1],[19984,1,1,1,1],[19985,1,1,1,1],[19986,1,1,1,1],[19987,1,1,1,1],[19988,1,1,1,1],[19989,1,1,1,1],[19990,1,1,1,1],[19991,1,1,1,1],[19992,1,1,1,1],[19993,1,1,1,1],[19994,1,1,1,1],[19995,1,1,1,1],[19996,1,1,1,1],[19997,1,1,1,1],[19998,1,1,1,1],[19999,1,1,1,1]],"hrv":[[19938,1],[19939,1],[19940,1],[19941,1],[19942,1],[19943,1],[19944,1],[19945,1],[19946,1],[19947,1],[19948,1],[19949,1],[19950,1],[19951,1],[19952,1],[19953,1],[19954,1],[19955,1],[19956,1],[19957,1],[19958,1],[19959,1],[19960,1],[19961,1],[19962,1],[19963,1],[19964,1],[19965,1],[19966,1],[19967,1],[19968,1],[19969,1],[19970,1],[19971,1],[19972,1],[19973,1],[19974,1],[19975,1],[19976,1],[19977,1],[19978,1],[19979,1],[19980,1],[19981,1],[19982,1],[19983,1],[19984,1],[19985,1],[19986,1],[19987,1],[19988,1],[19989,1],[19990,1],[19991,1],[19992,1],[19993,1],[19994,1],[19995,1],[19996,1],[19997,1],[19998,1],[19999,1]],"rhr":[[19938,1],[19939,1],[19940,1],[19941,1],[19942,1],[19943,1],[19944,1],[19945,1],[19946,1],[19947,1],[19948,1],[19949,1],[19950,1],[19951,1],[19952,1],[19953,1],[19954,1],[19955,1],[19956,1],[19957,1],[19958,1],[19959,1],[19960,1],[19961,1],[19962,1],[19963,1],[19964,1],[19965,1],[19966,1],[19967,1],[19968,1],[19969,1],[19970,1],[19971,1],[19972,1],[19973,1],[19974,1],[19975,1],[19976,1],[19977,1],[19978,1],[19979,1],[19980,1],[19981,1],[19982,1],[19983,1],[19984,1],[19985,1],[19986,1],[19987,1],[19988,1],[19989,1],[19990,1],[19991,1],[19992,1],[19993,1],[19994,1],[19995,1],[19996,1],[19997,1],[19998,1],[19999,1]],"vo":[[19999,1],[20000,1]],"w":[[20000,"Walking",1,1,1]],"n":[1,20000],"st":[1,20000],"pulse":[20000,[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],"long":{"pk":1,"hr":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},"days":[],"z":[],"zn":0,"walk":{"i":[20000,"Walking",1,1,1],"pk":1,"hr":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"bl":[1,1,1,1,1]}};   // the original has a watch; here every screen fed by it is out, and this only keeps the code whole
 const dayNo=(y,m,d)=>Date.UTC(y,m-1,d)/864e5, sysDay=()=>{const d=new Date();return dayNo(d.getFullYear(),d.getMonth()+1,d.getDate())};
-const PRF=store.get('aos-prof',{}), MON0=sysDay()+(7-(sysDay()+3)%7)%7, START=Number.isInteger(PRF.st)?PRF.st:MON0, DAY0=Math.min(START,Number.isInteger(PRF.d0)?PRF.d0:sysDay()), GOAL=START+180, WKS=26, SPAN=GOAL-DAY0;   // the Monday picked, the day the numbers were given, and a test on the Saturday of week 26
-const OPEN=sysDay(), N0=clamp(OPEN,DAY0,GOAL);                     // shortcut: outside the plan the page rests on its first or last day; write a new plan then
+const PRF=store.get('aos-prof',{}), OPEN=sysDay(), MON0=OPEN+(7-(OPEN+3)%7)%7, WKS=26;
+let START,DAY0,GOAL,SPAN,N0,W,PW,MON,PM,DAYS;
+function dates(p){
+  START=Number.isInteger(p.st)?p.st:MON0; DAY0=Math.min(START,Number.isInteger(p.d0)?p.d0:OPEN);
+  GOAL=START+180; SPAN=GOAL-DAY0; N0=clamp(OPEN,DAY0,GOAL);
+  W=week(N0); PW=Math.max(1,W); MON=N0-dow(N0); PM=START+(PW-1)*7; DAYS=GOAL-N0;
+}
 const dow=n=>(n+3)%7;                                               // 0 = Monday
 const fmts={}, fd=(n,o={day:'numeric',month:'short'})=>(fmts[lang+JSON.stringify(o)]??=new Intl.DateTimeFormat(tr('en-GB','pt-PT'),{timeZone:'UTC',...o})).format(n*864e5).replace(/[,.]/g,'');
 const wdd=n=>fd(n,{weekday:'short',day:'numeric',month:'short'}), wday=n=>fd(n,{weekday:'long'}), onDay=n=>tr('on ',dow(n)>4?'no ':'na ')+wday(n), nd=n=>tr(`${n} day${n===1?'':'s'}`,`${n} dia${n===1?'':'s'}`);
-const week=n=>Math.floor((n-START)/7)+1, W=week(N0), PW=Math.max(1,W), MON=N0-dow(N0), PM=START+(PW-1)*7, DAYS=GOAL-N0;
+const week=n=>Math.floor((n-START)/7)+1;
+dates(PRF);
 const wkt=()=>W<1?tr('Plan starts Monday','Começa na segunda'):tr(`Week ${W} of ${WKS}`,`Semana ${W} de ${WKS}`);
 
-let BW=75; const HRMAX=Math.round(208-.7*(PRF.ag||30)), THR=Math.round(HRMAX*.875);                                  // max pulse is estimated: 208 - 0.7 x age; threshold is 87.5% of it
+let BW=75, HRMAX, THR, ZB;
 const LIFT={sq:{n:'Squat',base:100,goal:110,from:DAY0},bp:{n:'Bench',base:70,goal:77,from:DAY0},dl:{n:'Deadlift',base:120,goal:132,from:DAY0}};
 const LK=Object.keys(LIFT);
 const est=(k,n)=>{const l=LIFT[k];return half(l.base+(l.goal-l.base)*(clamp(n,l.from,GOAL)-l.from)/(GOAL-l.from))};
@@ -1381,7 +1391,7 @@ H.s=[80+(H.hrv-H.hrvN)/sd(prev(HK.hrv))*15,H.sl/4.8,80-(H.rhr-H.rhrN)/sd(prev(HK
 H.score=Math.round(H.s[0]*.4+H.s[1]*.35+H.s[2]*.25);
 const sgn=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v);
 
-const ZB=[0,.6,.7,.8,.9].map(p=>Math.round(p*HRMAX)), ZN=['Recovery','Easy','Steady','Threshold','Max'], zone=h=>ZB.findLastIndex(b=>h>=b);
+const ZN=['Recovery','Easy','Steady','Threshold','Max'], zone=h=>ZB.findLastIndex(b=>h>=b);
 const N=121;                                                         // samples in a session's pulse line, same as in the watch import
 const zmin=(hr,min)=>ZB.map((_,z)=>hr.filter(h=>zone(h)===z).length/N*min);
 
@@ -1430,9 +1440,67 @@ const D0={sq:[100,110],bp:[70,77],dl:[120,132]}, PLT=[25,20,15,10,5,2.5,1.25], M
 let PRO={}, LIB={own:[],fav:[],nt:{}}, MSG=[], BOD=[], TPL=[];
 const BUILT=new Set(Object.keys(MU)), baseMuscles={...MU}, baseBars=new Set(BAR); let EXN, words;                                                             // every exercise name, own ones included
 const keysOf=re=>{return allKeys().filter(k=>re.test(k)).map(k=>+k.match(/\d+$/)[0]).sort((a,b)=>a-b)};
+/* Personal details are independent of the training cycle and its target loads. */
+const AIMS={strength:['Strength','Força'],muscle:['Muscle gain','Ganho de massa muscular'],fitness:['General fitness','Condição física'],competition:['Competition','Competição'],technique:['Technique','Técnica']};
+function profileDetails(o){
+  const r={};
+  if(Number.isInteger(o.cm)&&o.cm>=120&&o.cm<=230)r.cm=o.cm;
+  if(Number.isInteger(o.mins)&&o.mins>=15&&o.mins<=240)r.mins=o.mins;
+  if(typeof o.slot==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(o.slot))r.slot=o.slot;
+  if(typeof o.aim==='string'&&Object.hasOwn(AIMS,o.aim))r.aim=o.aim;
+  if(typeof o.lvl==='string'&&Object.hasOwn(CYCN,o.lvl))r.lvl=o.lvl;
+  if(Array.isArray(o.avail)){const d=seq(7,i=>i).filter(i=>o.avail.includes(i));if(d.length)r.avail=d}
+  return r;
+}
+const bodyHeight=()=>PRO.cm||'';
+const profileButton=()=>bn('profile',tr('Profile','Perfil')+' · '+(bodyHeight()?bodyHeight()+' cm':tr('height','altura')),'sm');
+const pfDay=d=>fd(MON+d,{weekday:'short'}).slice(0,3);
+function editProfile(id=who){
+  const own=id===who&&mine()&&!aosHost.cloud(id), prefix=id?'@'+id+':':'', p=store.raw(prefix+'aos-prof',{});
+  if(id&&!ATH.some(a=>a.id===id))return;
+  if(!p.lift&&aosHost.on())return toast(tr('Waiting for this profile to sync.','A aguardar a sincronização do perfil.'));
+  const nm=p.nm||ATH.find(a=>a.id===id)?.nm||MY(), sex=p.sx||(id?'m':sexOf());
+  const weightKey=prefix+'aos-body-', today=weightKey+OPEN;
+  const weight=allRaw().filter(k=>k.startsWith(weightKey)&&+k.slice(weightKey.length)<=OPEN).sort((a,b)=>+b.slice(weightKey.length)-(+a.slice(weightKey.length))).map(k=>store.raw(k,null)?.kg).find(Boolean);
+  const title=tr('Athlete profile','Perfil do atleta'), lock=own?'':' disabled';
+  const field=(k,l,v,attr)=>`<label>${l}<input id="pf-${k}" value="${esc(v??'')}" ${attr}${lock}></label>`;
+  const number=(k,l,min,max,v=p[k],step=1)=>field(k,l,v,`type="number" inputmode="${step===1?'numeric':'decimal'}" min="${min}" max="${max}" step="${step}"`);
+  const select=(k,l,opts,v=p[k])=>`<label>${l}<select id="pf-${k}"${lock}>${k==='sx'?'':`<option value="">${tr('Choose','Escolher')}</option>`}${Object.entries(opts).map(([id,t])=>`<option value="${id}"${v===id?' selected':''}>${tr(...t)}</option>`).join('')}</select></label>`;
+  const info=own?tr('Your coach can see this profile. Preferences do not change the plan.','O personal com acesso vê esta ficha. As preferências não alteram o plano.'):tr('Only the athlete can edit these details.','Só o atleta pode editar estes dados.');
+  const html=`<div class="dt pf">
+    ${field('nm',tr('Name','Nome'),nm,'type="text" maxlength="40" required autocomplete="given-name"')}
+    ${select('sx',tr('Sex','Sexo'),{m:['Man','Homem'],f:['Woman','Mulher']},sex)}
+    ${number('cm',tr('Height, cm','Altura, cm'),120,230)}
+    ${number('kg',tr('Weight, kg','Peso, kg'),30,300,weight??'',.1)}
+    ${number('ag',tr('Age','Idade'),14,90)}
+    ${select('lvl',tr('Experience','Experiência'),CYCN)}
+    ${select('aim',tr('Training goal','Objetivo de treino'),AIMS)}
+    <div class="pfd" role="group" aria-labelledby="pfd-label"><span id="pfd-label">${tr('Available days','Dias disponíveis')}</span>${seq(7,d=>`<button type="button" data-do="pfday" data-d="${d}" aria-label="${wday(MON+d)}" aria-pressed="${!!p.avail?.includes(d)}"${lock}>${pfDay(d)}</button>`).join('')}</div>
+    ${field('slot',tr('Preferred time','Hora preferida'),p.slot,'type="time"')}
+    ${number('mins',tr('Session, min','Duração, min'),15,240)}
+  </div><p class="s13 low">${info}</p>`;
+  sheet(title,html,own?()=>{
+    if(id!==who||!mine()||aosHost.cloud(id)||id&&!athList().some(a=>a.id===id))return ed.close();
+    const get=k=>$('#pf-'+k).value, label=name(get('nm'));
+    if(!label||label==='?')return bad($('#pf-nm'),tr('Write a name.','Escreve um nome.'));
+    if(label!==nm&&[{id:'',nm:MY()},...athList()].some(a=>a.id!==id&&a.nm.toLowerCase()===label.toLowerCase()))return bad($('#pf-nm'),tr('That name already exists.','Esse nome já existe.'));
+    const q=store.get('aos-prof',{}), patch={nm:label,sx:get('sx'),slot:get('slot'),lvl:get('lvl'),aim:get('aim'),avail:[...ed.querySelectorAll('[data-do=pfday][aria-pressed=true]')].map(b=>+b.dataset.d)};
+    for(const k of ['ag','cm','mins'])patch[k]=+get(k);
+    const prev={...p,nm,sx:sex};
+    for(const [k,v] of Object.entries(patch)){
+      if(JSON.stringify(v||null)===JSON.stringify(prev[k]||null)||k==='avail'&&!v.length&&!prev[k])continue;
+      if(!v||k==='avail'&&!v.length)delete q[k];else q[k]=v;
+    }
+    const w=+get('kg');
+    if(w&&w!==weight)save('aos-body-'+OPEN,clean('aos-body-0',{...store.raw(today,{}),kg:w}));
+    if(JSON.stringify(q)!==JSON.stringify(store.get('aos-prof',{})))save('aos-prof',clean('aos-prof',q));
+    if(!id)store.set('aos-sx',sexOf());
+    ATH=athList();edDone();toast(tr('Profile saved.','Perfil guardado.'));
+  }:null);
+}
 function clean2(k,v){
   const o=v&&typeof v==='object'?v:{}, arr=a=>Array.isArray(a)?a:[];
-  if(k==='aos-prof'){const r={}, z=x=>Number.isInteger(o[x])&&o[x]>1e4&&o[x]<1e5, a0=z('d0')?o.d0:DAY0, b0=(z('st')?o.st:START)+179; if(name(o.nm))r.nm=name(o.nm); if(/^\d{10,16}$/.test(o.u))r.u=o.u; if(z('st')&&!((o.st+3)%7)){r.st=o.st;r.d0=Math.min(a0,o.st)} if(+o.ag>0)r.ag=Math.round(num(o.ag,14,90));
+  if(k==='aos-prof'){const r={}, z=x=>Number.isInteger(o[x])&&o[x]>1e4&&o[x]<1e5, a0=z('d0')?o.d0:DAY0, b0=(z('st')?o.st:START)+179; if(name(o.nm))r.nm=name(o.nm); if(/^\d{10,16}$/.test(o.u))r.u=o.u; if(z('st')&&!((o.st+3)%7)){r.st=o.st;r.d0=Math.min(a0,o.st)} if(+o.ag>0)r.ag=Math.round(num(o.ag,14,90));Object.assign(r,profileDetails(o));
     if(o.lift){r.lift={};for(const x of LK){const q=o.lift[x];if(q&&+q.base>=20&&+q.goal>=20)r.lift[x]={base:num(q.base,20,600),goal:num(q.goal,20,700),from:clamp(Math.round(+q.from||a0),a0,b0)}}}
     if(o.bar)r.bar=num(o.bar,5,30); if(Array.isArray(o.pl))r.pl=PLT.filter(p=>o.pl.includes(p)); if(Array.isArray(o.rest))r.rest=[0,1].map(i=>Math.round(num(o.rest[i],15,600)));
     if(o.k)r.k=Math.round(num(o.k,1000,8000)); if(o.p)r.p=Math.round(num(o.p,40,400)); for(const x of ['wu','snd','ez'])if(x in o)r[x]=o[x]?1:0; if(['m','f'].includes(o.sx))r.sx=o.sx; if(Object.hasOwn(CYCS,o.cyc))r.cyc=o.cyc; if(o.gear)r.gear=Object.fromEntries(['home','hotel'].map(p=>[p,arr(o.gear[p]).filter(g=>GEAR[g]).slice(0,9)])); return r}
@@ -1447,6 +1515,7 @@ function clean2(k,v){
 }
 function facts(){
   PRO={bar:20,pl:PLT,rest:[180,120],wu:1,snd:1,ez:1,...store.get('aos-prof',{})};
+  HRMAX=Math.round(208-.7*(PRO.ag||30));THR=Math.round(HRMAX*.875);ZB=[0,.6,.7,.8,.9].map(p=>Math.round(p*HRMAX));
   PH.splice(0,9,...(CYCS[PRO.cyc]||PH0)); PN=PH.find(p=>PW>=p.a&&PW<=p.b); TESTS=CYCS[PRO.cyc]?[]:[8,16,20].map(w=>START+w*7-3); LEFT=TESTS.filter(t=>t>=N0).length;
   for(const k of LK){const q=PRO.lift?.[k];Object.assign(LIFT[k],q||{base:D0[k][0],goal:D0[k][1],from:DAY0})}
   const k=PRO.k||2500,p=PRO.p||150,f=Math.round(k*.2475/9);Object.assign(DAYT,{k,p,f,c:Math.max(0,Math.round((k-4*p-9*f)/4))});
@@ -1490,7 +1559,7 @@ const stuck=nm=>{const b=hist(nm).map(h=>Math.max(0,...h.sets.map(e1)));return b
 console.assert(adjOf([1,2,2])===-10&&adjOf([3,3,3])===-5&&adjOf([4,4,4])===0&&adjOf([0,4,4])===null&&Math.round(dots(500,90))===323,'use self-check');
 
 /* ---------- several athletes ---------- */
-const sexOf=()=>who?store.get('aos-prof',{}).sx||'m':store.get('aos-sx','m')==='f'?'f':'m';
+const sexOf=()=>store.get('aos-prof',{}).sx||(!who&&store.raw('aos-sx','m')==='f'?'f':'m');
 let ATH=athList(), place='gym', drag=null, dic=null, said=99;                // the others, where you train today, a set being dragged, the host's dictation, last second spoken
 const MY=()=>store.raw('aos-prof',{}).nm||aosHost.nome()||tr('Me','Eu'), NM=()=>who?ATH.find(a=>a.id===who)?.nm||'?':MY(), mine=()=>role==='owner'||!!who&&role==='coach'&&!aosHost.cloud(who), canTrain=mine;
 const WATCH=['today','health','zones','workouts','analysis','year','sources','brain'];      // screens fed by the owner's watch
@@ -2057,11 +2126,11 @@ body:{n:'Measurements',v:()=>{
   const L=k=>BOD.filter(b=>b[k]), U={kg:'kg',fat:'%'}, NM={kg:tr('Weight','Peso'),waist:tr('Waist','Cintura'),chest:tr('Chest','Peito'),arm:tr('Arm','Braço'),thigh:tr('Thigh','Coxa'),fat:tr('Body fat','Gordura')}, S=L(bm), d=S.map(b=>b[bm]), dd=dayDoc(), W=S.length>1?d.at(-1)-d[0]:0, mine=canTrain();
   return{h:[tr(`You weigh ${kg(BW)} kg.`,`Pesas ${kg(BW)} kg.`),L('kg').length>1?tr(`${sg(L('kg').at(-1).kg-L('kg')[0].kg)} kg since ${fd(L('kg')[0].n)}.`,`${sg(L('kg').at(-1).kg-L('kg')[0].kg)} kg desde ${fd(L('kg')[0].n)}.`):tr('Weigh in to see the trend.','Pesa-te para ver a evolução.')],f:[tr(`${nf(BASE/BW,2)} times body weight in the total`,`${nf(BASE/BW,2)} vezes o peso no total`),`${nf(dots(NOW,BW,at.sx))} DOTS`,tr(`Water ${nf(dd.w/1000,2)} of ${nf(wGoal()/1000,1)} L`,`Água ${nf(dd.w/1000,2)} de ${nf(wGoal()/1000,1)} L`)],
   c:()=>card(8,8,NM[bm],`<div class="chips">${TAPE.map(k=>`<button type="button" data-do="bm" data-v="${k}" aria-pressed="${bm===k}">${NM[k]}</button>`).join('')}</div>${S.length>1?line({d,lo:Math.floor(Math.min(...d)-1),hi:Math.ceil(Math.max(...d)+1),x:i=>wdd(S[i].n),f:v=>`${nf(v,1)} ${U[bm]||'cm'}`,xl:[[0,fd(S[0].n)],[d.length-1,fd(S.at(-1).n)]],label:NM[bm]}):emp(I.scale,S.length?`${nf(d[0],1)} ${U[bm]||'cm'} ${tr('on','a')} ${fd(S[0].n)}`:tr('The line starts with you','A linha começa contigo'),S.length?tr('One more reading and the trend shows here.','Mais uma leitura e a evolução aparece aqui.'):tr('Write the first reading under Today. Once a week, in the morning, is enough.','Escreve a primeira leitura em Hoje. Uma vez por semana, de manhã, chega.'))}`,S.length>1?`${sg(W)} ${U[bm]||'cm'}`:'','o2')
-    +card(4,8,tr('Today','Hoje'),`<div class="flds g2">${TAPE.slice(0,2).map(k=>`<label class="fld"><span>${NM[k]}, ${U[k]||'cm'}</span><input type="number" inputmode="decimal" step=".1" min="1" max="300" id="b-${k}" value="${BOD.at(-1)?.n===N0?BOD.at(-1)[k]??'':''}" placeholder="${L(k).at(-1)?.[k]??''}"${mine?'':' disabled'}></label>`).join('')}</div><details class="mre"${slim.matches?'':' open'}><summary>${tr('More measurements','Mais medidas')}</summary><div class="flds g2">${TAPE.slice(2).map(k=>`<label class="fld"><span>${NM[k]}, ${U[k]||'cm'}</span><input type="number" inputmode="decimal" step=".1" min="1" max="300" id="b-${k}" value="${BOD.at(-1)?.n===N0?BOD.at(-1)[k]??'':''}" placeholder="${L(k).at(-1)?.[k]??''}"${mine?'':' disabled'}></label>`).join('')}</div></details><p id="bem" class="s13 hot" role="alert"></p>${mine?bn('bsave',tr('Save','Guardar'),'pri'):''}`,'','o1')
+    +card(4,8,tr('Today','Hoje'),`<div class="flds g2">${TAPE.slice(0,2).map(k=>`<label class="fld"><span>${NM[k]}, ${U[k]||'cm'}</span><input type="number" inputmode="decimal" step=".1" min="1" max="300" id="b-${k}" value="${BOD.at(-1)?.n===N0?BOD.at(-1)[k]??'':''}" placeholder="${L(k).at(-1)?.[k]??''}"${mine?'':' disabled'}></label>`).join('')}</div><details class="mre"${slim.matches?'':' open'}><summary>${tr('More measurements','Mais medidas')}</summary><div class="flds g2">${TAPE.slice(2).map(k=>`<label class="fld"><span>${NM[k]}, ${U[k]||'cm'}</span><input type="number" inputmode="decimal" step=".1" min="1" max="300" id="b-${k}" value="${BOD.at(-1)?.n===N0?BOD.at(-1)[k]??'':''}" placeholder="${L(k).at(-1)?.[k]??''}"${mine?'':' disabled'}></label>`).join('')}</div></details><p id="bem" class="s13 hot" role="alert"></p>${mine?bn('bsave',tr('Save','Guardar'),'pri'):''}`,profileButton(),'o1')
     +card(8,4,tr('Water','Água'),`<div class="wat"><div class="num big">${nf(dd.w/1000,2)}<small>${tr('of','de')} ${nf(wGoal()/1000,1)} L</small></div><i class="pg"><u class="a" style="width:${clamp(dd.w/wGoal()*100,0,100)}%"></u></i><div class="bar2">${mine?[250,330,500].map(v=>bn('wat',`+${v} ml`,'',` data-v="${v}"`)).join('')+bn('wat',ic(I.undo)+'250 ml','',' data-v="-250"'):''}</div></div>`,tr('35 ml per kg, a rule of thumb','35 ml por kg, regra geral'),'o3')
     +card(4,4,tr('Strength for your size','Força para o teu peso'),`<div class="col" style="flex:1">${LK.map(k=>`<div class="rw"><span>${say(LIFT[k].n)}</span><b class="num">${nf(LIFT[k].base/BW,2)}×</b></div>`).join('')}</div>`,tr('times body weight','vezes o peso'),'o4')}}},
 settings:{n:'Settings',v:()=>({h:[tr('Make it yours.','Põe a app à tua medida.'),(aosHost.on()?tr('It is kept in your account.','Fica na tua conta.'):tr('It stays on this phone.','Fica neste telemóvel.'))],f:[tr(`Goal ${TARGET} kg, +${PCT}%`,`Meta ${TARGET} kg, +${PCT}%`),`${nf(DAYT.k)} kcal`,`${tr('Protein','Proteína')} ${DAYT.p} g`],
-  c:()=>(slim.matches?installButton():'')+card(5,7,tr('1RM and goals','1RM e metas'),`<div class="att"><span></span><small>${tr('1RM now','1RM atual')}</small><small>${tr('Goal','Meta')}</small>${LK.map(k=>`<span>${say(LIFT[k].n)}</span><input id="s-${k}b" type="number" inputmode="decimal" step="2.5" min="20" max="600" value="${LIFT[k].base}" aria-label="${say(LIFT[k].n)}, 1RM"><input id="s-${k}g" type="number" inputmode="decimal" step="1" min="20" max="700" value="${LIFT[k].goal}" aria-label="${say(LIFT[k].n)}, ${tr('goal','meta')}">`).join('')}</div><p class="s13 low">${tr('A new 1RM moves the loads of every session from today on.','Um 1RM novo muda as cargas de todos os treinos a partir de hoje.')}</p><p id="sem" class="s13 hot" role="alert"></p>${canEdit()?`<div class="bar2">${bn('psave',tr('Save','Guardar'),'pri')}${bn('newpl',tr('New 26 week plan','Novo plano de 26 semanas'))}</div>`:''}`,'','a2')
+  c:()=>(slim.matches?installButton():'')+card(5,7,tr('1RM and goals','1RM e metas'),`<div class="att"><span></span><small>${tr('1RM now','1RM atual')}</small><small>${tr('Goal','Meta')}</small>${LK.map(k=>`<span>${say(LIFT[k].n)}</span><input id="s-${k}b" type="number" inputmode="decimal" step="2.5" min="20" max="600" value="${LIFT[k].base}" aria-label="${say(LIFT[k].n)}, 1RM"><input id="s-${k}g" type="number" inputmode="decimal" step="1" min="20" max="700" value="${LIFT[k].goal}" aria-label="${say(LIFT[k].n)}, ${tr('goal','meta')}">`).join('')}</div><p class="s13 low">${tr('A new 1RM moves the loads of every session from today on.','Um 1RM novo muda as cargas de todos os treinos a partir de hoje.')}</p><p id="sem" class="s13 hot" role="alert"></p>${canEdit()?`<div class="bar2">${bn('psave',tr('Save','Guardar'),'pri')}${bn('newpl',tr('New 26 week plan','Novo plano de 26 semanas'))}</div>`:''}`,profileButton(),'a2')
     +card(4,7,tr('Workout','Treino'),`<div class="flds">${inp('s-r0',tr('Main rest, s','Pausa maior, s'),PRO.rest[0],15,15,600)}${inp('s-r1',tr('Other rests, s','Outras, s'),PRO.rest[1],15,15,600)}${inp('s-bar',tr('Bar, kg','Barra, kg'),PRO.bar,2.5,5,30)}</div><p class="s13 dim">${tr('Plates in your gym','Discos do teu ginásio')}</p><div class="chips">${PLT.map(p=>`<button type="button" data-do="pl" data-v="${p}" aria-pressed="${PRO.pl.includes(p)}">${nf(p,p%1?p%.5?2:1:0)}</button>`).join('')}</div><div class="opt"><label class="tick"><input type="checkbox" id="s-wu"${PRO.wu?' checked':''}><span>${tr('Add warm-up sets to the main lift','Juntar aquecimento ao exercício principal')}</span></label><label class="tick"><input type="checkbox" id="s-snd"${PRO.snd?' checked':''}><span>${tr('Sound when the rest ends','Som no fim da pausa')}</span></label><label class="tick"><input type="checkbox" id="s-ez"${PRO.ez?' checked':''}><span>${tr('Lighter week after two failed workouts','Semana mais leve após dois treinos falhados')}</span></label></div>${canEdit()?bn('psave',tr('Save','Guardar'),'pri'):''}`)
     +card(3,7,tr('Food target','Meta de comida'),`<div class="flds g1">${inp('s-k','kcal',DAYT.k,50,1000,8000)}${inp('s-p',tr('Protein, g','Proteína, g'),DAYT.p,5,40,400)}</div><p class="s13 low">${tr(`Fat ${DAYT.f} g and carbs ${DAYT.c} g follow.`,`Gordura ${DAYT.f} g e hidratos ${DAYT.c} g ajustam-se.`)}</p>${canEdit()?bn('psave',tr('Save','Guardar'),'pri'):''}`)
     +card(5,5,tr('Look and language','Aspeto e língua'),`<div class="chips">${LOOKS.map(l=>`<button type="button" data-set="${l}" aria-pressed="${look===l}">${cap(l)}</button>`).join('')}</div><div class="seg">${[['pt','Português'],['en','English']].map(([k,l])=>`<button type="button" data-do="lng" data-v="${k}" aria-pressed="${lang===k}">${l}</button>`).join('')}</div><div class="bar2">${slim.matches?'':installButton()}${bn('lic',tr('Licences','Licenças'),'sm')}</div>`)
@@ -2246,6 +2315,85 @@ const PRED=()=>LK.map(k=>[LIFT[k].n,est(k,GOAL)]);
 
 /* ================= 6. render and events ================= */
 /* the list behind More: each line already says what is inside */
+/* A leitura de cada aluno é síncrona. Nunca deixar o contexto do aluno ativo no resto da app. */
+const hasTeam=()=>aosHost.tipo()==='personal'||ATH.length>0;
+let monday=OPEN-dow(OPEN);
+const received=new Map(), noteKey=id=>'@'+id+':aos-coachnote';
+function students(list,fn){
+  const was=who, oldRole=role;
+  try{return list.map(a=>{
+    who=a.id;role='coach';dates(store.get('aos-prof',{}));derive();
+    return fn(a);
+  })}finally{who=was;role=oldRole;dates(PRF);derive()}
+}
+const sessionData=s=>s?{k:s.k,t:s.time,note:s.note,ex:s.ex.map(({nm,s,r,kg})=>({nm,s,r,kg}))}:null;
+const scheduleText=s=>s?[say(KN[s.k]),s.t,...s.ex.map(exTxt),s.note].filter(Boolean).map(esc).join(' · '):tr('Rest','Descanso');
+const weekLabel=n=>fd(n)+' – '+fd(n+6);
+function studentWeek(a){
+  const ready=!!PRO.lift&&(!aosHost.cloud(a.id)||received.get(a.id)?.size===2);
+  const items=PRO.lift?span(monday,monday+6).map(s=>({...sessionData(s),n:s.n,title:s.nm,done:ticked(s.n),...a})):[];
+  const msg=MSG.findLast(m=>m.by==='owner'), log=LOGS.findLast(l=>l.note);
+  const notes=[[tr('Private · this device','Privada · neste dispositivo'),store.raw(noteKey(a.id),'')],[tr('Message','Mensagem'),msg?.t],[log&&wdd(log.n),log?.note]].filter(q=>q[1]);
+  return {...a,ready,items,notes};
+}
+const agButton=(action,text,id,cls='sm')=>bn(action,text,cls,` data-id="${id}"`);
+const agSort=(a,b)=>a.n-b.n||(a.t||'99').localeCompare(b.t||'99')||a.nm.localeCompare(b.nm);
+const agPlan=a=>agButton('agplan',tr(`${esc(a.nm)}’s plan`,`O plano de ${esc(a.nm)}`),a.id,'agname');
+function agenda(){
+  const pupils=students(ATH,studentWeek), items=pupils.flatMap(a=>a.items).sort(agSort), notes=pupils.filter(a=>a.notes.length);
+  const times=new Set(),clashes=new Set();
+  for(const s of items)if(s.t){const k=s.n+s.t;if(times.has(k))clashes.add(k);times.add(k)}
+  const controls=`<div class="agbar">${bn('agprev','‹','sm',` aria-label="${tr('Previous week','Semana anterior')}"`)}${bn('agnow',say('Today'),'sm')}${bn('agnext','›','sm',` aria-label="${tr('Next week','Semana seguinte')}"`)}</div>`;
+  const rows=seq(7,i=>{
+    const n=monday+i,L=items.filter(s=>s.n===n);
+    return L.length?`<div class="agday${n===OPEN?' current':''}"><b>${cap(wdd(n))}${n===OPEN?' · '+say('Today'):''}</b>${L.map(s=>`<button data-do="agshow" data-id="${s.id}" data-n="${n}"><time>${s.t||'—'}</time><span>${esc(s.nm)}<small>${esc(s.title)}${!s.t?' · '+tr('Time pending','Hora por marcar'):''}</small></span><small>${s.done?'✓ '+say('done'):clashes.has(n+s.t)?tr('Overlap','Coincide'):'›'}</small></button>`).join('')}</div>`:'';
+  }).join('');
+  return{ctx:tr('Coach','Personal')+' · '+weekLabel(monday),h:[tr('Your week.','A tua semana.'),weekLabel(monday)],f:[pupils.length===1?tr('1 student','1 aluno'):pupils.length+' '+tr('students','alunos'),items.length===1?tr('1 session','1 treino'):items.length+' '+tr('sessions','treinos'),items.filter(x=>x.done).length+' '+tr('completed','feitos')],
+  c:()=>card(7,12,tr('Schedule','Agenda'),`<div class="agtools">${canEdit()&&pupils.length&&monday+6>=OPEN?bn('agreuse',tr('Repeat from last week','Repetir da semana anterior'),'pri'):''}${slim.matches?bn('agpeople',tr('Athletes','Atletas'),'sm')+bn('agnotes',tr('Notes','Notas'),'sm'):''}</div><div class="aglist">${rows||tr('No sessions scheduled.','Sem treinos marcados.')}</div>`,controls,'agmain')
+  +card(5,6,tr('Students','Alunos'),`<div class="aglist">${pupils.map(a=>`<div class="agrow">${agPlan(a)}${agButton('profile',tr('Profile','Perfil'),a.id)}${agButton('agnote',tr('Note','Nota'),a.id)}</div>`).join('')||tr('Add your first athlete.','Junta o primeiro atleta.')}</div>`,canEdit()?bn('athnew',tr('Add','Juntar'),'sm'):'','agpeople')
+  +card(5,6,tr('Notes and comments','Notas e comentários'),`<div class="aglist">${notes.map(a=>`<div class="agentry">${agButton('agnote',esc(a.nm)+' ›',a.id,'agname')}${a.notes.map(([k,v])=>`<p><small>${esc(k)}</small>${esc(v)}</p>`).join('')}</div>`).join('')||tr('Tap Note beside a name to add a reminder.','Toca em Nota junto ao nome para guardar um lembrete.')}</div>`,'','agnotes')};
+}
+function coachNote(id){
+  const a=athList().find(x=>x.id===id);if(!a||!canEdit())return;
+  const key=noteKey(id);
+  sheet(esc(a.nm),`<label>${tr('Private note','Nota privada')}<textarea id="agtext" rows="5" maxlength="800">${esc(store.raw(key,''))}</textarea></label><p class="s13 dim">${tr('Only on this device. Signing out clears it. Leave blank to remove.','Só neste dispositivo. Ao sair da conta, a nota é apagada. Deixa em branco para remover.')}</p>`,()=>{
+    if(athList().some(x=>x.id===id)&&canEdit())store.put(key,$('#agtext').value.trim().slice(0,800));
+    edDone();
+  });
+}
+function repeats(){
+  if(!canEdit()||live||sysDay()!==OPEN)return [];
+  return students(athList(),a=>{
+    if(!PRO.lift||aosHost.cloud(a.id)&&(!navigator.onLine||received.get(a.id)?.size!==2))return [];
+    return span(monday-7,monday-1).flatMap(s=>{
+      const n=s.n+7;
+      if(s.big||!canPlan(n)||ticked(n)||plan(n)?.off)return [];
+      const old=sessionData(ses(n)), src=sessionData(s);
+      const next={...src,t:src.t||old?.t||'',note:old?.note||''};
+      return JSON.stringify(old)===JSON.stringify(next)?[]:[{...a,n,old,next,raw:plan(n)}];
+    });
+  }).flat();
+}
+function chooseRepeats(){
+  const list=repeats(), title=tr('Repeat sessions','Repetir treinos');
+  const label=x=>`<b>${esc(x.nm)} · ${cap(wdd(x.n))}</b>`;
+  const desc=`<p>${weekLabel(monday-7)} → ${weekLabel(monday)}</p>`;
+  if(!list.length)return sheet(title,desc+tr('No changes available. Check the connection and the plans. Finished, identical and protected sessions are excluded.','Sem alterações disponíveis. Confirma a ligação e os planos. Treinos feitos, iguais e protegidos ficam de fora.'));
+  sheet(title,desc+`<p class="s13 dim">${tr('Choose planned sessions. Only these dates will change.','Escolhe os treinos planeados. Só estas datas vão mudar.')}</p>`+list.map((x,i)=>`<label class="agpick"><input type="checkbox" value="${i}"><span>${label(x)}<small>${scheduleText(x.next)}</small></span></label>`).join(''),()=>{
+    const chosen=[...ed.querySelectorAll('.agpick input:checked')].map(i=>list[i.value]);
+    if(!chosen.length)return $('#em').textContent=tr('Choose at least one session.','Escolhe pelo menos um treino.');
+    sheet(tr('Review changes','Rever alterações'),desc+chosen.map(x=>`<div class="agentry">${label(x)}<p><small>${tr('Before','Antes')}</small>${scheduleText(x.old)}</p><p><small>${tr('After','Depois')}</small>${scheduleText(x.next)}</p></div>`).join(''),()=>{
+      const now=repeats();
+      if(!chosen.every(x=>now.some(y=>JSON.stringify(y)===JSON.stringify(x))))return sheet(title,tr('The schedule changed. Review it again.','A agenda mudou. Volta a rever os treinos.'));
+      students(athList().filter(a=>chosen.some(x=>x.id===a.id)),a=>{
+        for(const x of chosen)if(x.id===a.id)setPlan(x.n,{...x.next,by:'coach'});
+      });
+      edDone();toast(tr('Schedule updated.','Agenda atualizada.'));
+    },tr('Apply','Aplicar')+' ('+chosen.length+')');
+  },tr('Review','Rever'));
+}
+TABS.agenda={n:'Agenda',v:agenda};
+
 /* the coach's desk: one athlete's plan by voice, every athlete's agenda, and the week templates */
 Object.assign(TABS,{desk:{n:'Students',v:()=>{
   const A=each(a=>({...a,next:NEXT.find(s=>!ticked(s.n))?.n,wk:[WL.filter(s=>ticked(s.n)).length,WL.length],ag:span(N0,Math.min(GOAL,N0+13)).filter(s=>!ticked(s.n)).map(s=>({id:a.id,nm:a.nm,n:s.n,t:s.time,k:s.nm}))})).concat(agOf().map(a=>({id:a.id,nm:a.nm,next:a.L.find(s=>s.n>=N0&&!s.d)?.n,wk:a.L.length?[a.L.filter(s=>s.n<PM+7&&s.d).length,a.L.filter(s=>s.n<PM+7).length]:null,ag:a.L.filter(s=>s.n>=N0&&s.n<N0+14&&!s.d).map(s=>({id:a.id,nm:a.nm,n:s.n,t:s.t,k:s.k}))}))), solo=aosHost.tipo()==='atleta'&&!ATH.length, G=A.flatMap(a=>a.ag).sort((a,b)=>a.n-b.n||(a.t||'99').localeCompare(b.t||'99')), same=q=>q.t&&G.some(x=>x!==q&&x.n===q.n&&x.t===q.t), today=G.filter(q=>q.n===N0).length, ed0=canEdit(), L=CTPL(), wk=span(PM,PM+6), mic=ed0&&(dic||SR);
@@ -2261,7 +2409,7 @@ Object.assign(TABS,{more:{n:'More',v:()=>{
   return{h:[tr('Everything else.','Tudo o resto.'),tr('Your settings and your data.','As definições e os teus dados.')],f:[`${LOGS.length} ${LOGS.length===1?tr('workout logged','treino registado'):tr('workouts logged','treinos registados')}`,wkt()],
   c:()=>card(12,12,tr('Screens','Ecrãs'),`<div class="mor">${L.map(([k,i])=>`<button type="button" data-do="tab" data-to="${k}">${ic(i)}<span><b>${say(TABS[k].n)}</b><small>${say(TABS[k].v().h[0])}</small></span>${ic(I.go).replace('"ic"','"ic go"')}</button>`).join('')}</div>`,'','morc')}}}});
 const shown=new Set();                                                // a screen makes its entrance once; after that it opens at once
-const view=$('#view'), tip=$('#tip'), GROUPS=[['Train',['train','library','videos','tools'],TABS.workouts.i],['Plan',['plan','desk','coach','race'],I.cal.replace(/<\/?svg[^>]*>/g,'')],['Progress',['records','strength','muscles'],TABS.analysis.i],['Body',['body','nutrition','photos'],TABS.health.i],['Settings',['settings'],I.set]], KEYS=GROUPS.flatMap(g=>g[1]), gOf=t=>GROUPS.findIndex(g=>g[1].includes(t)), LOOKS=['glass','calm','editorial','night','kinetic','viking'];
+const view=$('#view'), tip=$('#tip'), GROUPS=[['Train',['train','library','videos','tools'],TABS.workouts.i],['Plan',['plan','agenda','desk','coach','race'],I.cal.replace(/<\/?svg[^>]*>/g,'')],['Progress',['records','strength','muscles'],TABS.analysis.i],['Body',['body','nutrition','photos'],TABS.health.i],['Settings',['settings'],I.set]], KEYS=GROUPS.flatMap(g=>g[1]), gOf=t=>GROUPS.findIndex(g=>g[1].includes(t)), LOOKS=['glass','calm','editorial','night','kinetic','viking'];
 function paint(){
   const H1=$('h1');if(H1)H1.style.fontSize='';if(H1&&innerWidth>1000)for(let f=css('--hs');H1.offsetHeight>f*1.6&&f>30;)H1.style.fontSize=(f-=2)+'px';   // one line at any width and date
   for(const el of view.querySelectorAll('.ch')){const w=Math.max(60,el.clientWidth),h=Math.max(30,el.clientHeight);el.hover=el.leave=null;
@@ -2283,14 +2431,15 @@ function show(quick){
   document.body.classList.toggle('playing',!!t.html);Object.assign(document.body.dataset,{scr:tab,g:gOf(tab)}); liveBar(); badge(); const pos=quick?SCR().map(e=>[e.scrollTop,e.scrollLeft]):[];
   if(t.html){view.innerHTML=t.html;after(pos);return}
   const old=quick?view.querySelector('.vps'):null, run=old&&[...old.querySelectorAll('video')].filter(v=>!v.paused);
-  view.innerHTML=`<p class="ctx in" style="--i:0"><span class="nc">${j([cap(fd(N0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),wkt(),say(PN.n),esc(NM())])}</span></p><h1 class="in" style="--i:0"><b>${say(t.h[0])}</b> <span>${say(t.h[1])}</span></h1><p class="facts in" style="--i:0">${j(t.f.map(say))}</p><div class="grid">${t.c()}</div>`;
+  view.innerHTML=`<p class="ctx in" style="--i:0"><span class="nc">${t.ctx||j([cap(fd(N0,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),wkt(),say(PN.n),esc(NM())])}</span></p><h1 class="in" style="--i:0"><b>${say(t.h[0])}</b> <span>${say(t.h[1])}</span></h1><p class="facts in" style="--i:0">${j(t.f.map(say))}</p><div class="grid">${t.c()}</div>`;
   const nw=old&&view.querySelector('.vps');if(nw?.dataset.k===old?.dataset.k&&nw){nw.replaceWith(old);run.forEach(v=>v.play().catch(()=>{}));old.querySelectorAll('.vp').forEach(b=>ovDraw(b,b.querySelector('video').currentTime))}      // a change from the coach does not restart the video
-  paint(); after(pos); if(!quick)count(view,gen);
+  paint(); after(pos); if(!quick&&tab!=='agenda')count(view,gen);
 }
 function go(t){
+  if(t==='agenda'&&!hasTeam())t='plan';
   if(t==='more'||WATCH.includes(t))t=t==='year'?'records':'settings';
   if(t==='train')mini=0; const quick=slim.matches&&shown.has(t); shown.add(t); tab=t; if(gOf(t)<4)spot[gOf(t)]=t; Object.assign(document.body.dataset,{scr:t,g:gOf(t)}); friso(); if(t==='coach'){seen=Date.now();store.set('aos-seen'+who,seen)} const g=++gen; view.innerHTML=''; untip();
-  document.querySelectorAll('#tabs button,#sub [data-tab]').forEach(b=>{const on=b.dataset.g?+b.dataset.g===gOf(t):b.dataset.tab===t;b.toggleAttribute('hidden',!b.dataset.g&&(gOf(b.dataset.tab)!==gOf(t)||WATCH.includes(b.dataset.tab)));on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(on&&!b.dataset.g)$('#sub').scrollLeft=b.offsetLeft-innerWidth/2+b.offsetWidth/2});
+  document.querySelectorAll('#tabs button,#sub [data-tab]').forEach(b=>{const on=b.dataset.g?+b.dataset.g===gOf(t):b.dataset.tab===t;b.toggleAttribute('hidden',!b.dataset.g&&(gOf(b.dataset.tab)!==gOf(t)||b.dataset.tab==='agenda'&&!hasTeam()||WATCH.includes(b.dataset.tab)));on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(on&&!b.dataset.g)$('#sub').scrollLeft=b.offsetLeft-innerWidth/2+b.offsetWidth/2});
   if(location.hash.slice(1)!==t)try{history.replaceState(null,'','#'+t)}catch{}
   setTimeout(()=>{if(g===gen){$('main').scrollTop=0;if(innerWidth<=1000)scrollTo(0,0);show(quick)}},still.matches||quick?0:css('--blink'));
 }
@@ -2938,7 +3087,7 @@ ed.addEventListener('click',e=>{const t=e.target.closest('button'), n=E.n; if(!t
 const path=k=>{const b=bare0(k), a=k.match(/^@(\w+):/);return(a?`ath/${a[1]}/`:'')+(/^aos-(?:plan|acc|log|msg|prof|lib|tpl|ver|path|ease|ath|fix|wk|ctpl|ag)/.test(b)?'plan/':'me/')+b};
 function refresh(clear){                                               // clear = the form in view was just saved, so do not put its text back
   const typed=clear?[]:[...view.querySelectorAll('input[id],textarea[id]')].filter(i=>/^(s-|b-|aq$)/.test(i.id)&&(i.type==='checkbox'?i.checked!==i.defaultChecked:i.value!==i.defaultValue)).map(i=>[i.id,i.checked,i.value]);
-  derive(); ticks=store.get(CK,[]); meals=store.get(MK,[]); if(drag){drag.late=1;return}
+  derive(); at.sx=sexOf(); ticks=store.get(CK,[]); meals=store.get(MK,[]); if(drag){drag.late=1;return}
   const f=document.activeElement, id=view.contains(f)&&f.id, c=(id==='meal'||id==='mt'||id==='vp')&&f.selectionStart;
   if(pv&&ed.open&&E.id==='pv'){pv.msg=$('#pvm')?.checked;preview()}      // the plan under the preview changed: it is worked out again
   if(view.firstChild){untip();gen++;show(1);if(id){const x=document.getElementById(id);x?.focus();if(c!==false)x?.setSelectionRange(c,c)}
@@ -2964,7 +3113,8 @@ function pubAg(){
   if(JSON.stringify(v)!==JSON.stringify(store.get('aos-ag',null))){store.set('aos-ag',v);unsent.add(full('aos-ag'));store.set('aos-unsent',[...unsent]);flush()}}
 const agOf=()=>[...(OWN()?[{id:'',nm:myName()}]:[]),...ATH].filter(a=>a.id!==who).map(a=>({id:a.id,nm:a.nm,L:store.raw((a.id?`@${a.id}:`:'')+'aos-ag',{}).list||[]}));
 function take(s,part,p=''){                                                // p = whose keys these are
-  if(s.metadata.fromCache)return; let ch=0; const seen=new Set();
+  if(s.metadata.fromCache)return; let ch=0;
+  if(p){const id=p.slice(1,-1);if(!received.has(id))received.set(id,new Set());received.get(id).add(part)} const seen=new Set();
   for(const d of s.docs){const b=d.id, k=p+b; if(!KEY.test(b)||path(b)!==part+'/'+b)continue; seen.add(b); if(unsent.has(k))continue;
     const v=clean(b,d.data().v); if(JSON.stringify(v)!==JSON.stringify(store.raw(k,null))){store.put(k,v);ch=1;if(b==='aos-prof'&&p===pre()&&!live&&v&&(v.st!==PRF.st||v.d0!==PRF.d0))return location.reload()}}   // other dates: the page starts again with them
   if(p===pre()&&++synced===2)flush(); if(p)s.docs.length?gone18.delete(p):gone18.add(p); follow(); if(ch)refresh(); return seen;
@@ -3098,7 +3248,7 @@ function fromCsv(t,report={}){                                                  
   return days}
 console.assert((d=>d&&d[dayNo(2025,1,15)][0].nm==='Back squat'&&d[dayNo(2025,1,15)][0].sets.length===2&&d[dayNo(2025,1,15)][0].sets[0].w==='w')(fromCsv('Date;Workout Name;Exercise Name;Set Order;Weight;Reps\n2025-01-15 18:00:00;"A;b";"Squat (Barbell)";W;60;5\n2025-01-15 18:00:00;"A;b";"Squat (Barbell)";1;120,5;5\n'))&&fromCsv('a,b\n1,2')===null,'import self-check');
 /* who the profile belongs to and when the plan runs: a file never changes these */
-const mineOnly=()=>Object.fromEntries(['nm','u','st','d0','ag'].map(x=>[x,store.get('aos-prof',{})[x]]).filter(q=>q[1]!=null));
+const mineOnly=()=>Object.fromEntries(['nm','u','st','d0','ag','sx','cm','slot','avail','mins','lvl','aim'].map(x=>[x,store.get('aos-prof',{})[x]]));
 /* a file from this app: j.u says whose training it is, j.by who wrote it. Pictures and films do not travel, so links to those not on this phone go */
 function fileRows(j){
   const has=id=>id&&!!blobUrl(id); return Object.entries(j.aos&&typeof j.aos==='object'?j.aos:{}).filter(([k])=>KEY.test(k)&&!/^aos-ath/.test(k)).map(([k,v])=>{
@@ -3128,7 +3278,7 @@ function takeFile(j,no,quiet){
   const old=ATH.some(a=>a.id===u);
   sheet(tr(`Open ${nm}’s training?`,`Abrir o treino de ${nm}?`),`<p>${old?tr('The new file takes the place of what you have here. Plan changes you have not sent yet are lost. Workouts you logged stay.','O ficheiro novo fica no lugar do que tens aqui. Perdes as mudanças ao plano que ainda não enviaste. Os treinos que registaste ficam.'):tr('It is added to your athletes on this phone, apart from your own training.','Fica nos teus atletas, neste telemóvel, à parte do teu treino.')}</p><p class="s13 dim">${tr('It holds personal data. Only keep it while you train this person.','Tem dados pessoais. Guarda-o só enquanto acompanhares esta pessoa.')}</p>`,()=>{
     const p='@'+u+':', im=store.raw('aos-ath-'+u,null)?.im; if(!roomFor(K,p))return;   // workouts written here, on the coach's phone, are in no file yet: they stay
-    for(const k of allRaw())if(k.startsWith(p)&&!k.startsWith(p+'aos-msg-')&&!(k.startsWith(p+'aos-log-')&&(!im||store.raw(k,null)?.by==='coach'))){delete mem[k];try{localStorage.removeItem(k)}catch{}}
+    for(const k of allRaw())if(k.startsWith(p)&&k!==noteKey(u)&&!k.startsWith(p+'aos-msg-')&&!(k.startsWith(p+'aos-log-')&&(!im||store.raw(k,null)?.by==='coach'))){delete mem[k];try{localStorage.removeItem(k)}catch{}}
     for(const [k,v] of K)store.put(p+k,v); store.put('aos-ath-'+u,{nm,im:1}); aosHost.sync(['aos-ath-'+u,...K.map(q=>p+q[0])]); be(u)},tr('Open','Abrir'));
 }
 /* Apply the proposed entries in memory only. Include time, exercise order and notes. */
@@ -3278,7 +3428,7 @@ const DO={fxsee:b=>fxSee(+b.dataset.v),fxcancel:()=>fxCancel(),fxhide:()=>{fxSho
   newex:()=>sheet(tr('Create an exercise','Criar exercício'),`<label class="s13 dim">${tr('Name','Nome')}<input id="xn" maxlength="40" required value="${esc(lq)}"></label><p class="s13 dim">${tr('Muscles, main one first','Músculos, o principal primeiro')}</p><div class="chips" id="xm">${MUS.map(m=>`<button type="button" data-do="xmu" data-v="${m}" aria-pressed="false">${say(m)}</button>`).join('')}</div><label class="tick"><input type="checkbox" id="xb"><span>${tr('It uses a barbell','Usa barra')}</span></label>`,()=>{const nm=name($('#xn').value), mu=E.mu||[];if(!nm||!p1(nm)||Object.hasOwn(Object.prototype,nm)||exerciseWords().names.has(p1(nm)))return bad($('#xn'),nm?tr('That name already exists.','Esse nome já existe.'):tr('Write a name.','Escreve um nome.'));if(!mu.length){$('#em').textContent=tr('Pick at least one muscle.','Escolhe pelo menos um músculo.');return}const bar=$('#xb').checked;ed.close();lsel=nm;lq='';lib(l=>l.own.push({nm,mu,bar:bar?1:0}))},tr('Create','Criar')),
   xmu:b=>{const m=E.mu??=[], v=b.dataset.v, i=m.indexOf(v);if(i<0){if(m.length<4)m.push(v)}else m.splice(i,1);ed.querySelectorAll('[data-do=xmu]').forEach(x=>x.setAttribute('aria-pressed',m.includes(x.dataset.v)))},
   // tools
-  ivset:b=>{[iv.w,iv.r,iv.n]=b.dataset.v.split(',').map(Number);iv.on=0;clearInterval(ivT);redraw()}, ivgo:()=>{clearInterval(ivT);if(iv.on)iv.on=0;else{iv.on=Date.now();ivP='';ivT=setInterval(ivTick,200);ivTick()}redraw()}, sx:b=>{at.sx=b.dataset.v;who?save('aos-prof',clean('aos-prof',{...store.get('aos-prof',{}),sx:at.sx})):store.set('aos-sx',at.sx);redraw()},
+  ivset:b=>{[iv.w,iv.r,iv.n]=b.dataset.v.split(',').map(Number);iv.on=0;clearInterval(ivT);redraw()}, ivgo:()=>{clearInterval(ivT);if(iv.on)iv.on=0;else{iv.on=Date.now();ivP='';ivT=setInterval(ivTick,200);ivTick()}redraw()}, sx:b=>{at.sx=b.dataset.v;if(mine()&&!aosHost.cloud(who)&&PRO.lift){save('aos-prof',clean('aos-prof',{...store.get('aos-prof',{}),sx:at.sx}));if(!who)store.set('aos-sx',at.sx)}redraw()},
   // coach
   send:()=>{if(sendMsg($('#mt').value)){store.set('aos-mdraft'+who,'');$('#mt').value='';refresh()}},
   cmt:b=>{const n=+b.dataset.n;sheet(`${tr('Comment on','Comentar')} ${wdd(n)}`,`<textarea id="cx" rows="3" maxlength="500" aria-label="${tr('Comment','Comentário')}"></textarea>`,()=>{if(!sendMsg($('#cx').value,n))return bad($('#cx'),tr('Write something first.','Escreve primeiro.'));edDone()},tr('Send','Enviar'))},
@@ -3329,14 +3479,14 @@ function follow(){                                                   // listen t
   for(const p of gone18)if(!ATH.some(a=>`@${a.id}:`===p)){gone18.delete(p);if(who!==p.slice(1,-1))purge(p);else{if(live){live=null;store.set('aos-live',null);rest(0)}be('');purge(p)}}
 }
 /* the same screens, called what they are for whoever is signed in */
-function tabN(t){return t==='desk'&&aosHost.tipo()==='atleta'&&!ATH.length?tr('Dictate','Ditar'):t==='coach'&&(who||aosHost.tipo()==='personal')&&aosHost.on()?tr('Messages','Mensagens'):say(TABS[t].n)}
+function tabN(t){return t==='agenda'?tr('Schedule','Agenda'):t==='desk'&&aosHost.tipo()==='atleta'&&!ATH.length?tr('Dictate','Ditar'):t==='coach'&&(who||aosHost.tipo()==='personal')&&aosHost.on()?tr('Messages','Mensagens'):say(TABS[t].n)}
 function tabNs(){document.querySelectorAll('#sub [data-tab]').forEach(b=>{b.textContent=tabN(b.dataset.tab)})}
 /* the shell tells of students who came or left */
 window.aosApp={say:t=>toast(t),look:l=>setLook(l),news(){for(const k of store.raw('aos-unsent',[]))unsent.add(k);derive();follow();tabNs();if(!ed.open)refresh();flush()},
-  gone(id){const was=who===id, nm=ATH.find(a=>a.id===id)?.nm; if(was&&live){live=null;store.set('aos-live',null);rest(0)} delete mem['aos-ath-'+id]; purge(`@${id}:`); delete subs[id]; if(was){store.put('aos-who','');location.reload()}else{ATH=athList();refresh();toast(tr(`${nm||'?'} is no longer your student.`,`${nm||'?'} já não é teu aluno.`))}}};
-function be(id){                                                     // dates belong to the athlete, so the page starts again with theirs
+  gone(id){const was=who===id, nm=ATH.find(a=>a.id===id)?.nm; if(was&&live){live=null;store.set('aos-live',null);rest(0)} delete mem['aos-ath-'+id]; purge(`@${id}:`); delete subs[id];received.delete(id); if(was){store.put('aos-who','');location.reload()}else{ATH=athList();refresh();toast(tr(`${nm||'?'} is no longer your student.`,`${nm||'?'} já não é teu aluno.`))}}};
+function be(id,target){                                                     // dates belong to the athlete, so the page starts again with theirs
   if(live&&id!==who)return toast(tr('Finish the open workout first.','Termina primeiro o treino aberto.'));
-  store.put('aos-who',id); try{history.replaceState(null,'',id&&store.raw('aos-ath-'+id,null)?.im?(aosHost.cloud(id)?'#desk':'#coach'):tab==='desk'?'#desk':'#train')}catch{} location.reload();
+  store.put('aos-who',id); try{history.replaceState(null,'',target?'#'+target:id&&store.raw('aos-ath-'+id,null)?.im?(aosHost.cloud(id)?'#desk':'#coach'):tab==='desk'?'#desk':'#train')}catch{} location.reload();
 }
 const athRow=(id,nm,x='')=>{const P=`@${id}:aos-log-`, k=allRaw().filter(k=>id?k.startsWith(P):/^aos-log-\d+$/.test(k)).map(k=>+k.match(/\d+$/)[0]).filter(n=>n<=N0&&store.raw((id?P:'aos-log-')+n,null)).sort((a,b)=>b-a)[0], ready=!id||store.raw(`@${id}:aos-prof`,null), M=id?`@${id}:aos-msg-`:'aos-msg-', since=store.raw('aos-seen'+id,0), fresh=allRaw().some(k=>k.startsWith(M)&&+k.match(/\d+$/)[0]>since&&![undefined,role].includes(store.raw(k,null)?.by));
   return`<li><button type="button" data-do="be" data-id="${id}"${ready?'':' disabled'}${id===who?' aria-current="true"':''}><b>${esc(nm)}</b><small>${!ready?tr('no plan yet','ainda sem plano'):k?`${tr('last workout','último treino')} ${ago(N0-k)}`:tr('no workout logged yet','ainda sem treinos registados')}${x?`<br>${x}`:''}${fresh?`, <span class="hot">${tr('new message','mensagem nova')}</span>`:''}</small></button></li>`};
@@ -3810,14 +3960,24 @@ Object.assign(DO,{
   dtdel:b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr('Delete?','Apagar?');b.ariaLabel=tr('Tap again to delete the template','Toca outra vez para apagar o modelo');return}setCtpl(CTPL().filter((_,i)=>i!==+b.dataset.i));refresh();view.querySelector('[data-do=dtnew]')?.focus()},
   dcal:()=>{const f=!window.aosHost?.use||dlc, L=each(a=>{const m=Math.max(PM,N0);return span(m,m+6).filter(s=>!s.big).map(s=>({nm:a.nm,s:{n:s.n,time:s.time},k:s.nm}))}).flat().concat(agOf().flatMap(a=>a.L.filter(s=>s.n>=N0&&s.n<N0+7&&!s.b).map(s=>({nm:a.nm,s:{n:s.n,time:s.t},k:s.k}))));sheet(tr('Put in my calendar','Pôr no meu calendário'),`<p>${tr('Changes made here later do not reach your calendar by themselves.','As mudanças feitas aqui depois não passam sozinhas para o teu calendário.')} ${f?tr('Open the file again and the same sessions are updated.','Volta a abrir o ficheiro e os mesmos treinos ficam atualizados.'):''}</p>${f?`<div class="bar2">${bn('dics',ic(I.cal)+tr('File for iPhone, Outlook or Google','Ficheiro para iPhone, Outlook ou Google'),'pri')}</div><p class="s13 dim">${tr('The next four weeks of every student, with a reminder one hour before.','As próximas quatro semanas de todos os alunos, com aviso uma hora antes.')}</p>`:''}<p class="s13 dim">${tr('Or straight to Google Calendar, one training day at a time, repeating every week:','Ou direto no Google Calendar, um dia de treino de cada vez, a repetir todas as semanas:')}</p><div class="bar2">${L.map(q=>`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(gcal(q.nm,q.s))}">${esc(q.nm)}, ${long(q.s.n)}, ${q.s.time||'18:00'}</a>`).join('')}</div>${L.some(q=>!q.s.time)?`<p class="s13 dim">${tr('Days without a time go in at 18:00. Say “Monday at 19:00” to set one.','Os dias sem hora ficam às 18:00. Diz “segunda às 19h” para marcares uma.')}</p>`:''}`)},
   dics:()=>give('alunos.ics',icsAll(),'text/calendar'),
+  agprev:()=>{monday-=7;redraw()},agnext:()=>{monday+=7;redraw()},agnow:()=>{monday=OPEN-dow(OPEN);redraw()},
+  agpeople:()=>$('.agpeople').scrollIntoView(),agnotes:()=>$('.agnotes').scrollIntoView(),
+  agnote:b=>coachNote(b.dataset.id),agreuse:chooseRepeats,
+  agplan:b=>{if(ed.open)ed.close();if(b.dataset.id===who)go('desk');else be(b.dataset.id,'desk')},
+  agshow:b=>{
+    const a=ATH.find(x=>x.id===b.dataset.id);if(!a)return;
+    const s=students([a],studentWeek)[0].items.find(x=>x.n===+b.dataset.n);
+    if(s)sheet(esc(a.nm)+' · '+wdd(s.n),`<p>${scheduleText(s)}</p>${agPlan(a)}`);
+  },
   // athletes
-  aths:()=>sheet(tr('Athletes','Atletas'),`<ul class="rev vcl">${OWN()?athRow('',MY()):''}${ATH.map(a=>athRow(a.id,a.nm)).join('')}</ul><p class="s13 dim">${(aosHost.on()?tr('A student with an account shows up by themselves and leaves when they want. The others are kept in yours.','Um aluno com conta aparece sozinho e sai quando quiser. Os outros ficam guardados na tua.'):tr('Each one has a plan, workouts and food of their own, on this phone. To open somebody’s training, open their file in the Coach screen.','Cada um tem o seu plano, os seus treinos e a sua comida, neste telemóvel. Para abrires o treino de alguém, abre o ficheiro dessa pessoa no ecrã Personal.'))}</p><div class="bar2">${canEdit()?bn('athnew',ic(I.plus)+tr('Add an athlete','Juntar atleta')):''}${canEdit()&&who?bn('athdel',aosHost.cloud(who)?tr('Stop coaching','Deixar de acompanhar'):`${tr('Delete','Apagar')} ${esc(NM())}`):''}</div>`),
+  profile:b=>editProfile(b.dataset.id??who), pfday:b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'),
+  aths:()=>sheet(tr('Athletes','Atletas'),`${(who||OWN())?bn('profile',esc(NM())+' · '+tr('Profile and height','Perfil e altura'),'pri'):''}<ul class="rev vcl">${OWN()?athRow('',MY()):''}${ATH.map(a=>athRow(a.id,a.nm)).join('')}</ul><p class="s13 dim">${(aosHost.on()?tr('A student with an account shows up by themselves and leaves when they want. The others are kept in yours.','Um aluno com conta aparece sozinho e sai quando quiser. Os outros ficam guardados na tua.'):tr('Each one has a plan, workouts and food of their own, on this phone. To open somebody’s training, open their file in the Coach screen.','Cada um tem o seu plano, os seus treinos e a sua comida, neste telemóvel. Para abrires o treino de alguém, abre o ficheiro dessa pessoa no ecrã Personal.'))}</p><div class="bar2">${canEdit()?bn('athnew',ic(I.plus)+tr('Add an athlete','Juntar atleta')):''}${canEdit()&&who?bn('athdel',aosHost.cloud(who)?tr('Stop coaching','Deixar de acompanhar'):`${tr('Delete','Apagar')} ${esc(NM())}`):''}</div>`),
   be:b=>be(b.dataset.id), acc:b=>aosHost.acc(b.dataset.v,b,(title,html,go,btn)=>sheet(title,html,()=>{ed.close();go()},btn)),
-  athnew:()=>sheet(tr('New athlete','Novo atleta'),`${aosHost.on()?aosHost.pedir()+`<p class="s13 low">${tr('Or fill in for somebody without an account. It stays in yours.','Ou preenche tu, para quem não tem conta. Fica guardado na tua.')}</p>`:''}<label class="s13 dim">${tr('Name','Nome')}<input id="an" maxlength="40"></label><div class="seg" id="ax">${[['m',tr('Man','Homem')],['f',tr('Woman','Mulher')]].map(([k,l],i)=>`<button type="button" data-do="asx" data-v="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div><div class="xr">${cell('ak',tr('Weight, kg','Peso, kg'),30,300,.1,'')}${cell('ac','kcal',1000,8000,50,'')}${cell('ap',tr('Protein, g','Proteína, g'),40,400,5,'')}</div><div class="att a2">${`<span></span><small>${tr('1RM now','1RM atual')}</small><small>${tr('Goal','Meta')}</small>`}${LK.map(k=>`<span>${say(LIFT[k].n)}</span><input class="l-${k}b" type="number" inputmode="decimal" step="2.5" min="20" max="600" required aria-label="${say(LIFT[k].n)}, 1RM"><input class="l-${k}g" type="number" inputmode="decimal" step="1" min="20" max="700" required aria-label="${say(LIFT[k].n)}, ${tr('goal','meta')}">`).join('')}</div><p class="s13 dim">${tr('The plan runs for 26 weeks, from Monday.','O plano dura 26 semanas, a partir de segunda.')}</p>`,()=>{
+  athnew:()=>sheet(tr('New athlete','Novo atleta'),`${aosHost.on()?aosHost.pedir()+`<p class="s13 low">${tr('Or fill in for somebody without an account. It stays in yours.','Ou preenche tu, para quem não tem conta. Fica guardado na tua.')}</p>`:''}<label class="s13 dim">${tr('Name','Nome')}<input id="an" maxlength="40"></label><div class="seg" id="ax">${[['m',tr('Man','Homem')],['f',tr('Woman','Mulher')]].map(([k,l],i)=>`<button type="button" data-do="asx" data-v="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div><div class="dt">${cell('ah',tr('Height, cm','Altura, cm'),120,230,1,'','')}${cell('aa',tr('Age','Idade'),14,90,1,'','')}</div><div class="xr">${cell('ak',tr('Weight, kg','Peso, kg'),30,300,.1,'')}${cell('ac','kcal',1000,8000,50,'')}${cell('ap',tr('Protein, g','Proteína, g'),40,400,5,'')}</div><div class="att a2">${`<span></span><small>${tr('1RM now','1RM atual')}</small><small>${tr('Goal','Meta')}</small>`}${LK.map(k=>`<span>${say(LIFT[k].n)}</span><input class="l-${k}b" type="number" inputmode="decimal" step="2.5" min="20" max="600" required aria-label="${say(LIFT[k].n)}, 1RM"><input class="l-${k}g" type="number" inputmode="decimal" step="1" min="20" max="700" required aria-label="${say(LIFT[k].n)}, ${tr('goal','meta')}">`).join('')}</div><p class="s13 dim">${tr('The plan runs for 26 weeks, from Monday.','O plano dura 26 semanas, a partir de segunda.')}</p>`,()=>{
     const v=c=>+ed.querySelector('.'+c).value, nm=name($('#an').value); if(!nm||[{nm:MY()},...ATH].some(a=>a.nm.toLowerCase()===nm.toLowerCase()))return bad($('#an'),nm?tr('That name already exists.','Esse nome já existe.'):tr('Write a name.','Escreve um nome.'));
     const lift={}; for(const k of LK){if(v(`l-${k}g`)<v(`l-${k}b`))return bad(ed.querySelector(`.l-${k}g`),tr('The goal has to be at least the 1RM.','A meta tem de ser igual ou maior do que o 1RM.'));lift[k]={base:v(`l-${k}b`),goal:v(`l-${k}g`),from:OPEN}}
     if(live)return $('#em').textContent=tr('Finish the open workout first.','Termina primeiro o treino aberto.');
-    const id=String(Date.now()), w=v('ak'), k=v('ac'), p=v('ap'), sx=ed.querySelector('#ax [aria-pressed=true]').dataset.v; who='';save('aos-ath-'+id,clean('aos-ath-'+id,{nm}));follow();who=id;ready18=0;save('aos-prof',clean('aos-prof',{lift,k,p,sx,d0:OPEN,st:MON0}));save('aos-body-'+OPEN,clean('aos-body-0',{kg:w}));ready18=1;be(id);toast(tr(`${nm} is in. The plan is ready.`,`${nm} já está na app, com o plano pronto.`))},tr('Add','Juntar')),
+    const id=String(Date.now()), w=v('ak'), k=v('ac'), p=v('ap'), sx=ed.querySelector('#ax [aria-pressed=true]').dataset.v; who='';save('aos-ath-'+id,clean('aos-ath-'+id,{nm}));follow();who=id;ready18=0;save('aos-prof',clean('aos-prof',{nm,lift,k,p,sx,cm:v('ah'),ag:v('aa'),d0:OPEN,st:MON0}));save('aos-body-'+OPEN,clean('aos-body-0',{kg:w}));ready18=1;be(id);toast(tr(`${nm} is in. The plan is ready.`,`${nm} já está na app, com o plano pronto.`))},tr('Add','Juntar')),
   asx:b=>ed.querySelectorAll('[data-do=asx]').forEach(x=>x.setAttribute('aria-pressed',x===b)),
   athdel:async b=>{
     if(aosHost.cloud(who)){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr(`Stop coaching ${NM()}? The training stays with them.`,`Deixar de acompanhar ${NM()}? O treino continua na conta do aluno.`);return}
@@ -5904,7 +6064,7 @@ function bodyGet(r){
   return null}
 const bodyOf=v=>v&&!v.fx?bodyGet(bodyRec(v)):null;
 function bodyAsk(){
-  const a=vd.a, o=vOrig(a), nm=o?.nm||'', l=BODY.lifts[nm]||store.get('aos-lift','squat'), tall=store.get('aos-tall',''); if(!a||!canEdit())return;
+  const a=vd.a, o=vOrig(a), nm=o?.nm||'', l=BODY.lifts[nm]||store.get('aos-lift','squat'), tall=bodyHeight(); if(!a||!canEdit())return;
   view.querySelectorAll('.vp video').forEach(v=>v.pause());
   sheet(tr('Read the body','Ler o corpo'),`<p class="s13 dim">${tr('The phone marks your joints, counts the reps and shows what to correct. The video does not leave the phone.','O telemóvel marca as articulações, conta as repetições e mostra o que corrigir. O vídeo não sai do telemóvel.')}</p>
   <div class="flds"><label class="fld"><span>${tr('Exercise','Exercício')}</span><select id="bdl">${Object.entries(BLIFT).map(([k,n])=>`<option value="${k}"${k===l?' selected':''}>${esc(say(BODY.lifts[nm]===k?nm:n))}</option>`).join('')}</select></label>
@@ -5928,7 +6088,7 @@ function bodyBox(r,B,st,sw,now){
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.bd-more'))bodyBox.open=e.target.open},true);   // the page is drawn again often: what was open stays open
 async function bodyGo(){
   const a=vd.a, l=$('#bdl').value, h=$('#bdh'), tall=+h.value||0, o=vOrig(a); if(!h.checkValidity())return h.reportValidity();
-  store.set('aos-lift',l); store.set('aos-tall',tall||''); ed.close();
+  store.set('aos-lift',l); ed.close();
   let f=a.f; if(!f&&o){try{const b=await (await fetch(blobUrl(o.vid))).blob();f=new File([b],'treino.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type})}catch{return toast(tr('The kept video could not be opened. Open it from your photos.','Não consegui abrir o vídeo guardado. Abre-o a partir das tuas fotografias.'))}}
   if(!f)return; if(o)fxSrc.set(f,o.vid);
   const n=o?o.n:dayOf(f), nm=o&&BODY.lifts[o.nm]===l?o.nm:logOf(n)?.ex.find(e=>BODY.lifts[e.nm]===l)?.nm||BLIFT[l];
@@ -5978,7 +6138,7 @@ $('#stars').innerHTML=seq(150,i=>i).filter(i=>rnd(i,41)>.89||rnd(i,42)**1.4*420>
 $('#contour').innerHTML=seq(15,i=>`<path d="M${900-i*22} -10C${860-i*34} ${150+i*16} ${1010-i*26} ${290+i*22} ${1210-i*14} ${330+i*26}S${1420} ${470+i*24} 1450 ${520+i*26}"/>`).join('');
 setLook(LOOKS.includes(store.get('aos-look'))?store.get('aos-look'):'night');
 const vw=store.raw('aos-vwho',null);store.put('aos-vwho',null);
-go(vw&&Date.now()-vw.at<12e4?'desk':TABS[location.hash.slice(1)]?location.hash.slice(1):aosHost.cloud(who)?'desk':'train');awake();navigator.storage?.persist?.().catch(()=>{});
+go(vw&&Date.now()-vw.at<12e4?'desk':TABS[location.hash.slice(1)]?location.hash.slice(1):!live&&hasTeam()?'agenda':'train');awake();navigator.storage?.persist?.().catch(()=>{});
 {let q=null;try{q=JSON.parse(sessionStorage.getItem('aos-restore'));sessionStorage.removeItem('aos-restore')}catch{} if(q)takeFile(q,toast,1)}cmdOpen();
 }
 </script>
