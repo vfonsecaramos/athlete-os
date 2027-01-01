@@ -1,5 +1,5 @@
 /* The app opens without a network. With one, the page comes from the server, so everybody gets a new version by opening the app;
-   on a slow connection the kept copy opens after 2.5 s and the new one is there the next time.
+   on a slow connection the kept copy opens after 1 s and the new one is there the next time.
    The 3D figures (fig-<version>/) the body reader (pose-<version>/) and the account code (nuvem-<version>/) never change inside a version: once seen they come from the phone,
    and the files of an older version leave when a newer one arrives. */
 const seen = new Set(), C = 'aos', ALL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
@@ -18,6 +18,6 @@ self.addEventListener('fetch', e => {
   e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {
     const old = await kept; if (!old) return net;
-    return Promise.race([net.then(r => r.ok ? r : old).catch(() => old), new Promise(ok => setTimeout(() => ok(old), 2500))]);
+    return Promise.race([net.then(r => r.ok ? r : old).catch(() => old), new Promise(ok => setTimeout(() => ok(old), 1000))]);
   })());
 });
