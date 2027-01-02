@@ -5,6 +5,24 @@
 const seen = new Set(), C = 'aos', ALL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(ALL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+async function guardarFig(c, url) {
+  const old = await c.match(url); if (old) return old;
+  const r = await fetch(url); if (r.ok) await c.put(url, r.clone()).catch(() => {});
+  return r;
+}
+self.addEventListener('message', e => {
+  const p = e.data?.prefetch; if (!p?.base || !Array.isArray(p.ids)) return;
+  e.waitUntil((async () => {
+    const c = await caches.open('aos-fig'), base = new URL(p.base, self.registration.scope).href, sex = p.sex === 'female' ? 'female' : 'male';
+    for (const f of ['leitor.js', 'three.module.js', 'three.core.js', 'asset.js', 'OrbitControls.js', 'paint.js', 'skin.js', 'skins/' + sex + '.jpg']) await guardarFig(c, base + f).catch(() => {});
+    for (const id of p.ids) try {
+      const r = await guardarFig(c, base + 'clips/' + id + '-' + sex + '.bin'); if (!r?.ok) continue;
+      const buf = await r.arrayBuffer(), view = new DataView(buf), start = view.getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, start - 8)));
+      const pecas = [head.rig && 'rigs/' + head.rig, head.prop && 'equipment/' + head.prop, head.stationary && 'equipment/' + head.stationary, ...(head.pieces || []).map(x => 'equipment/' + x[0]), ...(head.rigid || []).map(x => 'equipment/' + x)].filter(Boolean);
+      for (const peca of pecas) { await guardarFig(c, base + peca + '.json').catch(() => {}); await guardarFig(c, base + peca + '.bin').catch(() => {}) }
+    } catch {}
+  })());
+});
 self.addEventListener('fetch', e => {
   const q = e.request; if (q.method !== 'GET' || !q.url.startsWith(self.registration.scope)) return;
   const dir = /\/(fig|pose|nuvem)-\w+\//.exec(q.url);
